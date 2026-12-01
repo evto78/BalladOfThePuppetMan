@@ -919,7 +919,7 @@ public class PlayerActionManager : MonoBehaviour
                         }
                         break;
                     case 14:
-                        if (si == 0)
+                        if (si == 0 && skillData[modifiedSkill.id].cost > 0)
                         {
                             modifiedSkill.cost = skillData[modifiedSkill.id].cost - 1;
                             itemAltered = true;

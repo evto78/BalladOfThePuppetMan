@@ -13,6 +13,7 @@ public class RewardManager : MonoBehaviour
     public Image[] rewardElement;
     public Button[] skillReplacement, rewards;
     public GameObject skipButton;
+    public GameObject[] rewardObjects;
     public PlayerActionManager player;
     public TimelineManager timeline;
     public GameObject timelineObject, liveTimelineObject;
@@ -45,11 +46,16 @@ public class RewardManager : MonoBehaviour
 
     public void RandomizeRewards()
     {
+        for(int i = 0; i < rewardObjects.Length; i++)
+        {
+            rewardObjects[i].SetActive(true);
+        }
+        skipButton.SetActive(true);
+
         for (int y = 0; y < rewards.Length; y++)
         {
             rewards[y].interactable = true;
         }
-        skipButton.SetActive(true);
 
         for (int i = 0; i < skills.Length; i++)
         {
@@ -135,6 +141,14 @@ public class RewardManager : MonoBehaviour
             if(j != slotIndex)
             {
                 rewards[j].interactable = false;
+            }
+        }
+
+        for (int i = 0; i < rewardObjects.Length; i++)
+        {
+            if (i != slotIndex)
+            {
+                rewardObjects[i].SetActive(false);
             }
         }
         skipButton.SetActive(false);
