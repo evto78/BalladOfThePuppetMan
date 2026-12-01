@@ -83,6 +83,7 @@ public class ShopManager : MonoBehaviour
             gdm.player.equippedItems.Add(i);
         }
         cart = new List<ItemObject>();
+        gdm.player.UpdateSkillsByItem();
     }
     public void ExitShop()
     {
