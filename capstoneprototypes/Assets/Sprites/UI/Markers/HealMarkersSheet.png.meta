@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 480e4f5afa1ac6446ba2defadf159e72
+guid: 991205014a5d4f441856b4e670e6fc77
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: healMarkers_0
+      name: HealMarkersSheet_0
       rect:
         serializedVersion: 2
         x: 0
@@ -111,14 +111,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aa46e3d8d75e6df46885a4c241099369
-      internalID: 1511567045
+      spriteID: fb72adb48b7ba864f9502f62ec8ecb89
+      internalID: -633424354
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: healMarkers_1
+      name: HealMarkersSheet_1
       rect:
         serializedVersion: 2
         x: 9
@@ -132,14 +132,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: daf69dca52231fd42807a078cc53204f
-      internalID: -1085789142
+      spriteID: e2d7a6c66dd3cbb449fc047fec33168d
+      internalID: -1427112758
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: healMarkers_2
+      name: HealMarkersSheet_2
       rect:
         serializedVersion: 2
         x: 18
@@ -153,8 +153,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 372a997030f9e204cb20f65307e81e1f
-      internalID: 1060213224
+      spriteID: 3c1c4abee920b954e81bc25f735a246d
+      internalID: -1684340200
       vertices: []
       indices: 
       edges: []
@@ -170,9 +170,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      healMarkers_0: 1511567045
-      healMarkers_1: -1085789142
-      healMarkers_2: 1060213224
+      HealMarkersSheet_0: -633424354
+      HealMarkersSheet_1: -1427112758
+      HealMarkersSheet_2: -1684340200
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

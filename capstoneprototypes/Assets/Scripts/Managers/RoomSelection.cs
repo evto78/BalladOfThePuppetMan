@@ -17,6 +17,7 @@ public class RoomSelection : MonoBehaviour
     public int distance;
     public int tutorialDistance;
     GameDataManager gdm;
+    public int lastSelectedRoom;
     void Start()
     {
         gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
@@ -179,6 +180,7 @@ public class RoomSelection : MonoBehaviour
             case 1: roomData = paths[distance].y; break;
             case 2: roomData = paths[distance].z; break;
         }
+        lastSelectedRoom = Mathf.Abs(Mathf.RoundToInt(roomData));
         switch (Mathf.Abs(Mathf.RoundToInt(roomData)))
         {
             case 0: //BOSS

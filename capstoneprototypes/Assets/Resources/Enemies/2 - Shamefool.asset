@@ -52,5 +52,6 @@ MonoBehaviour:
       animWinddownEnd: 0.25
   patternByRound: 00000000
   enemyName: Shamefool
-  enemyDescription: Shameling. Low HP, Low DMG, Nothing special. It should be ashamed.
+  enemyDescription: Shamefool. Med HP, Low DMG, Hits once with each mask to attack
+    faster.
   enemySprite: {fileID: 0}

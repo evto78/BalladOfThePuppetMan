@@ -27,7 +27,7 @@ public class TimelineManager : MonoBehaviour
         public Enemy enemyTargeted;
         public GameObject skillBlock;
     }
-    public enum EventType { EnemyAtk, PlayerAtk, SpeedUp, SpeedDown, None, Heal, ReverseStart, ReverseEnd, PortalStart, PortalEnd }
+    public enum EventType { EnemyAtk, PlayerAtk, SpeedUp, SpeedDown, None, HealLeft, HealRight, ReverseStart, ReverseEnd, PortalStart, PortalEnd }
 
     [Header("Timekeeping")]
     public float combatTime;
@@ -73,6 +73,7 @@ public class TimelineManager : MonoBehaviour
     public GameObject liveTimelineMarker;
     List<MarkerObject> liveMarkers;
     public UnityEvent onRoundEnd;
+    public RealtimeBuffer bufferScript;
 
     private void Awake()
     {
@@ -244,7 +245,9 @@ public class TimelineManager : MonoBehaviour
         player.energy = player.maxEnergy;
         player.SkillSelectStart();
 
-        camGlide.isUp = false;
+        //If enemy is gurby, dont glide back down, instead start instantly
+        if (activeEnemies[0].myData.id != 6) { camGlide.isUp = false; }
+        else { StartRound(); bufferScript.IntroBuffer(); }
     }
     public void StartRound()
     {
@@ -299,6 +302,7 @@ public class TimelineManager : MonoBehaviour
         bool combatOver = true;
         foreach (Enemy e in activeEnemies)
         {
+            if (e.myData.id == 6) { e.hp = 0; e.Die(); }
             if (e.hp > 0) { combatOver = false; break; }
         }
         if (combatOver) { EndCombat(); return; }
@@ -307,8 +311,11 @@ public class TimelineManager : MonoBehaviour
         foreach (Enemy enemy in activeEnemies) { enemy.SetupMarkers();  }
         player.SkillSelectStart();
 
-        camGlide.isUp = false;
         onRoundEnd?.Invoke();
+
+        //If enemy is gurby, dont glide back down, instead start instantly
+        if (activeEnemies[0].myData.id != 6) { camGlide.isUp = false; }
+        else { StartRound(); }
     }
     void PrepareNextRound()
     {
@@ -379,12 +386,19 @@ public class TimelineManager : MonoBehaviour
         prevEventIndex = -1;
         combatSpeed = 0;
 
-        //REWARD memory for winning a fight!
-        player.GainLoseMemory(5 + Mathf.Clamp(gdm.roomSelection.distance - gdm.roomSelection.tutorialDistance, 0, int.MaxValue));
-
         camGlide.isUp = true;
 
-        gdm.ChangeState(GameDataManager.State.CombatEnd);
+        //If this combat was entered via a heal room, dont give reward selection.
+        if (roomSelection.lastSelectedRoom == 2) 
+        { 
+            gdm.ChangeState(GameDataManager.State.RoomSelection); 
+        }
+        else 
+        {
+            //REWARD memory for winning a fight!
+            player.GainLoseMemory(5 + Mathf.Clamp(gdm.roomSelection.distance - gdm.roomSelection.tutorialDistance, 0, int.MaxValue));
+            gdm.ChangeState(GameDataManager.State.CombatEnd); 
+        }
 
         //Tutorial checking stuff
         if (player.gdm.tutorialMan.waitingFor == 9) { player.gdm.tutorialMan.progress++; }
@@ -401,7 +415,7 @@ public class TimelineManager : MonoBehaviour
         {
             foreach (TimelineEvent e in eventList)
             {
-                if (e.eventType == EventType.EnemyAtk || e.eventType == EventType.PlayerAtk || e.eventType == EventType.Heal)
+                if (e.eventType == EventType.EnemyAtk || e.eventType == EventType.PlayerAtk || e.eventType == EventType.HealLeft || e.eventType == EventType.HealRight)
                 {
                     if (!e.removed && (e.timelineIndex == previewIndex || (e.timelineIndex < previewIndex && e.timelineIndex > previewIndex - catchUp)))
                     {
@@ -587,7 +601,8 @@ public class TimelineManager : MonoBehaviour
             case EventType.SpeedUp: combatSpeed += tEvent.enemyAction.damage; audioMan.PlaySound(3, AudioManager.SFXType.Effect, 0.5f, 1f); break;
             case EventType.SpeedDown: combatSpeed /= 1f+tEvent.enemyAction.damage; audioMan.PlaySound(4, AudioManager.SFXType.Effect, 0.5f, 1f); break;
             case EventType.None: break;
-            case EventType.Heal: player.StartCoroutine(player.ReactableEvent(tEvent)); break;
+            case EventType.HealLeft: player.StartCoroutine(player.ReactableEvent(tEvent)); break;
+            case EventType.HealRight: player.StartCoroutine(player.ReactableEvent(tEvent)); break;
             case EventType.ReverseStart: break;
             case EventType.ReverseEnd: break;
             case EventType.PortalStart: break;
