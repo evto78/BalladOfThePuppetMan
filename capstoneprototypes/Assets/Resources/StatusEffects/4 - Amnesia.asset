@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 4 - Amnesia
   m_EditorClassIdentifier: 
   id: 4
+  sprite: {fileID: -2024572537, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
   statusName: Amnesia
   statusDescription: "Who am I\u2026? Reduce final damage by 25%, final healing by
     30%, and memory gain by 25%. Max health is always set to 1 at this state. Positive
