@@ -184,40 +184,23 @@ public class RoomSelection : MonoBehaviour
         switch (Mathf.Abs(Mathf.RoundToInt(roomData)))
         {
             case 0: //BOSS
-                gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
-                gdm.ChangeState(GameDataManager.State.StartCombat);
+                BossRoom();
                 break; 
 
             case 1: //EVENT
-                gdm.ChangeState(GameDataManager.State.Event);
-                gdm.eventMan.StartEvent(Random.Range(0, gdm.eventMan.eventObjects.Count));
+                EventRoom();
                 break; 
 
             case 2: //HEAL
-                gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
-                gdm.ChangeState(GameDataManager.State.StartCombat);
-                //gdm.player.HealRoom(); 
+                HealRoom();
                 break;
 
             case 3: //COMBAT
-                if (tutorialDistance != 0 && distance < 5)
-                {
-                    switch (distance)
-                    {
-                        case 0: gdm.enemySpawnMan.SpawnEncounter(11); break; //Tutorial, Single shameling.
-                        case 2: gdm.enemySpawnMan.SpawnEncounter(2); break; //Tutorial, shameling and shamefool.
-                        case 4: gdm.enemySpawnMan.SpawnEncounter(1); break; //Tutorial, shameling and new year.
-                    }
-                }
-                else
-                {
-                    gdm.enemySpawnMan.SpawnRandomEncounter();
-                }
-                gdm.ChangeState(GameDataManager.State.StartCombat);
+                CombatRoom();
                 break;
 
             case 4: //SHOP
-                gdm.ChangeState(GameDataManager.State.Shop);
+                ShopRoom();
                 break;
 
             case 5: //NULL
@@ -238,5 +221,49 @@ public class RoomSelection : MonoBehaviour
         }
 
         DisplayPaths();
+    }
+    public void BossRoom()
+    {
+        gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
+        gdm.ChangeState(GameDataManager.State.StartCombat);
+    }
+    public void EventRoom()
+    {
+        // ~70% chance of a random event room, elsewise random chance for another random room.
+        int rand = Random.Range(0, 100);
+        if (rand > 30)
+        {
+            gdm.ChangeState(GameDataManager.State.Event);
+            gdm.eventMan.StartEvent(Random.Range(0, gdm.eventMan.eventObjects.Count));
+        }
+        else if (rand > 20) { CombatRoom(); }
+        else if (rand > 10) { HealRoom(); }
+        else { ShopRoom(); }
+    }
+    public void HealRoom()
+    {
+        gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
+        gdm.ChangeState(GameDataManager.State.StartCombat);
+    }
+    public void CombatRoom()
+    {
+        if (tutorialDistance != 0 && distance < 5)
+        {
+            switch (distance)
+            {
+                case 0: gdm.enemySpawnMan.SpawnEncounter(11); break; //Tutorial, Single shameling.
+                case 2: gdm.enemySpawnMan.SpawnEncounter(2); break; //Tutorial, shameling and shamefool.
+                case 4: gdm.enemySpawnMan.SpawnEncounter(1); break; //Tutorial, shameling and new year.
+            }
+        }
+        else
+        {
+            gdm.enemySpawnMan.SpawnRandomEncounter();
+        }
+        gdm.ChangeState(GameDataManager.State.StartCombat);
+    }
+    public void ShopRoom()
+    {
+        gdm.ChangeState(GameDataManager.State.Shop);
     }
 }
