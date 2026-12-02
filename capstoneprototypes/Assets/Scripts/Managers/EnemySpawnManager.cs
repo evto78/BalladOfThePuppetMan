@@ -27,8 +27,6 @@ public class EnemySpawnManager : MonoBehaviour
         int encounter = Random.Range(0, dl.allRandomEncounters.Count);
         encounter = dl.allEncounters.IndexOf(dl.allRandomEncounters[encounter]);
 
-        encounter = 12;
-
         SpawnEncounter(encounter);
     }
 }
