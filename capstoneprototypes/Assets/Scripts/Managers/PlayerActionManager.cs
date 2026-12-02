@@ -327,7 +327,24 @@ public class PlayerActionManager : MonoBehaviour
             if (!attackProcessed) { PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); }
         }
 
-        else if (onComingEvent.eventType == TimelineManager.EventType.Heal)
+        else if (onComingEvent.eventType == TimelineManager.EventType.HealLeft)
+        {
+            //Otherwise, Wait for up to half of the perfect window, and check again.
+            bool attackProcessed = false;
+            float tempTimer = perfectWindow;
+            while (tempTimer > 0 && attackProcessed == false)
+            {
+                if (perfectActive)
+                { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
+                tempTimer -= Time.deltaTime;
+                yield return new WaitForEndOfFrame();
+            }
+            tempTimer = 0;
+            //If the attack still wasn't parried, send it now.
+            if (!attackProcessed) { GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
+        }
+
+        else if (onComingEvent.eventType == TimelineManager.EventType.HealRight)
         {
             //Otherwise, Wait for up to half of the parry window, and check again.
             bool attackProcessed = false;
@@ -373,26 +390,53 @@ public class PlayerActionManager : MonoBehaviour
     //Gurby is about to heal the player
     public void GurbyHeal(TimelineManager.TimelineEvent healEvent, float delay)
     {
-        if (trueParry)
+        switch (healEvent.eventType)
         {
-            healEvent.removed = true;
-            TakeDamage(-healEvent.enemyAction.damage);
-            if (hp > mhp) { hp = mhp; }
-            ParryLanded();
-            if (delay > parryWindow * 0.4f && delay < parryWindow * 0.6f)
-            {
-                starRight.Play();
-            }
-            else
-            {
-                goodRight.Play();
-            }
-            Debug.Log(delay);
+            case TimelineManager.EventType.HealLeft:
+                if (truePerfect)
+                {
+                    healEvent.removed = true;
+                    TakeDamage(-healEvent.enemyAction.damage);
+                    if (hp > mhp) { hp = mhp; }
+                    PerfectLanded();
+                    if (delay > perfectWindow * 0.4f && delay < perfectWindow * 0.6f)
+                    {
+                        starLeft.Play();
+                    }
+                    else
+                    {
+                        goodLeft.Play();
+                    }
+                }
+                else
+                {
+                    //Add arrow color change to red for missed timing
+                }
+                break;
+
+            case TimelineManager.EventType.HealRight:
+                if (trueParry)
+                {
+                    healEvent.removed = true;
+                    TakeDamage(-healEvent.enemyAction.damage);
+                    if (hp > mhp) { hp = mhp; }
+                    ParryLanded();
+                    if (delay > parryWindow * 0.4f && delay < parryWindow * 0.6f)
+                    {
+                        starRight.Play();
+                    }
+                    else
+                    {
+                        goodRight.Play();
+                    }
+                }
+                else
+                {
+                    //Add arrow color change to red for missed timing
+                }
+                break;
         }
-        else
-        {
-            //Add arrow color change to red for missed timing
-        }
+        
     }
 
     //One of the players skills are about to activate

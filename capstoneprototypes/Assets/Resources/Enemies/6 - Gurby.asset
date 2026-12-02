@@ -17,13 +17,13 @@ MonoBehaviour:
   type: 4
   attackPatterns:
   - timelineChangePriority: 1
-    timelineCombatTimePref: 10
+    timelineCombatTimePref: 8
     timelineCombatSpeedPref: 1
     actionSequence:
     - actionType: 4
       oneOff: 1
       damage: 0
-      delayBeforeAction: 1
+      delayBeforeAction: 0.75
       delayAfterAction: 0
       playAnim: 0
       animOverrideBefore: -1
@@ -34,13 +34,33 @@ MonoBehaviour:
       oneOff: 0
       damage: 1
       delayBeforeAction: 0.25
-      delayAfterAction: 0.25
-      playAnim: 0
+      delayAfterAction: 0.5
+      playAnim: 1
       animOverrideBefore: -1
       animOverrideAfter: -1
-      animWindupStart: 0
-      animWinddownEnd: 0
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
+    - actionType: 6
+      oneOff: 0
+      damage: 1
+      delayBeforeAction: 0.5
+      delayAfterAction: 0.25
+      playAnim: 1
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
+    - actionType: 6
+      oneOff: 0
+      damage: 1
+      delayBeforeAction: 0.25
+      delayAfterAction: 0.25
+      playAnim: 1
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
   patternByRound: 00000000
   enemyName: Gurby
-  enemyDescription: Gurby! Parry to catch silk and heal!
+  enemyDescription: Gurby! Land perfects and parries on its ques to heal!
   enemySprite: {fileID: 0}
