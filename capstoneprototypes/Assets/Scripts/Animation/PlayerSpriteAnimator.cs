@@ -7,6 +7,7 @@ public class PlayerSpriteAnimator : MonoBehaviour
     public SpriteRenderer sr;
     PlayerActionManager player;
     TimelineManager timeline;
+    public GeneralAnimator spriteGAnim;
 
     public List<Sprite> spriteList;
 
@@ -31,6 +32,17 @@ public class PlayerSpriteAnimator : MonoBehaviour
         else { parryOverrideTimer = 0; }
 
         sr.sprite = spriteList[activeSprite];
+
+        if (player.gdm.gameState == GameDataManager.State.RoomSelection)
+        {
+            Vector3 flatCursorPos = new Vector3(0, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
+            spriteGAnim.transform.localPosition = Vector3.Lerp(spriteGAnim.transform.localPosition, flatCursorPos + (Vector3.up * 3.6f), Time.deltaTime * 5f);
+            if (spriteGAnim.transform.localPosition.y < 0) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 0f, 0f); }
+        }
+        else
+        {
+            spriteGAnim.StartCoroutine(spriteGAnim.GlideToPos(Vector3.zero, 0.3f, false));
+        }
     }
     // Am I about to attack, lets check the timeline!!!
     void CheckTimeline(bool parryActive, bool parryLanded, bool perfectActive, bool perfectLanded)
