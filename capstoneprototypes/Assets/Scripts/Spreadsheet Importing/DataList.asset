@@ -46,6 +46,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b9cbb2fefac28af438bcefd681b840a8, type: 2}
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}
   - {fileID: 11400000, guid: f6e8a5c4e4cdf6740ab7ac20f649dbe2, type: 2}
+  - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
   allRandomEncounters:
   - {fileID: 11400000, guid: 81cad993b47828847bb0439c014a9e22, type: 2}
   - {fileID: 11400000, guid: bae1960e09ff37746b85c20a0dce4916, type: 2}
@@ -56,6 +57,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b520f85517824664a899c3f402e6a0a3, type: 2}
   - {fileID: 11400000, guid: b015c2bed71df44449660da7bc6ff61d, type: 2}
   - {fileID: 11400000, guid: b9cbb2fefac28af438bcefd681b840a8, type: 2}
+  - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
   allScriptedEncounters:
   - {fileID: 11400000, guid: 0976b080ba773cc428bd1527d4eddae6, type: 2}
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}

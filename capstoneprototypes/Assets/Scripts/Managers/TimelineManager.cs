@@ -31,6 +31,7 @@ public class TimelineManager : MonoBehaviour
 
     [Header("Timekeeping")]
     public float combatTime;
+    public bool softPause;
     public float timePassed;
     public float prevTimePassed;
     int prevEventIndex;
@@ -83,6 +84,7 @@ public class TimelineManager : MonoBehaviour
     private void Start()
     {
         combatActive = false;
+        softPause = false;
         roomSelection.gameObject.SetActive(false);
         combatPause = true;
         markerPrefab.SetActive(false);
@@ -420,7 +422,7 @@ public class TimelineManager : MonoBehaviour
 
         UpdateVisuals();
         prevTimePassed = timePassed;
-        timePassed += Time.deltaTime * combatSpeed;
+        if (!softPause) { timePassed += Time.deltaTime * combatSpeed; }
         prevEventIndex = eventIndex;
 
         //If no enemies are left, rapidly speed up the combat speed.

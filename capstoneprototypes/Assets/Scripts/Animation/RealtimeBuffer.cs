@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class RealtimeBuffer : MonoBehaviour
+{
+    GameDataManager gdm;
+    TextMeshProUGUI txt;
+    float timer;
+    public Vector3 startPos;
+    public Vector3 screenPos;
+    GeneralAnimator gAnim;
+    private void Start()
+    {
+        gAnim = GetComponent<GeneralAnimator>();
+        transform.position = startPos;
+        timer = 0f;
+    }
+    public void IntroBuffer()
+    {
+        if (gdm == null) { gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>(); }
+        if (txt == null) { txt = GetComponentInChildren<TextMeshProUGUI>(); }
+
+        if (timer > 0f || !gdm.timeline.combatActive) { return; }
+
+        //transform.GetChild(0).gameObject.SetActive(true);
+
+        StartCoroutine(IntroBufferTiming());
+    }
+
+    IEnumerator IntroBufferTiming()
+    {
+        gdm.timeline.softPause = true;
+        timer = 3.5f;
+        txt.text = "3...";
+        gAnim.StartCoroutine(gAnim.GlideToPos(screenPos, 0.5f, false));
+
+        while (timer > 0)
+        {
+            if (timer > 2 && txt.text != "3...") { txt.text = "3..."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            else if (timer < 2 && timer > 1 && txt.text != "2..") { txt.text = "2.."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            else if (timer < 1 && timer > 0 && txt.text != "1.") { txt.text = "1."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+
+            timer -= Time.deltaTime * 2f;
+            yield return new WaitForEndOfFrame();
+        }
+        txt.text = "GO!";
+        gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/2f, 5f, 5f, -Vector3.one));
+        yield return new WaitForSeconds(0.5f);
+        //transform.GetChild(0).gameObject.SetActive(false);
+        gAnim.ResetAll();
+        gdm.timeline.softPause = false;
+        timer = 0f;
+        yield return null;
+    }
+}
