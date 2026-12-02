@@ -180,7 +180,7 @@ MonoBehaviour:
   mhp: 10
   hp: 10
   elementalType: 4
-  myData: {fileID: 11400000, guid: 901bc1496ba7b1644897ebda6b1dbb60, type: 2}
+  myData: {fileID: 0}
   attackPatterns: []
   patternByRound: 00000000
   recluseGaurd: 0
@@ -422,7 +422,7 @@ Transform:
   m_GameObject: {fileID: 5138674818666671235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -469,7 +469,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 3
-  m_Sprite: {fileID: 21300000, guid: 51c72be92d10649438e19b325ace5d2b, type: 3}
+  m_Sprite: {fileID: -1156984059, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -563,6 +563,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2742526880035886883}
     m_Modifications:
+    - target: {fileID: 1982505464869432668, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: d5662148c6968884782ca5ff27e5d6ca, type: 2}
+    - target: {fileID: 4665291888944680253, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.49019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 4665291888944680253, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.6784314
+      objectReference: {fileID: 0}
+    - target: {fileID: 4665291888944680253, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.51435566
+      objectReference: {fileID: 0}
+    - target: {fileID: 6781054996210059137, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9444764b69cfa1d4394ad1621d82a975, type: 2}
     - target: {fileID: 7884417606953655828, guid: 70ea6b9da6eed9d438ddf4fa3bec08a8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

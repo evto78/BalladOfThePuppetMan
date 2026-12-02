@@ -85458,6 +85458,106 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySpriteLibrary
       objectReference: {fileID: 0}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[2].animFrames.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[0]
+      value: 
+      objectReference: {fileID: -1156984059, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[1]
+      value: 
+      objectReference: {fileID: 1810282870, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[2]
+      value: 
+      objectReference: {fileID: -203086807, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[3]
+      value: 
+      objectReference: {fileID: 1635791805, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[4]
+      value: 
+      objectReference: {fileID: -144579461, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[5]
+      value: 
+      objectReference: {fileID: 718695211, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[6]
+      value: 
+      objectReference: {fileID: -1129472094, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[7]
+      value: 
+      objectReference: {fileID: -1726193897, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[8]
+      value: 
+      objectReference: {fileID: -84623566, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[9]
+      value: 
+      objectReference: {fileID: -306104707, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.data[0]
+      value: 
+      objectReference: {fileID: -1036574429, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.data[1]
+      value: 
+      objectReference: {fileID: -955257625, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.data[2]
+      value: 
+      objectReference: {fileID: -209632524, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.data[3]
+      value: 
+      objectReference: {fileID: -1646044616, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[1].animFrames.Array.data[4]
+      value: 
+      objectReference: {fileID: 1316466609, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[2].animFrames.Array.data[0]
+      value: 
+      objectReference: {fileID: -490318577, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[2].animFrames.Array.data[1]
+      value: 
+      objectReference: {fileID: 517959264, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[2].animFrames.Array.data[2]
+      value: 
+      objectReference: {fileID: -1404076802, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[2].animFrames.Array.data[3]
+      value: 
+      objectReference: {fileID: 1979263663, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[3].animFrames.Array.data[0]
+      value: 
+      objectReference: {fileID: -1156984059, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[10]
+      value: 
+      objectReference: {fileID: -1792553937, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
+    - target: {fileID: 3168140443607658135, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
+      propertyPath: globalSpriteList.Array.data[6].anims.Array.data[0].animFrames.Array.data[11]
+      value: 
+      objectReference: {fileID: 2070538950, guid: dfa96e36890f21b44b9a0c5ebcfe7f7d, type: 3}
     - target: {fileID: 4953547247860742782, guid: 81c6451a2ef135247bf1c76c610c3323, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.0944129

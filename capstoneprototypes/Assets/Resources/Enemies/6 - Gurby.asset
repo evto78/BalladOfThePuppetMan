@@ -35,31 +35,31 @@ MonoBehaviour:
       damage: 1
       delayBeforeAction: 0.25
       delayAfterAction: 0.5
-      playAnim: 0
+      playAnim: 1
       animOverrideBefore: -1
       animOverrideAfter: -1
-      animWindupStart: 0
-      animWinddownEnd: 0
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
     - actionType: 6
       oneOff: 0
       damage: 1
       delayBeforeAction: 0.5
       delayAfterAction: 0.25
-      playAnim: 0
+      playAnim: 1
       animOverrideBefore: -1
       animOverrideAfter: -1
-      animWindupStart: 0
-      animWinddownEnd: 0
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
     - actionType: 6
       oneOff: 0
       damage: 1
       delayBeforeAction: 0.25
       delayAfterAction: 0.25
-      playAnim: 0
+      playAnim: 1
       animOverrideBefore: -1
       animOverrideAfter: -1
-      animWindupStart: 0
-      animWinddownEnd: 0
+      animWindupStart: 0.25
+      animWinddownEnd: 0.25
   patternByRound: 00000000
   enemyName: Gurby
   enemyDescription: Gurby! Land perfects and parries on its ques to heal!
