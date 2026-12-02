@@ -33,13 +33,14 @@ public class TargetingArrow : MonoBehaviour
         for (int i = 0; i < orbs.Count; i++)
         {
             progress = (float)i / (float)(orbs.Count - 1);
-            if (i > orbs.Count - 4) { orbs[i].gameObject.SetActive(false); }
+            if (i > orbs.Count - 2) { orbs[i].gameObject.SetActive(false); }
             orbs[i].transform.position = new Vector3 (
                     Mathf.LerpUnclamped(startPos.x, modEndPos.x, 1f - leanCurve.Evaluate(1f - progress)),
-                    Mathf.LerpUnclamped(startPos.y, modEndPos.y, leanCurve.Evaluate(progress)),
-                    0 );
+                    Mathf.LerpUnclamped(startPos.y, modEndPos.y, leanCurve.Evaluate(progress)), 0);
         }
-        pointer.transform.position = orbs[orbs.Count-3].position;
+        pointer.transform.position = orbs[orbs.Count - 2].position;
         pointer.transform.LookAt(modEndPos, -Vector3.forward);
+        pointer.transform.position = orbs[orbs.Count - 1].position;
+
     }
 }
