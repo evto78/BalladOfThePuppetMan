@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 0 - Focus
   m_EditorClassIdentifier: 
   id: 0
+  sprite: {fileID: -1782220598, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
   statusName: Focus
   statusDescription: Your next attack will do 50% more damage for each stack of Focus.
     Lose all Focus when taking damage.

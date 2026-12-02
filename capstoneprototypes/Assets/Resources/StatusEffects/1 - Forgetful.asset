@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 1 - Forgetful
   m_EditorClassIdentifier: 
   id: 1
+  sprite: {fileID: 1221268648, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
   statusName: Forgetful
   statusDescription: You sometimes forget things. Reduce final damage and healing
     by 5%.

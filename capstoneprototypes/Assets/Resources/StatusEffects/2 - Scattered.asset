@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 2 - Scattered
   m_EditorClassIdentifier: 
   id: 2
+  sprite: {fileID: -808182357, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
   statusName: Scattered
   statusDescription: Your thoughts are a complete mess. Reduce final damage and healing
     by 10%. Reduce max hp by 2.

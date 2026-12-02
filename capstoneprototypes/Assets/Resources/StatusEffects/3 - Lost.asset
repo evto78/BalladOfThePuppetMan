@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 3 - Lost
   m_EditorClassIdentifier: 
   id: 3
+  sprite: {fileID: -421003055, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
   statusName: Lost
   statusDescription: Where am I again? Reduce final damage by 15%, final healing
     by 20%, max health by 5, and memory gain by 10%.
