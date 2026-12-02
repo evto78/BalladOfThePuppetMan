@@ -124,6 +124,8 @@ public class RewardManager : MonoBehaviour
                     rewards[i].image.sprite = buttonSprites[4];
                     break;
             }
+
+            rewardObjects[i].GetComponentInChildren<ReadoutOnHover>().readoutText = skills[i].skillDescription;
         }
     }
 
