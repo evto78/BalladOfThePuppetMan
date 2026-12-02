@@ -104,3 +104,9 @@ MonoBehaviour:
   - {fileID: 1094661651, guid: bb35f95c03ad25943b3d4bebae6924cd, type: 3}
   - {fileID: 204121612, guid: bb35f95c03ad25943b3d4bebae6924cd, type: 3}
   - {fileID: 1098352766, guid: bb35f95c03ad25943b3d4bebae6924cd, type: 3}
+  statusEffectSprites:
+  - {fileID: -1782220598, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
+  - {fileID: 1221268648, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
+  - {fileID: -808182357, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
+  - {fileID: -421003055, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}
+  - {fileID: -2024572537, guid: d954a85d6228f4c44894cf8303e1542e, type: 3}

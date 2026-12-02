@@ -7,6 +7,7 @@ public class StatusEffect : ScriptableObject
 {
     [Header("Functional")]
     public int id;
+    public Sprite sprite;
 
     [Header("Flavor")]
     public string statusName;

@@ -321,6 +321,12 @@ public class SpreadsheetToScriptableObject
             status.statusName = splitData[1];
             status.statusDescription = splitData[2];
 
+            int spriteIndex = i - 1;
+            if (spriteIndex < dataList.statusEffectSprites.Count && dataList.statusEffectSprites[spriteIndex] != null)
+            {
+                status.sprite = dataList.statusEffectSprites[spriteIndex];
+            }
+
             string fileName = $"{status.id} - {status.statusName}";
             AssetDatabase.CreateAsset(status, $"Assets/Resources/StatusEffects/{fileName}.asset");
             dataList.allStatusEffects.Add(status);
