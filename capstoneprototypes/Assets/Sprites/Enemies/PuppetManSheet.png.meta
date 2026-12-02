@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f4840fe9d44b70c41946075385babdfb
+guid: 8b4553ea9d6904e4ab6641a19664b1ff
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: P_Idle
+      name: PuppetHang
       rect:
         serializedVersion: 2
         x: 0
@@ -105,20 +105,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 96750a84441e9f34aad75be8761a02c8
-      internalID: 1928479980
+      spriteID: cbd5dd946929e8c488680171d450377a
+      internalID: 1126076255
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_Block
+      name: Puppet_Idle_0
       rect:
         serializedVersion: 2
         x: 32
@@ -126,20 +126,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d470795de3784045ae7fd7da8b26b24
-      internalID: 1735301062
+      spriteID: bf516053fabe0ab49a158252fa461d0c
+      internalID: 1617965962
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_Windup1
+      name: Puppet_Block0
       rect:
         serializedVersion: 2
         x: 64
@@ -147,20 +147,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0a2e1b70fe829d44da399c3d67e9b766
-      internalID: 342086560
+      spriteID: 9cfbac7090fa610428281d1ea1523e05
+      internalID: -1817303380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_Hurt
+      name: PuppetPreAtk_0
       rect:
         serializedVersion: 2
         x: 96
@@ -168,41 +168,41 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5e7cd614a64ad4949a385b6db99c5e56
-      internalID: 1506307125
+      spriteID: f98858f971b84d64f82b93cfef946dc3
+      internalID: -520849535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_ParryActive
+      name: PuppetHurt
       rect:
         serializedVersion: 2
-        x: 32
-        y: 128
+        x: 128
+        y: 160
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a46803251363a0b42988ea216bdbb43d
-      internalID: 168160439
+      spriteID: 0d4208d71a958154eb9c8068a2d0f575
+      internalID: 498159565
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_Windup2
+      name: Puppet_ParryActive
       rect:
         serializedVersion: 2
         x: 64
@@ -210,41 +210,41 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 15e13bb6073339f44b194afe0cde4420
-      internalID: 731232601
+      spriteID: f584cf671887ae745aeb8955cb4c1c1d
+      internalID: 1618232831
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_ParryLanded
+      name: PuppetPreAtk_1
       rect:
         serializedVersion: 2
-        x: 32
-        y: 96
+        x: 96
+        y: 128
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5109f1ffe8d58064a85fd77438f1779e
-      internalID: 878876358
+      spriteID: 8eb01ec447d07ab498a1daf6e7b31e18
+      internalID: 850633919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_PerfectLanded
+      name: Puppet_ParryLanded
       rect:
         serializedVersion: 2
         x: 64
@@ -252,77 +252,98 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69628af7e89713040ae10280c6cb95fd
-      internalID: -736365860
+      spriteID: 39ee38d09240f2e4b9e73eff2a09a5a1
+      internalID: 1045940507
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_Attack
+      name: PuppetPerfectLanded
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c98df04a07c5e04479d3515662d76bc6
+      internalID: 1936796825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PuppetAttack
+      rect:
+        serializedVersion: 2
+        x: 96
         y: 64
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 23483903558d859499bc18941d635ea7
-      internalID: 2118661395
+      spriteID: de90cf041efb66b4bb7fbdd65506cf48
+      internalID: -777575550
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_FollowThrough1
+      name: PuppetPostAtk0
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 32
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da06e25d48638cd4eb61a4fe904de1a1
-      internalID: -469475358
+      spriteID: d0bdd335c0c68d848966d7ef52e678d6
+      internalID: 1296796160
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: P_FollowThrough2
+      name: PuppetPostAtk1
       rect:
         serializedVersion: 2
-        x: 64
+        x: 96
         y: 0
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc69d893f1de2294089953338c77dcea
-      internalID: -1822368204
+      spriteID: 9d7d1c7ff67a6284886372b37b9a09ee
+      internalID: 247901653
       vertices: []
       indices: 
       edges: []
@@ -338,17 +359,18 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      P_Attack: 2118661395
-      P_Block: 1735301062
-      P_FollowThrough1: -469475358
-      P_FollowThrough2: -1822368204
-      P_Hurt: 1506307125
-      P_Idle: 1928479980
-      P_ParryActive: 168160439
-      P_ParryLanded: 878876358
-      P_PerfectLanded: -736365860
-      P_Windup1: 342086560
-      P_Windup2: 731232601
+      PuppetAttack: -777575550
+      PuppetHang: 1126076255
+      PuppetHurt: 498159565
+      PuppetPerfectLanded: 1936796825
+      PuppetPostAtk0: 1296796160
+      PuppetPostAtk1: 247901653
+      PuppetPreAtk_0: -520849535
+      PuppetPreAtk_1: 850633919
+      Puppet_Block0: -1817303380
+      Puppet_Idle_0: 1617965962
+      Puppet_ParryActive: 1618232831
+      Puppet_ParryLanded: 1045940507
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

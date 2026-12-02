@@ -35,13 +35,17 @@ public class PlayerSpriteAnimator : MonoBehaviour
 
         if (player.gdm.gameState == GameDataManager.State.RoomSelection)
         {
+            sr.sprite = spriteList[11]; //HangSprite;
             Vector3 flatCursorPos = new Vector3(0, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
             spriteGAnim.transform.localPosition = Vector3.Lerp(spriteGAnim.transform.localPosition, flatCursorPos + (Vector3.up * 3.6f), Time.deltaTime * 5f);
             if (spriteGAnim.transform.localPosition.y < 0) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 0f, 0f); }
+            if (spriteGAnim.transform.localPosition.y > 6.5f) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 6.5f, 0f); }
         }
-        else
+        else if (spriteGAnim.transform.localPosition != Vector3.zero)
         {
-            spriteGAnim.StartCoroutine(spriteGAnim.GlideToPos(Vector3.zero, 0.3f, false));
+            sr.sprite = spriteList[11]; //HangSprite;
+            spriteGAnim.StartCoroutine(spriteGAnim.GlideToPos(Vector3.zero, 0.1f, false));
+            if (Vector3.Distance(spriteGAnim.transform.localPosition, Vector3.zero) < 0.05f) { spriteGAnim.ResetAll(); spriteGAnim.transform.localPosition = Vector3.zero; }
         }
     }
     // Am I about to attack, lets check the timeline!!!

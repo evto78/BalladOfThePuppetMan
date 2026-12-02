@@ -31124,6 +31124,14 @@ PrefabInstance:
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
+      propertyPath: markerSprites.Array.data[2]
+      value: 
+      objectReference: {fileID: -1839983979, guid: 88ffee51a15948f44ae96c81d2642e32, type: 3}
+    - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
+      propertyPath: markerSprites.Array.data[3]
+      value: 
+      objectReference: {fileID: 1514977960, guid: 88ffee51a15948f44ae96c81d2642e32, type: 3}
+    - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
       propertyPath: markerSprites.Array.data[5]
       value: 
       objectReference: {fileID: -1427112758, guid: 991205014a5d4f441856b4e670e6fc77, type: 3}
@@ -79532,10 +79540,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7005099938305749997, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1617965962, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 7005099938305749997, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
       propertyPath: spriteGAnim
       value: 
       objectReference: {fileID: 1191142449884842655}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[0]
+      value: 
+      objectReference: {fileID: 1617965962, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[1]
+      value: 
+      objectReference: {fileID: -1817303380, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[2]
+      value: 
+      objectReference: {fileID: 1618232831, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[3]
+      value: 
+      objectReference: {fileID: 1045940507, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[4]
+      value: 
+      objectReference: {fileID: -520849535, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[5]
+      value: 
+      objectReference: {fileID: 850633919, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[6]
+      value: 
+      objectReference: {fileID: 1936796825, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[7]
+      value: 
+      objectReference: {fileID: -777575550, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[8]
+      value: 
+      objectReference: {fileID: 1296796160, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[9]
+      value: 
+      objectReference: {fileID: 247901653, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[10]
+      value: 
+      objectReference: {fileID: 498159565, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
+    - target: {fileID: 8049032091685368057, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: spriteList.Array.data[11]
+      value: 
+      objectReference: {fileID: 1126076255, guid: 8b4553ea9d6904e4ab6641a19664b1ff, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -80060,6 +80128,14 @@ PrefabInstance:
       propertyPath: markerSprites.Array.size
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
+      propertyPath: markerSprites.Array.data[2]
+      value: 
+      objectReference: {fileID: -1839983979, guid: 88ffee51a15948f44ae96c81d2642e32, type: 3}
+    - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
+      propertyPath: markerSprites.Array.data[3]
+      value: 
+      objectReference: {fileID: 1514977960, guid: 88ffee51a15948f44ae96c81d2642e32, type: 3}
     - target: {fileID: 1362381657878366843, guid: a538145d0da965b48aeb3091da4e07ee, type: 3}
       propertyPath: markerSprites.Array.data[5]
       value: 
