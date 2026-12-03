@@ -24,6 +24,7 @@ public class GameDataManager : MonoBehaviour
     public CameraGlide camGlide;
     public TutorialManager tutorialMan;
     public EventManager eventMan;
+    //public InventoryManager inventory;
 
     private void Awake()
     {
@@ -66,11 +67,14 @@ public class GameDataManager : MonoBehaviour
             case State.StartCombat:
                 timeline.StartCombat();
                 break;
-            case State.TurnBasedCombat: 
+            case State.TurnBasedCombat:
+                //inventory.ChangeInventoryUI(true);
                 break;
-            case State.RealTimeCombat: 
+            case State.RealTimeCombat:
+                //inventory.ChangeInventoryUI(false);
                 break;
-            case State.CombatEnd: 
+            case State.CombatEnd:
+                //inventory.ChangeInventoryUI(true);
                 ChangeState(State.RewardSelection);
                 break;
             case State.RewardSelection:
