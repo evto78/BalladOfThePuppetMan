@@ -11,22 +11,39 @@ public class SkillBlock : MonoBehaviour
     List<SpriteRenderer> srs;
     PlayerActionManager player;
     TimelineManager.TimelineEvent representedEvent;
+    GeneralAnimator gAnim;
 
     bool isHoveredOver;
     float hoverTime;
     public Color idleColor;
     public Color hoverColor;
+    public Color invalidColor;
+    public bool invalidPlacement;
 
     private void Awake()
     {
+        gAnim = GetComponent<GeneralAnimator>();
         player = GameObject.Find("Player").GetComponent<PlayerActionManager>();
         srs = new List<SpriteRenderer>();
         srs.AddRange(GetComponentsInChildren<SpriteRenderer>());
         hoverTime = 0f;
     }
 
-    public void SetUpBlock(Vector3 initialPos, Vector3 endPos, TimelineManager.TimelineEvent tEvent)
+    public void SetUpBlock(Vector3 initialPos, Vector3 endPos, TimelineManager.TimelineEvent tEvent, bool isInvalid)
     {
+        invalidPlacement = isInvalid;
+        foreach (SpriteRenderer sr in srs)
+        {
+            if (invalidPlacement)
+            {
+                sr.color = invalidColor;
+            }
+            else
+            {
+                sr.color = Color.Lerp(idleColor, hoverColor, hoverTime);
+            }
+        }
+
         representedEvent = tEvent;
 
         transform.localPosition = initialPos;
@@ -38,6 +55,8 @@ public class SkillBlock : MonoBehaviour
 
     private void Update()
     {
+        if (invalidPlacement && Input.GetMouseButtonDown(0)) { gAnim.StartCoroutine(gAnim.Shake(Vector3.up/4f,6f,6f,-Vector3.one)); }
+
         isHoveredOver = IsTouchingMouse(gameObject);
 
         if (isHoveredOver) { hoverTime += Time.deltaTime * 10f; }
@@ -46,7 +65,14 @@ public class SkillBlock : MonoBehaviour
 
         foreach (SpriteRenderer sr in srs)
         {
-            sr.color = Color.Lerp(idleColor, hoverColor, hoverTime);
+            if (invalidPlacement)
+            {
+                sr.color = invalidColor;
+            }
+            else
+            {
+                sr.color = Color.Lerp(idleColor, hoverColor, hoverTime);
+            }
         }
 
         if (isHoveredOver && Input.GetMouseButtonUp(0) && representedEvent != null) 

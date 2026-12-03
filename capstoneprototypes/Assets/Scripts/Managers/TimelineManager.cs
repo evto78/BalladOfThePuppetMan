@@ -564,7 +564,7 @@ public class TimelineManager : MonoBehaviour
         SkillBlock newBlock = Instantiate(skillBlockPrefab, transform.GetChild(0)).GetComponent<SkillBlock>();
         Vector3 initialPos = new Vector3(Mathf.Lerp(minMaxPos.x, minMaxPos.y, timePassedIndex / resolution), 0, 0);
         Vector3 endPos = new Vector3(Mathf.Lerp(minMaxPos.x, minMaxPos.y, index / resolution), 0, 0);
-        newBlock.SetUpBlock(initialPos, endPos, mostRecentAddedEvent);
+        newBlock.SetUpBlock(initialPos, endPos, mostRecentAddedEvent, false);
         newBlock.gameObject.SetActive(true);
 
         mostRecentAddedEvent.skillBlock = newBlock.gameObject;
@@ -574,17 +574,19 @@ public class TimelineManager : MonoBehaviour
         skillBlockPrefab.SetActive(true);
         SkillBlock previewBlock = skillBlockPrefab.GetComponent<SkillBlock>();
         Vector3 initialPos = new Vector3(Mathf.Lerp(minMaxPos.x, minMaxPos.y, timePassedIndex / resolution), 0, 0);
-        Vector3 endPos = new Vector3(Mathf.Lerp(minMaxPos.x, minMaxPos.y, index / resolution), 0, 0);
-        previewBlock.SetUpBlock(initialPos, endPos, null);
+        Vector3 endPos = new Vector3(Mathf.LerpUnclamped(minMaxPos.x, minMaxPos.y, index / resolution), 0, 0);
 
-        if (!skillIsPlaceable) {  }
+        //Not enough time!
+        if (index > resolution) { previewBlock.SetUpBlock(initialPos, endPos, null, true); }
+        else if (!skillIsPlaceable) { previewBlock.SetUpBlock(initialPos, endPos, null, true); }
+        else { previewBlock.SetUpBlock(initialPos, endPos, null, false); }
 
         if (skill.perfectable)
         {
             markerPrefab.SetActive(true);
             MarkerObject markObj = markerPrefab.GetComponent<MarkerObject>();
             markObj.SetType(EventType.PlayerAtk);
-            markerPrefab.transform.localPosition = new Vector3(Mathf.Lerp(minMaxPos.x, minMaxPos.y, index / resolution), 0, 0);
+            markerPrefab.transform.localPosition = new Vector3(Mathf.LerpUnclamped(minMaxPos.x, minMaxPos.y, index / resolution), 0, 0);
         }
     }
     public void StopPreviewSkillBlock()
