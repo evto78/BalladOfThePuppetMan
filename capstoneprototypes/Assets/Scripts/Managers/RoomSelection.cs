@@ -17,6 +17,7 @@ public class RoomSelection : MonoBehaviour
     public int distance;
     public int tutorialDistance;
     GameDataManager gdm;
+    public RoomTransitionAnim roomTransitionAnim;
     public int lastSelectedRoom;
     void Start()
     {
@@ -165,9 +166,31 @@ public class RoomSelection : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            if (IsTouchingMouse(optionSprites[0].gameObject)) { SelectRoom(0); }
-            else if (IsTouchingMouse(optionSprites[1].gameObject)) { SelectRoom(1); }
-            else if (IsTouchingMouse(optionSprites[2].gameObject)) { SelectRoom(2); }
+            if (IsTouchingMouse(optionSprites[0].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(0)); }
+            else if (IsTouchingMouse(optionSprites[1].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(1)); }
+            else if (IsTouchingMouse(optionSprites[2].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(2)); }
+        }
+    }
+    bool bufferActive = false;
+    IEnumerator RoomSelectTransitionBuffer(int roomSelected)
+    {
+        bufferActive = true;
+        float roomData = paths[distance].x;
+        switch (roomSelected)
+        {
+            case 0: roomData = paths[distance].x; break;
+            case 1: roomData = paths[distance].y; break;
+            case 2: roomData = paths[distance].z; break;
+        }
+        if (Mathf.Abs(Mathf.RoundToInt(roomData)) == 5) { bufferActive = false; SelectRoom(roomSelected); yield return null; }
+        else
+        {
+            roomTransitionAnim.StartRoomTransition();
+            while (roomTransitionAnim.transitionInProgress) { yield return new WaitForEndOfFrame(); }
+
+            bufferActive = false;
+            SelectRoom(roomSelected);
+            yield return null;
         }
     }
     void SelectRoom(int option)
