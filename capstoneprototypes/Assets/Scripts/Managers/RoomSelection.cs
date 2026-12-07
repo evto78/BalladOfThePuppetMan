@@ -252,6 +252,7 @@ public class RoomSelection : MonoBehaviour
     {
         //Make enemy spawn points move with the next background.
         enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
     }
@@ -278,6 +279,7 @@ public class RoomSelection : MonoBehaviour
     {
         //Make enemy spawn points move with the next background.
         enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
     }
@@ -294,6 +296,7 @@ public class RoomSelection : MonoBehaviour
     {
         //Make enemy spawn points move with the next background.
         enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         if (tutorialDistance != 0 && distance < 5)
         {
