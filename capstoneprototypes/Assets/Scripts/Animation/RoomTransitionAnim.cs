@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class RoomTransitionAnim : MonoBehaviour
 {
+    public RoomSelection roomSelection;
+
     public GameObject perspectiveCam;
     public GameObject backstage;
 
@@ -21,7 +23,6 @@ public class RoomTransitionAnim : MonoBehaviour
     }
     public void StartRoomTransition()
     {
-        if (transitionInProgress) { return; }
         transitionInProgress = true;
         progress = 0f;
 
@@ -35,9 +36,10 @@ public class RoomTransitionAnim : MonoBehaviour
         perspectiveCam.SetActive(true);
         backstage.SetActive(true);
 
+        anim.speed = 1f;
         anim.SetTrigger("Start");
 
-        progress = 2.25f; // <- the length in seconds of the transition animation
+        progress = 2.25f / anim.speed; // <- the length in seconds of the transition animation
         while(progress > 0) 
         {
             progress -= Time.deltaTime;
@@ -45,11 +47,12 @@ public class RoomTransitionAnim : MonoBehaviour
         }
 
         perspectiveCam.SetActive(false);
-        backstage.SetActive(true);
+        backstage.SetActive(false);
 
         transitionInProgress = false;
         parralaxBG.forceNormal = false;
         nextParralaxBG.forceNormal = false;
+        roomSelection.TransitionOver();
         yield return null;
     }
 }

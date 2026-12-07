@@ -199,10 +199,10 @@ public class RoomSelection : MonoBehaviour
             else { lastSelectedRoom = 4; } //Shop room instead
         }
 
-        StartCoroutine(RoomSelectTransitionBuffer(roomData, lastSelectedRoom));
+        TransitionBufferStart(roomData, lastSelectedRoom);
     }
-    bool bufferActive = false;
-    IEnumerator RoomSelectTransitionBuffer(float roomData, int roomType)
+    public bool bufferActive = false;
+    void TransitionBufferStart (float roomData, int roomType)
     {
         bufferActive = true;
 
@@ -217,10 +217,11 @@ public class RoomSelection : MonoBehaviour
         }
 
         roomTransitionAnim.StartRoomTransition();
-        while (roomTransitionAnim.transitionInProgress) { yield return new WaitForEndOfFrame(); }
-
+    }
+    public void TransitionOver()
+    {
         //Run what should happen for this room AFTER the transition.
-        switch (Mathf.Abs(Mathf.RoundToInt(roomType)))
+        switch (Mathf.Abs(Mathf.RoundToInt(lastSelectedRoom)))
         {
             case 0: BossRoom(); break;
             case 1: EventRoom(); break;
@@ -245,7 +246,6 @@ public class RoomSelection : MonoBehaviour
         DisplayPaths();
 
         bufferActive = false;
-        yield return null;
     }
 
     public void BeforeBossRoom()

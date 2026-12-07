@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8b4553ea9d6904e4ab6641a19664b1ff
+guid: d4a1915d04d06b74db1dc9b53bc16df0
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PuppetHang
+      name: Puppet_Idle
       rect:
         serializedVersion: 2
         x: 0
@@ -105,20 +105,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cbd5dd946929e8c488680171d450377a
-      internalID: 1126076255
+      spriteID: cb78ddcdbb7ff884186ccec016236a76
+      internalID: 335669027
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Puppet_Idle_0
+      name: Puppet_ParryStart
       rect:
         serializedVersion: 2
         x: 32
@@ -126,20 +126,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf516053fabe0ab49a158252fa461d0c
-      internalID: 1617965962
+      spriteID: d4bf06865aee85d4282ca2a580184ca6
+      internalID: -1008412850
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Puppet_Block0
+      name: Puppet_Swing_0
       rect:
         serializedVersion: 2
         x: 64
@@ -147,20 +147,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9cfbac7090fa610428281d1ea1523e05
-      internalID: -1817303380
+      spriteID: 0c7ec931b3572874dbf658baae772955
+      internalID: -966392464
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetPreAtk_0
+      name: Puppet_Hurt
       rect:
         serializedVersion: 2
         x: 96
@@ -168,20 +168,20 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f98858f971b84d64f82b93cfef946dc3
-      internalID: -520849535
+      spriteID: 073b3f2b5fa42f34fa6057ab364cdd64
+      internalID: 372526261
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetHurt
+      name: Puppet_Hang
       rect:
         serializedVersion: 2
         x: 128
@@ -189,14 +189,35 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d4208d71a958154eb9c8068a2d0f575
-      internalID: 498159565
+      spriteID: 97b6b70a82d046e4daf7087c068ddba0
+      internalID: 1533702228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puppet_Lean
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee21ae174545f3a48b5b86a3bf2fc2f2
+      internalID: 1064515713
       vertices: []
       indices: 
       edges: []
@@ -205,40 +226,61 @@ TextureImporter:
       name: Puppet_ParryActive
       rect:
         serializedVersion: 2
-        x: 64
+        x: 32
         y: 128
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f584cf671887ae745aeb8955cb4c1c1d
-      internalID: 1618232831
+      spriteID: 58c61396489756d4fb2f1d6d580fb2ad
+      internalID: 105259683
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetPreAtk_1
+      name: Puppet_Swing_1
       rect:
         serializedVersion: 2
-        x: 96
+        x: 64
         y: 128
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8eb01ec447d07ab498a1daf6e7b31e18
-      internalID: 850633919
+      spriteID: 5b4ef80fd27fa8240abd3b45b58ce6a0
+      internalID: -1443132281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puppet_Hold
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84bdb21c8abcd1349919ce85ad54d3c2
+      internalID: -1241122657
       vertices: []
       indices: 
       edges: []
@@ -247,103 +289,103 @@ TextureImporter:
       name: Puppet_ParryLanded
       rect:
         serializedVersion: 2
+        x: 32
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c065a10a1cd4ea349aa6e86aa4813ecc
+      internalID: 327802394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Puppet_PerfectLanded
+      rect:
+        serializedVersion: 2
         x: 64
         y: 96
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39ee38d09240f2e4b9e73eff2a09a5a1
-      internalID: 1045940507
+      spriteID: c55716231f3e6ff449318c498d22ecea
+      internalID: 1361087889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetPerfectLanded
+      name: Puppet_SwingHit
       rect:
         serializedVersion: 2
-        x: 96
-        y: 96
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c98df04a07c5e04479d3515662d76bc6
-      internalID: 1936796825
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: PuppetAttack
-      rect:
-        serializedVersion: 2
-        x: 96
+        x: 64
         y: 64
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de90cf041efb66b4bb7fbdd65506cf48
-      internalID: -777575550
+      spriteID: 781b8263a5ede774b869190d99a29c30
+      internalID: -312963369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetPostAtk0
+      name: Puppet_Swing_2
       rect:
         serializedVersion: 2
-        x: 96
+        x: 64
         y: 32
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0bdd335c0c68d848966d7ef52e678d6
-      internalID: 1296796160
+      spriteID: 541bda1f7caab33419f7e487d100a9ee
+      internalID: 938950798
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: PuppetPostAtk1
+      name: Puppet_Swing_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 64
         y: 0
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d7d1c7ff67a6284886372b37b9a09ee
-      internalID: 247901653
+      spriteID: 1a0e2f0915b090e4ea8b15d03658ff3b
+      internalID: 401177241
       vertices: []
       indices: 
       edges: []
@@ -359,18 +401,20 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      PuppetAttack: -777575550
-      PuppetHang: 1126076255
-      PuppetHurt: 498159565
-      PuppetPerfectLanded: 1936796825
-      PuppetPostAtk0: 1296796160
-      PuppetPostAtk1: 247901653
-      PuppetPreAtk_0: -520849535
-      PuppetPreAtk_1: 850633919
-      Puppet_Block0: -1817303380
-      Puppet_Idle_0: 1617965962
-      Puppet_ParryActive: 1618232831
-      Puppet_ParryLanded: 1045940507
+      Puppet_Hang: 1533702228
+      Puppet_Hold: -1241122657
+      Puppet_Hurt: 372526261
+      Puppet_Idle: 335669027
+      Puppet_Lean: 1064515713
+      Puppet_ParryActive: 105259683
+      Puppet_ParryLanded: 327802394
+      Puppet_ParryStart: -1008412850
+      Puppet_PerfectLanded: 1361087889
+      Puppet_SwingHit: -312963369
+      Puppet_Swing_0: -966392464
+      Puppet_Swing_1: -1443132281
+      Puppet_Swing_2: 938950798
+      Puppet_Swing_3: 401177241
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

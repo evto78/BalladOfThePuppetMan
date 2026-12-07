@@ -109,7 +109,7 @@ public class GameDataManager : MonoBehaviour
 
     void UIUpdate()
     {
-        roomSelection.gameObject.SetActive(gameState == State.RoomSelection);
+        roomSelection.gameObject.SetActive(gameState == State.RoomSelection && !roomSelection.bufferActive);
         rewardManager.gameObject.SetActive(gameState == State.RewardSelection);
         shopManager.gameObject.SetActive(gameState == State.Shop);
     }
