@@ -24,6 +24,8 @@ public class BGParralax : MonoBehaviour
     public Vector2 speed;
     public Vector2 inputIntensity;
 
+    public bool forceNormal;
+
     private void Start()
     {
         delayInput = Vector2.zero;
@@ -52,7 +54,8 @@ public class BGParralax : MonoBehaviour
         if (xTimer > 1) { xTimer--; }
         if (yTimer > 1) { yTimer--; }
 
-        GetInput();
+        if (forceNormal) { xIn = 0f; yIn = 0f; }
+        else { GetInput(); }
 
         float modX = xIn;
         float modY = yIn;

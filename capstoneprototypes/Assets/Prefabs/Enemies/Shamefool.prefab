@@ -445,6 +445,7 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: 69b9d84f21e15fb449f5463d978df7b9, type: 2}
   attackPatterns: []
   patternByRound: 00000000
+  recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
 --- !u!114 &6540695596742768368
 MonoBehaviour:
@@ -478,7 +479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75825fb7ba7d3134b84132d1d8805c65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocal: 0
+  isLocal: 1
 --- !u!1 &7110514677949455749
 GameObject:
   m_ObjectHideFlags: 0

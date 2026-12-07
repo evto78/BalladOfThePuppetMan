@@ -16,6 +16,8 @@ public class PlayerSpriteAnimator : MonoBehaviour
     public float parryOverrideTimer = 0f;
     public float hitOverrideTimer = 0f;
 
+    float xSway = 0f;
+    float swayTimer = 0f;
     void Start()
     {
         player = GetComponent<PlayerActionManager>();
@@ -36,7 +38,14 @@ public class PlayerSpriteAnimator : MonoBehaviour
         if (player.gdm.gameState == GameDataManager.State.RoomSelection)
         {
             sr.sprite = spriteList[11]; //HangSprite;
-            Vector3 flatCursorPos = new Vector3(0, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
+
+            //xSway
+            swayTimer += Time.deltaTime;
+            if (swayTimer > 2 * Mathf.PI) { swayTimer -= 2 * Mathf.PI; }
+            xSway = Mathf.Sin(swayTimer) * 0.5f;
+
+            //Vertical Position
+            Vector3 flatCursorPos = new Vector3(xSway, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
             spriteGAnim.transform.localPosition = Vector3.Lerp(spriteGAnim.transform.localPosition, flatCursorPos + (Vector3.up * 3.6f), Time.deltaTime * 5f);
             if (spriteGAnim.transform.localPosition.y < 0) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 0f, 0f); }
             if (spriteGAnim.transform.localPosition.y > 6.5f) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 6.5f, 0f); }

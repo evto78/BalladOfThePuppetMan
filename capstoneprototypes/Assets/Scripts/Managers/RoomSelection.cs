@@ -19,9 +19,11 @@ public class RoomSelection : MonoBehaviour
     GameDataManager gdm;
     public RoomTransitionAnim roomTransitionAnim;
     public int lastSelectedRoom;
+    Transform enemySpawnPositions;
     void Start()
     {
         gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
+        enemySpawnPositions = gdm.enemySpawnMan.transform.GetChild(0);
 
         distance = 0;
         paths = new List<Vector3>();
@@ -166,31 +168,9 @@ public class RoomSelection : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            if (IsTouchingMouse(optionSprites[0].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(0)); }
-            else if (IsTouchingMouse(optionSprites[1].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(1)); }
-            else if (IsTouchingMouse(optionSprites[2].gameObject) && !bufferActive) { StartCoroutine(RoomSelectTransitionBuffer(2)); }
-        }
-    }
-    bool bufferActive = false;
-    IEnumerator RoomSelectTransitionBuffer(int roomSelected)
-    {
-        bufferActive = true;
-        float roomData = paths[distance].x;
-        switch (roomSelected)
-        {
-            case 0: roomData = paths[distance].x; break;
-            case 1: roomData = paths[distance].y; break;
-            case 2: roomData = paths[distance].z; break;
-        }
-        if (Mathf.Abs(Mathf.RoundToInt(roomData)) == 5) { bufferActive = false; SelectRoom(roomSelected); yield return null; }
-        else
-        {
-            roomTransitionAnim.StartRoomTransition();
-            while (roomTransitionAnim.transitionInProgress) { yield return new WaitForEndOfFrame(); }
-
-            bufferActive = false;
-            SelectRoom(roomSelected);
-            yield return null;
+            if (IsTouchingMouse(optionSprites[0].gameObject) && !bufferActive) { SelectRoom(0); }
+            else if (IsTouchingMouse(optionSprites[1].gameObject) && !bufferActive) { SelectRoom(1); }
+            else if (IsTouchingMouse(optionSprites[2].gameObject) && !bufferActive) { SelectRoom(2); }
         }
     }
     void SelectRoom(int option)
@@ -204,30 +184,49 @@ public class RoomSelection : MonoBehaviour
             case 2: roomData = paths[distance].z; break;
         }
         lastSelectedRoom = Mathf.Abs(Mathf.RoundToInt(roomData));
-        switch (Mathf.Abs(Mathf.RoundToInt(roomData)))
+
+        if (lastSelectedRoom == 5) { return; } //NULL, Dont allow this room to be selected.
+        else if (lastSelectedRoom == 1) //Random event room, see if it rolled to be something else instead...
         {
-            case 0: //BOSS
-                BossRoom();
-                break; 
+            // ~70% chance of a random event room, elsewise random chance for another random room.
+            int rand = Random.Range(0, 100);
+            if (rand > 30)
+            {
+                //It remains a event room.
+            }
+            else if (rand > 20) { lastSelectedRoom = 2; } //Heal room instead
+            else if (rand > 10) { lastSelectedRoom = 3; } //Combat room instead
+            else { lastSelectedRoom = 4; } //Shop room instead
+        }
 
-            case 1: //EVENT
-                EventRoom();
-                break; 
+        StartCoroutine(RoomSelectTransitionBuffer(roomData, lastSelectedRoom));
+    }
+    bool bufferActive = false;
+    IEnumerator RoomSelectTransitionBuffer(float roomData, int roomType)
+    {
+        bufferActive = true;
 
-            case 2: //HEAL
-                HealRoom();
-                break;
+        //Run what should happen for this room BEFORE the transition.
+        switch (Mathf.Abs(Mathf.RoundToInt(roomType)))
+        {
+            case 0: BeforeBossRoom(); break;
+            case 1: BeforeEventRoom(); break;
+            case 2: BeforeHealRoom(); break;
+            case 3: BeforeCombatRoom(); break;
+            case 4: BeforeShopRoom(); break;
+        }
 
-            case 3: //COMBAT
-                CombatRoom();
-                break;
+        roomTransitionAnim.StartRoomTransition();
+        while (roomTransitionAnim.transitionInProgress) { yield return new WaitForEndOfFrame(); }
 
-            case 4: //SHOP
-                ShopRoom();
-                break;
-
-            case 5: //NULL
-                return; //Dont allow this room to be selected.
+        //Run what should happen for this room AFTER the transition.
+        switch (Mathf.Abs(Mathf.RoundToInt(roomType)))
+        {
+            case 0: BossRoom(); break;
+            case 1: EventRoom(); break;
+            case 2: HealRoom(); break;
+            case 3: CombatRoom(); break;
+            case 4: ShopRoom(); break;
         }
 
         //Play the tutorials for the room, if tutorial is active
@@ -238,38 +237,64 @@ public class RoomSelection : MonoBehaviour
 
         distance++;
 
-        if (distance >= paths.Count-5)
+        if (distance >= paths.Count - 5)
         {
             GeneratePaths();
         }
 
         DisplayPaths();
+
+        bufferActive = false;
+        yield return null;
+    }
+
+    public void BeforeBossRoom()
+    {
+        //Make enemy spawn points move with the next background.
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+
+        gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
     }
     public void BossRoom()
     {
-        gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
+        //Bring enemy spawn points back to their normal position.
+        enemySpawnPositions.SetParent(gdm.enemySpawnMan.transform);
+        enemySpawnPositions.localPosition = Vector3.zero;
+
         gdm.ChangeState(GameDataManager.State.StartCombat);
+    }
+
+    public void BeforeEventRoom()
+    {
+
     }
     public void EventRoom()
     {
-        // ~70% chance of a random event room, elsewise random chance for another random room.
-        int rand = Random.Range(0, 100);
-        if (rand > 30)
-        {
-            gdm.ChangeState(GameDataManager.State.Event);
-            gdm.eventMan.StartEvent(Random.Range(0, gdm.eventMan.eventObjects.Count));
-        }
-        else if (rand > 20) { CombatRoom(); }
-        else if (rand > 10) { HealRoom(); }
-        else { ShopRoom(); }
+        gdm.ChangeState(GameDataManager.State.Event);
+        gdm.eventMan.StartEvent(Random.Range(0, gdm.eventMan.eventObjects.Count));
+    }
+
+    public void BeforeHealRoom()
+    {
+        //Make enemy spawn points move with the next background.
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+
+        gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
     }
     public void HealRoom()
     {
-        gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
+        //Bring enemy spawn points back to their normal position.
+        enemySpawnPositions.SetParent(gdm.enemySpawnMan.transform);
+        enemySpawnPositions.localPosition = Vector3.zero;
+
         gdm.ChangeState(GameDataManager.State.StartCombat);
     }
-    public void CombatRoom()
+
+    public void BeforeCombatRoom()
     {
+        //Make enemy spawn points move with the next background.
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+
         if (tutorialDistance != 0 && distance < 5)
         {
             switch (distance)
@@ -283,7 +308,19 @@ public class RoomSelection : MonoBehaviour
         {
             gdm.enemySpawnMan.SpawnRandomEncounter();
         }
+    }
+    public void CombatRoom()
+    {
+        //Bring enemy spawn points back to their normal position.
+        enemySpawnPositions.SetParent(gdm.enemySpawnMan.transform);
+        enemySpawnPositions.localPosition = Vector3.zero;
+
         gdm.ChangeState(GameDataManager.State.StartCombat);
+    }
+
+    public void BeforeShopRoom()
+    {
+
     }
     public void ShopRoom()
     {
