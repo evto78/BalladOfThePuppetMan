@@ -56,6 +56,7 @@ public class TimelineManager : MonoBehaviour
     public List<TimelineEvent> sortedEventList;
     public List<float> sortedTimeUntil;
     public List<Enemy> activeEnemies;
+    float endBufferTimer;
 
     [Header("References")]
     public CameraGlide camGlide;
@@ -413,8 +414,9 @@ public class TimelineManager : MonoBehaviour
     }
     void UpdateCombat()
     {
+        //Run the events of the timeline, and progress it forward.
         eventIndex = Mathf.FloorToInt((timePassed / combatTime) * resolution);
-        int previewIndex = eventIndex + IndexFromTime(player.parryWindow/2f);
+        int previewIndex = eventIndex + IndexFromTime(player.parryWindow / 2f);
 
         //Don't run the same event index multiple times but run all events that still need to be run
         int catchUp = eventIndex - prevEventIndex;
@@ -447,9 +449,23 @@ public class TimelineManager : MonoBehaviour
         prevEventIndex = eventIndex;
 
         //If no enemies are left, rapidly speed up the combat speed.
-        if (activeEnemies.Count == 0) { combatSpeed = Mathf.Clamp(combatSpeed, 1f, 100f); combatSpeed += Time.deltaTime * 5; }
+        if (activeEnemies.Count == 0) 
+        { 
+            //Remove player events so they dont show up.
+            foreach (TimelineEvent e in eventList)
+            {
+                if (e.eventType == EventType.PlayerAtk) { RemoveEventAndMarker(e, false); }
+            }
+            combatSpeed = Mathf.Clamp(combatSpeed, 1f, 100f); combatSpeed += Time.deltaTime * 5; 
+        }
 
-        if (eventIndex > resolution) { EndRound(); }
+        //If the round would end, set a timer for 0.5s, then end the round.
+        if (endBufferTimer > 0)
+        {
+            endBufferTimer -= Time.deltaTime;
+            if (endBufferTimer <= 0) { EndRound(); }
+        }
+        else if (eventIndex > resolution) { endBufferTimer = 0.5f; }
     }
     public void AddBeatMarker(int index, bool full)
     {

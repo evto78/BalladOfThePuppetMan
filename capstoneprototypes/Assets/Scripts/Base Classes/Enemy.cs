@@ -302,7 +302,17 @@ public class Enemy : MonoBehaviour
     {
         anim.HurtAnim();
 
+        //   ---Enemy spesific---
+        // Recluse gaurd
         if (myData.id == 5 && recluseGaurd) { damage /= 4; if (damage < 1) { damage = 1; } }
+        // New year / Old year ally defence
+        if ((myData.id != 1 && myData.id != 3))
+        {
+            foreach (Enemy e in timeline.activeEnemies)
+            {
+                if (e.myData.id == 1 || e.myData.id == 3) { damage = Mathf.CeilToInt((float)damage / 1.25f); } // 20% dmg reduction per new year / old year 
+            }
+        }
 
         switch (damage)
         {
