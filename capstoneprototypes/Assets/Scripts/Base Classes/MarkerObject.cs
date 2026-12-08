@@ -37,12 +37,18 @@ public class MarkerObject : MonoBehaviour
             case 4: myReadout.gameObject.SetActive(false); break;
         }
     }
-
+    
+    //Subtle raise and fall when approaching the right time on the timeline.
     public void UpdateBobbing(float bobProgress)
     {
         if (bobProgress < 0) { bobProgress = (16f * ((bobProgress * -1f))); }
         float modifiedProgress = bobbingCurve.Evaluate(bobProgress);
         float newYPos = Mathf.Lerp(0 + 1, 0, modifiedProgress);
         transform.localPosition = new Vector3(transform.localPosition.x, newYPos, transform.localPosition.z);
+    }
+
+    public void Highlight()
+    {
+
     }
 }

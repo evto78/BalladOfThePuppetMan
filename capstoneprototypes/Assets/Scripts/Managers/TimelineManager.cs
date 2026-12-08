@@ -132,16 +132,23 @@ public class TimelineManager : MonoBehaviour
         float bobProgress;
         foreach (TimelineEvent tEvent in eventList)
         {
-            if (!tEvent.removed && tEvent.markerTrans != null && (tEvent.eventType == EventType.EnemyAtk || tEvent.eventType == EventType.PlayerAtk) )
+            if (!tEvent.removed && tEvent.markerTrans != null && (tEvent.eventType == EventType.EnemyAtk || tEvent.eventType == EventType.PlayerAtk || tEvent.eventType == EventType.HealLeft || tEvent.eventType == EventType.HealRight))
             {
                 if (combatActive)
                 {
-                    marker = tEvent.markerTrans.gameObject.GetComponent<MarkerObject>();
+                    if (!combatPause)
+                    {
+                        marker = tEvent.markerTrans.gameObject.GetComponent<MarkerObject>();
 
-                    relIndex = tEvent.timelineIndex - eventIndex;
-                    bobProgress = (float)relIndex / 12f;
+                        relIndex = tEvent.timelineIndex - eventIndex;
+                        bobProgress = (float)relIndex / 12f;
 
-                    marker.UpdateBobbing(bobProgress);
+                        marker.UpdateBobbing(bobProgress);
+                    }
+                    else
+                    {
+
+                    }
                 }
                 else
                 {

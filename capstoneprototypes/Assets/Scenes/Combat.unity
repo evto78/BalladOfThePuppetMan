@@ -24489,7 +24489,7 @@ GameObject:
   - component: {fileID: 477290456}
   - component: {fileID: 477290457}
   m_Layer: 0
-  m_Name: CameraHolder
+  m_Name: CameraHolder and Timeline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83082,6 +83082,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1843178997}
     - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: parryWindow
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
       propertyPath: smallTarget
       value: 
       objectReference: {fileID: 909273725}
@@ -83093,6 +83097,10 @@ PrefabInstance:
       propertyPath: maxHealthTxt
       value: 
       objectReference: {fileID: 1413143058}
+    - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: perfectWindow
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1049937653152182613, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
       propertyPath: m_Name
       value: SR
