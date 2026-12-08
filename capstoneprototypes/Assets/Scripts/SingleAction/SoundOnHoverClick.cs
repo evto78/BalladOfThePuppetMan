@@ -18,36 +18,42 @@ public class SoundOnHoverClick : MonoBehaviour
     public float soundPitchClick;
 
     AudioManager audioMan;
-    Button button;
     ReadoutOnHover readout;
     bool prevReadoutState;
     void Start()
     {
         audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
-        TryGetComponent<Button>(out button);
         TryGetComponent<ReadoutOnHover>(out readout);
         prevReadoutState = false;
     }
 
     private void Update()
     {
+        //If readout object is found, use its detection.
         if (readout != null)
         {
             if (readout.isHoveredOver && !prevReadoutState)
             {
                 PlayHover();
             }
+            if (readout.isHoveredOver && Input.GetMouseButtonDown(0))
+            {
+                PlayClick();
+            }
 
             prevReadoutState = readout.isHoveredOver;
         }
     }
 
-    void PlayHover()
+    //Methods are public for event trigger to reach them, if this is attached to a button, also add an event trigger with "On pointer enter" and "On pointer exit"
+    public void PlayHover()
     {
+        Debug.Log("Hover: " + gameObject.name);
         audioMan.PlaySound(soundIDHover, soundTypeHover, soundVolHover, soundPitchHover);
     }
-    void PlayClick()
+    public void PlayClick()
     {
+        Debug.Log("Click: " + gameObject.name);
         audioMan.PlaySound(soundIDClick, soundTypeClick, soundVolClick, soundPitchClick);
     }
 }
