@@ -11,6 +11,10 @@ public class RealtimeBuffer : MonoBehaviour
     public Vector3 startPos;
     public Vector3 screenPos;
     GeneralAnimator gAnim;
+    public string text1; //3...
+    public string text2; //2..
+    public string text3; //1.
+    public string text4; //GO!
     private void Start()
     {
         gAnim = GetComponent<GeneralAnimator>();
@@ -24,8 +28,6 @@ public class RealtimeBuffer : MonoBehaviour
 
         if (timer > 0f || !gdm.timeline.combatActive) { return; }
 
-        //transform.GetChild(0).gameObject.SetActive(true);
-
         StartCoroutine(IntroBufferTiming());
     }
 
@@ -33,22 +35,21 @@ public class RealtimeBuffer : MonoBehaviour
     {
         gdm.timeline.softPause = true;
         timer = 3.5f;
-        txt.text = "3...";
+        txt.text = text1;
         gAnim.StartCoroutine(gAnim.GlideToPos(screenPos, 0.5f, false));
 
         while (timer > 0)
         {
-            if (timer > 2 && txt.text != "3...") { txt.text = "3..."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
-            else if (timer < 2 && timer > 1 && txt.text != "2..") { txt.text = "2.."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
-            else if (timer < 1 && timer > 0 && txt.text != "1.") { txt.text = "1."; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            if (timer > 2 && txt.text != text1) { txt.text = text1; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            else if (timer < 2 && timer > 1 && txt.text != text2) { txt.text = text2; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            else if (timer < 1 && timer > 0 && txt.text != text3) { txt.text = text3; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
 
             timer -= Time.deltaTime * 2f;
             yield return new WaitForEndOfFrame();
         }
-        txt.text = "GO!";
+        txt.text = text4;
         gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/2f, 5f, 5f, -Vector3.one));
         yield return new WaitForSeconds(0.5f);
-        //transform.GetChild(0).gameObject.SetActive(false);
         gAnim.ResetAll();
         gdm.timeline.softPause = false;
         timer = 0f;
