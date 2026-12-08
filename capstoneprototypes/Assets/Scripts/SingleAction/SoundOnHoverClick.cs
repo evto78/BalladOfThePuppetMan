@@ -20,10 +20,34 @@ public class SoundOnHoverClick : MonoBehaviour
     AudioManager audioMan;
     Button button;
     ReadoutOnHover readout;
+    bool prevReadoutState;
     void Start()
     {
         audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         TryGetComponent<Button>(out button);
         TryGetComponent<ReadoutOnHover>(out readout);
+        prevReadoutState = false;
+    }
+
+    private void Update()
+    {
+        if (readout != null)
+        {
+            if (readout.isHoveredOver && !prevReadoutState)
+            {
+                PlayHover();
+            }
+
+            prevReadoutState = readout.isHoveredOver;
+        }
+    }
+
+    void PlayHover()
+    {
+        audioMan.PlaySound(soundIDHover, soundTypeHover, soundVolHover, soundPitchHover);
+    }
+    void PlayClick()
+    {
+        audioMan.PlaySound(soundIDClick, soundTypeClick, soundVolClick, soundPitchClick);
     }
 }

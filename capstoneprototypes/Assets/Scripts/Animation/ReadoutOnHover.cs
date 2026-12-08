@@ -6,6 +6,7 @@ public class ReadoutOnHover : MonoBehaviour
 {
     SkillSelectionManager selectionManager;
 
+    public bool isHoveredOver;
     public string readoutText;
 
     private void Start()

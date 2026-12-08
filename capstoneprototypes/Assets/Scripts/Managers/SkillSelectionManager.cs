@@ -17,7 +17,6 @@ public class SkillSelectionManager : MonoBehaviour
     public List<Sprite> skillElements;
     GameDataManager gdm;
 
-
     [Header("Functional")]
     public float hoverXOffset; // how much should the skill buttons shift when selected?
     List<float> hoverProgress; // individual timers for each skill button to track how much it has been hovered over.
@@ -78,8 +77,10 @@ public class SkillSelectionManager : MonoBehaviour
         {
             foreach (ReadoutOnHover readoutObj in readoutObjects)
             {
+                readoutObj.isHoveredOver = false;
                 if (IsTouchingMouse(readoutObj.gameObject))
                 {
+                    readoutObj.isHoveredOver = true;
                     readout.text = readoutObj.readoutText;
                     hovering = true;
 
