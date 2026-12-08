@@ -205,7 +205,10 @@ public class PlayerActionManager : MonoBehaviour
         if (targetedEnemy != null) 
         { 
             targetUI.gameObject.SetActive(true); 
-            targetUI.position = targetedEnemy.transform.position; 
+            targetUI.position = targetedEnemy.transform.position;
+            //
+            // <-- Change to have enemies store their targeting boxes inside their prefabs
+            //
             if (targetedEnemy.myData.id == 1) 
             { largeTarget.SetActive(true); smallTarget.SetActive(false); }
             else { largeTarget.SetActive(false); smallTarget.SetActive(true); }
