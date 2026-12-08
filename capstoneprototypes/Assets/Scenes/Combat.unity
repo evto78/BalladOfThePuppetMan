@@ -3341,6 +3341,7 @@ Transform:
   m_Children:
   - {fileID: 471836853}
   - {fileID: 228573790}
+  - {fileID: 1411015289}
   m_Father: {fileID: 1902170099}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &150241149
@@ -32297,7 +32298,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1057755908}
+  m_Father: {fileID: 1411015289}
   m_LocalEulerAnglesHint: {x: 46.792, y: 20.342, z: -1.336}
 --- !u!114 &962377766
 MonoBehaviour:
@@ -33928,8 +33929,6 @@ Transform:
   - {fileID: 1753031917}
   - {fileID: 884746184}
   - {fileID: 1239585021}
-  - {fileID: 1489108221}
-  - {fileID: 962377765}
   - {fileID: 659250443}
   m_Father: {fileID: 1519474999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -50010,6 +50009,39 @@ Transform:
   - {fileID: 1219144472}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1411015288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1411015289}
+  m_Layer: 0
+  m_Name: Lights and Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1411015289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411015288}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1489108221}
+  - {fileID: 962377765}
+  m_Father: {fileID: 136405779}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1413143055
 GameObject:
   m_ObjectHideFlags: 0
@@ -56790,7 +56822,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1057755908}
+  m_Father: {fileID: 1411015289}
   m_LocalEulerAnglesHint: {x: 46.792, y: -28.707, z: -1.336}
 --- !u!114 &1489108222
 MonoBehaviour:
