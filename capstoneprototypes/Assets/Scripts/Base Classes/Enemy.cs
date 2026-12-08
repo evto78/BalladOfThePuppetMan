@@ -59,6 +59,7 @@ public class Enemy : MonoBehaviour
     int curRound;
     int curLoop; //Number of times that the action sequence has looped this round.
     public List<int> patternByRound;
+    public bool isTargeted; //Is this enemy currently targeted by the player.
 
     [Header("Enemy Spesific")]
     public bool recluseGaurd = false;
@@ -66,6 +67,7 @@ public class Enemy : MonoBehaviour
     [Header("References")]
     public GameObject damageIndicatorPrefab;
     ReadoutOnHover readout;
+    public SpriteRenderer targetingBoxSR;
 
     private void Awake()
     {
@@ -283,6 +285,23 @@ public class Enemy : MonoBehaviour
     void UpdateVisuals()
     {
         anim.AnimUpdate();
+
+        if (player.gdm.skillSelectionMan.targetingSkill != -1)
+        {
+            targetingBoxSR.enabled = true;
+            if (isTargeted)
+            {
+                targetingBoxSR.color = new Color(1, 1, 1, 1);
+            }
+            else
+            {
+                targetingBoxSR.color = new Color(1, 1, 1, 0.3f);
+            }
+        }
+        else
+        {
+            targetingBoxSR.enabled = false;
+        }
     }
 
     public void Attack(TimelineManager.TimelineEvent attackEvent)
@@ -306,13 +325,13 @@ public class Enemy : MonoBehaviour
         // Recluse gaurd
         if (myData.id == 5 && recluseGaurd) { damage /= 4; if (damage < 1) { damage = 1; } }
         // New year / Old year ally defence
-        if ((myData.id != 1 && myData.id != 3))
-        {
-            foreach (Enemy e in timeline.activeEnemies)
-            {
-                if (e.myData.id == 1 || e.myData.id == 3) { damage = Mathf.CeilToInt((float)damage / 1.25f); } // 20% dmg reduction per new year / old year 
-            }
-        }
+        //if ((myData.id != 1 && myData.id != 3))
+        //{
+        //    foreach (Enemy e in timeline.activeEnemies)
+        //    {
+        //        if (e.myData.id == 1 || e.myData.id == 3) { damage = Mathf.CeilToInt((float)damage / 1.25f); } // 20% dmg reduction per new year / old year 
+        //    }
+        //}
 
         switch (damage)
         {

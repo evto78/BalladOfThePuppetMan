@@ -25,6 +25,7 @@ public class GameDataManager : MonoBehaviour
     public TutorialManager tutorialMan;
     public EventManager eventMan;
     public InventoryManager inventory;
+    public SkillSelectionManager skillSelectionMan;
 
     private void Awake()
     {

@@ -57,8 +57,6 @@ public class PlayerActionManager : MonoBehaviour
 
     public Enemy targetedEnemy;
     public Transform targetUI;
-    public GameObject largeTarget;
-    public GameObject smallTarget;
 
     List<GameObject> inventoryItems = new List<GameObject>();
 
@@ -207,19 +205,6 @@ public class PlayerActionManager : MonoBehaviour
 
     void Update()
     {
-        if (targetedEnemy != null) 
-        { 
-            targetUI.gameObject.SetActive(true); 
-            targetUI.position = targetedEnemy.transform.position;
-            //
-            // <-- Change to have enemies store their targeting boxes inside their prefabs
-            //
-            if (targetedEnemy.myData.id == 1) 
-            { largeTarget.SetActive(true); smallTarget.SetActive(false); }
-            else { largeTarget.SetActive(false); smallTarget.SetActive(true); }
-        } 
-        else { targetUI.gameObject.SetActive(false); }
-
         //Manage Timers
         curParryCooldown -= Time.deltaTime; if (curParryCooldown < 0) { curParryCooldown = 0; }
         curPerfectCooldown -= Time.deltaTime; if (curPerfectCooldown < 0) { curPerfectCooldown = 0; }

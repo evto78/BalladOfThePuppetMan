@@ -129,6 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Tongue Twister. Oh no...
 --- !u!61 &9092145548646465444
 BoxCollider2D:
@@ -268,8 +269,10 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: 17d00982ae3968041a365cc796334b61, type: 2}
   attackPatterns: []
   patternByRound: 00000000
+  isTargeted: 0
   recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
+  targetingBoxSR: {fileID: 4170879537030960769}
 --- !u!114 &5338536602310227622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,7 +742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3486195663974279292
 Transform:
   m_ObjectHideFlags: 0

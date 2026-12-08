@@ -77,6 +77,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Shameling. Low HP, Low DMG, Nothing special. It should be ashamed.
 --- !u!61 &2311990677896255179
 BoxCollider2D:
@@ -530,8 +531,10 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: 69b9d84f21e15fb449f5463d978df7b9, type: 2}
   attackPatterns: []
   patternByRound: 00000000
+  isTargeted: 0
   recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
+  targetingBoxSR: {fileID: 1151453224657109557}
 --- !u!114 &6540695596742768368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -739,7 +742,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4858515731972662775
 Transform:
   m_ObjectHideFlags: 0

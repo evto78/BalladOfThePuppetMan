@@ -161,6 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: New Year. Med HP, Always comes sooner than expected, Instead of attacking
     it speeds up the timeline.
 --- !u!61 &4705688061450789098
@@ -457,7 +458,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7478467305002106824
 Transform:
   m_ObjectHideFlags: 0
@@ -723,8 +724,10 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: 8a6bfae9491c86f49a7c58fd3839d14d, type: 2}
   attackPatterns: []
   patternByRound: 0000000001000000
+  isTargeted: 0
   recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
+  targetingBoxSR: {fileID: 7502756199011073145}
 --- !u!114 &7890353833714126518
 MonoBehaviour:
   m_ObjectHideFlags: 0

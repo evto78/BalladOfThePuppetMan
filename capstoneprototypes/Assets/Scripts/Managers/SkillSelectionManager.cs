@@ -22,11 +22,12 @@ public class SkillSelectionManager : MonoBehaviour
     List<float> hoverProgress; // individual timers for each skill button to track how much it has been hovered over.
     List<Vector3> initialPos; // all of the skill buttons initial pos
     public List<ReadoutOnHover> readoutObjects;
-    int targetingSkill = -1;
+    public int targetingSkill = -1;
 
     private void Awake()
     {
         gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
+        gdm.skillSelectionMan = this;
         player = GameObject.Find("Player").GetComponent<PlayerActionManager>();
         tarArrow = GetComponentInChildren<TargetingArrow>();
 
@@ -45,6 +46,7 @@ public class SkillSelectionManager : MonoBehaviour
         if (gdm.gameState != GameDataManager.State.TurnBasedCombat) { targetingSkill = -1; }
 
         // Make sure that player doesn't target an enemy without the conditionals below.
+        if (player.targetedEnemy != null) { player.targetedEnemy.isTargeted = false; }
         player.targetedEnemy = null;
 
         bool hovering = false;
@@ -86,7 +88,9 @@ public class SkillSelectionManager : MonoBehaviour
 
                     if (targetingSkill != -1 && readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy enemyScript) && player.timeline.activeEnemies.Contains(enemyScript))
                     {
+                        if (player.targetedEnemy != null) { player.targetedEnemy.isTargeted = false; }
                         player.targetedEnemy = enemyScript;
+                        enemyScript.isTargeted = true;
                         targetHovering = true;
                         if (Input.GetMouseButtonDown(0))
                         {

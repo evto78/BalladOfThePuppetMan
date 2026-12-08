@@ -161,6 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Recluse. Low HP, it can only take damage after it attacks.
 --- !u!61 &4705688061450789098
 BoxCollider2D:
@@ -559,7 +560,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &256928994899277916
 Transform:
   m_ObjectHideFlags: 0
@@ -722,8 +723,10 @@ MonoBehaviour:
   myData: {fileID: 11400000, guid: f59b557d68907bd4fbd21867202bafcc, type: 2}
   attackPatterns: []
   patternByRound: 0000000001000000
+  isTargeted: 0
   recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
+  targetingBoxSR: {fileID: 1008468972065101575}
 --- !u!114 &7890353833714126518
 MonoBehaviour:
   m_ObjectHideFlags: 0
