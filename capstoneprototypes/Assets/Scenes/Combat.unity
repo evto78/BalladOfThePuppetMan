@@ -73068,7 +73068,6 @@ MonoBehaviour:
   disableUI:
   - {fileID: 770523076}
   - {fileID: 1816991419}
-  - {fileID: 0}
   - {fileID: 1142211849}
   - {fileID: 1100022924}
   - {fileID: 1321051934}
