@@ -987,7 +987,7 @@ public class PlayerActionManager : MonoBehaviour
 
     public void UpdateInventoryUI()
     {
-        for (int i = inventoryItems.Count - 1; i > 0; i--)
+        for (int i = inventoryItems.Count - 1; i >= 0; i--)
         {
             Destroy(inventoryItems[i]);
         }
@@ -1013,7 +1013,7 @@ public class PlayerActionManager : MonoBehaviour
 
     public void UpdateStatusEffectUI()
     {
-        for (int i = statusEffectIcons.Count - 1; i > 0; i++)
+        for (int i = statusEffectIcons.Count - 1; i >= 0; i--)
         {
             Destroy(statusEffectIcons[i]);
         }
