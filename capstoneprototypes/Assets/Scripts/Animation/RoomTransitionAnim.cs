@@ -34,7 +34,7 @@ public class RoomTransitionAnim : MonoBehaviour
         nextParralaxBG.forceNormal = true;
 
         perspectiveCam.SetActive(true);
-        backstage.SetActive(true);
+        //backstage.SetActive(true);
 
         anim.speed = 1f;
         anim.SetTrigger("Start");
@@ -47,7 +47,7 @@ public class RoomTransitionAnim : MonoBehaviour
         }
 
         perspectiveCam.SetActive(false);
-        backstage.SetActive(false);
+        //backstage.SetActive(false);
 
         transitionInProgress = false;
         parralaxBG.forceNormal = false;
