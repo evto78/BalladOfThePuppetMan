@@ -19,6 +19,7 @@ public class ShopManager : MonoBehaviour
     public float rareItemChance;
     public Sprite standardSprite;
     public Sprite rareSprite;
+    public Sprite nullSprite;
     int totalCost;
     public TextMeshProUGUI totalCostText;
     public Color costColor;
@@ -89,7 +90,7 @@ public class ShopManager : MonoBehaviour
             }
             else
             {
-                shopSlotSprites[i].transform.parent.GetChild(1).GetComponent<Image>().sprite = null;
+                shopSlotSprites[i].transform.parent.GetChild(1).GetComponent<Image>().sprite = nullSprite;
                 shopSlotSprites[i].transform.parent.GetComponent<ReadoutOnHover>().readoutText = "...";
             }
            
@@ -133,6 +134,8 @@ public class ShopManager : MonoBehaviour
     }
     public void AddRemoveToCart(int slot)
     {
+        if (shopSlots[slot] == null) { return; }
+
         ItemObject item = shopSlots[slot];
         if (cart.Contains(item)) { cart.Remove(item); totalCost -= item.cost; }
         else { cart.Add(item); totalCost += item.cost; }

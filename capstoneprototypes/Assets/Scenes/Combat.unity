@@ -73087,6 +73087,7 @@ MonoBehaviour:
   rareItemChance: 15
   standardSprite: {fileID: 1834236979, guid: 64512995b3745d049b4b07933cd95d6d, type: 3}
   rareSprite: {fileID: 1222951729, guid: 64512995b3745d049b4b07933cd95d6d, type: 3}
+  nullSprite: {fileID: 21300000, guid: 80ece7da35233a14f80aae5cbd3b369a, type: 3}
   totalCostText: {fileID: 1471599827}
   costColor: {r: 0.94509804, g: 1, b: 0.38039216, a: 1}
   overcostColor: {r: 1, g: 0.4, b: 0.38039216, a: 1}
