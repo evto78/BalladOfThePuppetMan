@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   encounterID: 9
   enemies:
+  - {fileID: 11400000, guid: ddd2c1cbbfe30db489ef3e271d0d5c41, type: 2}
+  - {fileID: 11400000, guid: 69b9d84f21e15fb449f5463d978df7b9, type: 2}
   - {fileID: 11400000, guid: f59b557d68907bd4fbd21867202bafcc, type: 2}
-  - {fileID: 11400000, guid: 8a6bfae9491c86f49a7c58fd3839d14d, type: 2}
-  - {fileID: 11400000, guid: 8a6bfae9491c86f49a7c58fd3839d14d, type: 2}
   offset:
   - 0
   - 0
