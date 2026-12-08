@@ -877,6 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &21882128
@@ -981,7 +982,7 @@ GameObject:
   - component: {fileID: 27299172}
   - component: {fileID: 27299171}
   m_Layer: 5
-  m_Name: Initial Spawn
+  m_Name: Slots
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2792,6 +2793,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &107762758
@@ -5452,7 +5454,7 @@ Transform:
   m_GameObject: {fileID: 237311114}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -17, z: 0}
+  m_LocalPosition: {x: 0, y: 23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -24881,6 +24883,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Reward Option 2
 --- !u!61 &502192538
 BoxCollider2D:
@@ -25243,6 +25246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &510260002
@@ -25803,10 +25807,10 @@ Canvas:
   m_RenderMode: 2
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 0
+  m_PixelPerfect: 1
   m_ReceivesEvents: 1
   m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
+  m_OverridePixelPerfect: 1
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
@@ -26460,6 +26464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &602865385
@@ -28141,6 +28146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &684217125
@@ -28412,6 +28418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &706354067
@@ -28519,6 +28526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: The Timeline. Look at the markers to see what will happen and when
     it happens. Your only source of truth.
 --- !u!1 &709250068
@@ -33137,6 +33145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &995314149
@@ -40671,6 +40680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!1 &1151973984
@@ -57698,6 +57708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Reward Option 1
 --- !u!61 &1544652132
 BoxCollider2D:
@@ -64058,6 +64069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Reward Option 3
 --- !u!61 &1652500115
 BoxCollider2D:
@@ -71543,6 +71555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Press this when you are done selecting your skills to continue the
     fight!
 --- !u!1 &1817911672
@@ -75783,6 +75796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: This is your energy. Some skills cost energy to use, and your energy
     is restored every turn.
 --- !u!114 &2006155435
@@ -82548,6 +82562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Press this when you are ready to leave the shop!
 --- !u!1 &2108058112
 GameObject:
@@ -82748,6 +82763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Skip selection and don't pick anything.
 --- !u!61 &2127350976
 BoxCollider2D:
@@ -83066,6 +83082,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1839921791}
     - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: inventory
+      value: 
+      objectReference: {fileID: 237311115}
+    - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
       propertyPath: starRight
       value: 
       objectReference: {fileID: 407323760}
@@ -83101,6 +83121,14 @@ PrefabInstance:
       propertyPath: perfectWindow
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: inventorySlots
+      value: 
+      objectReference: {fileID: 3000492126483546989, guid: e02ca1e80b20a5b4f86dbd0273833285, type: 3}
+    - target: {fileID: 632002506906055827, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
+      propertyPath: inventoryStartPos
+      value: 
+      objectReference: {fileID: 27299170}
     - target: {fileID: 1049937653152182613, guid: 831809e2b713adb46b508f4b02e282d7, type: 3}
       propertyPath: m_Name
       value: SR
@@ -83902,7 +83930,7 @@ PrefabInstance:
     - target: {fileID: 1347452795832196805, guid: 1f4c0f0d2401d0941aa011fc17fe0a9d, type: 3}
       propertyPath: startingSkills.Array.data[0]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 747ef5a16c96a4743a410afb104203e0, type: 2}
     - target: {fileID: 1347452795832196805, guid: 1f4c0f0d2401d0941aa011fc17fe0a9d, type: 3}
       propertyPath: startingSkills.Array.data[1]
       value: 

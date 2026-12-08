@@ -34,6 +34,14 @@ public class GameDataManager : MonoBehaviour
 
     private void Start()
     {
+        for (int i = 0; i < startingSkills.Count; i++)
+        {
+            if (startingSkills[i] == null)
+            {
+                startingSkills[i] = dl.allPlayerSkills[i];
+            }
+        }
+
         if (tutorialMan.CheckTutorial())
         {
             //Start with a tutorial
@@ -43,14 +51,6 @@ public class GameDataManager : MonoBehaviour
         {
             //Start normally
             ChangeState(State.StartGame);
-        }
-
-        for (int i = 0; i < startingSkills.Count; i++)
-        {
-            if (startingSkills[i] == null)
-            {
-                startingSkills[i] = dl.allPlayerSkills[i];
-            }
         }
     }
 
@@ -66,6 +66,7 @@ public class GameDataManager : MonoBehaviour
                 break;
             case State.StartCombat:
                 timeline.StartCombat();
+                player.ChangeInventoryOffset(-17);
                 break;
             case State.TurnBasedCombat:
                 inventory.ChangeInventoryUI(true);
@@ -80,9 +81,11 @@ public class GameDataManager : MonoBehaviour
             case State.RewardSelection:
                 rewardManager.RandomizeRewards();
                 camGlide.isUp = false;
+                player.ChangeInventoryOffset(-17);
                 break;
             case State.RoomSelection:
                 camGlide.isUp = true;
+                player.ChangeInventoryOffset(23);
                 break;
             case State.GameOver:
                 player.gameOverAnim.PlayAnim();
@@ -90,6 +93,7 @@ public class GameDataManager : MonoBehaviour
             case State.Shop:
                 shopManager.gameObject.SetActive(true);
                 shopManager.StartShop();
+                player.ChangeInventoryOffset(-17);
                 break;
             case State.Tutorial:
                 player.equippedSkills = startingSkills; //Equip the player
@@ -98,6 +102,7 @@ public class GameDataManager : MonoBehaviour
                 break;
             case State.Event:
                 camGlide.isUp = true;
+                player.ChangeInventoryOffset(23);
                 break;
         }
     }

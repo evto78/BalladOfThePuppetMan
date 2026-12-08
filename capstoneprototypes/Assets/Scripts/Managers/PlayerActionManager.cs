@@ -60,6 +60,8 @@ public class PlayerActionManager : MonoBehaviour
     public GameObject largeTarget;
     public GameObject smallTarget;
 
+    List<GameObject> inventoryItems = new List<GameObject>();
+
     [Header("Visuals")]
     public List<ParticleSystem> parryParticles;
     public List<ParticleSystem> perfectParticles;
@@ -88,6 +90,9 @@ public class PlayerActionManager : MonoBehaviour
     public GameDataManager gdm;
     public TextMeshProUGUI memoryCount;
     public GameObject damageIndicatorPrefab;
+    public Transform inventory;
+    public GameObject inventorySlots;
+    public Transform inventoryStartPos;
 
     private void Awake()
     {
@@ -985,5 +990,33 @@ public class PlayerActionManager : MonoBehaviour
                 modifiedSkills.Add(modifiedSkill);
             }
         }
+
+        UpdateInventory();
+    }
+
+    public void UpdateInventory()
+    {
+        for (int i = inventoryItems.Count - 1; i > 0; i--)
+        {
+            Destroy(inventoryItems[i]);
+        }
+        inventoryItems.Clear();
+
+        for (int i = 0; i < equippedItems.Count; i++)
+        {
+            Vector2 spawnPos;
+            spawnPos.x = inventoryStartPos.position.x + (i % 5 * 1.6f);
+            spawnPos.y = inventoryStartPos.position.y - (Mathf.FloorToInt(i / 5) * 1.6f);
+            inventoryItems.Add(Instantiate(inventorySlots, spawnPos, Quaternion.identity, inventoryStartPos));
+            Image itemImage = inventoryItems[i].GetComponent<Image>();
+            itemImage.sprite = equippedItems[i].sprite;
+        }
+    }
+
+    public void ChangeInventoryOffset(float yOffset)
+    {
+        Vector3 newInventoryPos = inventory.localPosition;
+        newInventoryPos.y = yOffset;
+        inventory.localPosition = newInventoryPos;
     }
 }
