@@ -68,6 +68,7 @@ public class GameDataManager : MonoBehaviour
             case State.StartCombat:
                 timeline.StartCombat();
                 player.ChangeInventoryOffset(-17);
+                player.statusEffectStartPos.gameObject.SetActive(true);
                 break;
             case State.TurnBasedCombat:
                 inventory.ChangeInventoryUI(true);
@@ -78,6 +79,7 @@ public class GameDataManager : MonoBehaviour
             case State.CombatEnd:
                 inventory.ChangeInventoryUI(true);
                 ChangeState(State.RewardSelection);
+                player.statusEffectStartPos.gameObject.SetActive(false);
                 break;
             case State.RewardSelection:
                 rewardManager.RandomizeRewards();

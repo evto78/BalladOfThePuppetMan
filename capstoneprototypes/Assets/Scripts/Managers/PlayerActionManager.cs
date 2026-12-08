@@ -59,6 +59,7 @@ public class PlayerActionManager : MonoBehaviour
     public Transform targetUI;
 
     List<GameObject> inventoryItems = new List<GameObject>();
+    List<GameObject> statusEffectIcons = new List<GameObject>();
 
     [Header("Visuals")]
     public List<ParticleSystem> parryParticles;
@@ -91,6 +92,8 @@ public class PlayerActionManager : MonoBehaviour
     public Transform inventory;
     public GameObject inventorySlots;
     public Transform inventoryStartPos;
+    public GameObject statusEffectIcon;
+    public Transform statusEffectStartPos;
 
     private void Awake()
     {
@@ -675,6 +678,8 @@ public class PlayerActionManager : MonoBehaviour
             newEffectInstance.data = statData[id];
             statEffects.Add(newEffectInstance); 
         }
+
+        UpdateStatusEffectUI();
     }
 
     void TakeDamage(int dmg)
@@ -921,6 +926,7 @@ public class PlayerActionManager : MonoBehaviour
         {
             statEffects.Remove(se);
         }
+        UpdateStatusEffectUI();
     }
 
     public void UpdateSkillsByItem()
@@ -976,10 +982,10 @@ public class PlayerActionManager : MonoBehaviour
             }
         }
 
-        UpdateInventory();
+        UpdateInventoryUI();
     }
 
-    public void UpdateInventory()
+    public void UpdateInventoryUI()
     {
         for (int i = inventoryItems.Count - 1; i > 0; i--)
         {
@@ -1003,5 +1009,26 @@ public class PlayerActionManager : MonoBehaviour
         Vector3 newInventoryPos = inventory.localPosition;
         newInventoryPos.y = yOffset;
         inventory.localPosition = newInventoryPos;
+    }
+
+    public void UpdateStatusEffectUI()
+    {
+        for (int i = statusEffectIcons.Count - 1; i > 0; i++)
+        {
+            Destroy(statusEffectIcons[i]);
+        }
+        statusEffectIcons.Clear();
+
+        for (int i = 0; i < statEffects.Count; i++)
+        {
+            Vector2 spawnPos;
+            spawnPos.x = statusEffectStartPos.position.x + (i % 5 * 1f);
+            spawnPos.y = statusEffectStartPos.position.y + (Mathf.FloorToInt(i / 5) * 1f);
+            statusEffectIcons.Add(Instantiate(statusEffectIcon, spawnPos, Quaternion.identity, statusEffectStartPos));
+            Image itemImage = statusEffectIcons[i].GetComponent<Image>();
+            itemImage.sprite = statEffects[i].data.sprite;
+            TextMeshProUGUI stackText = statusEffectIcons[i].GetComponentInChildren<TextMeshProUGUI>();
+            stackText.text = statEffects[i].stacks.ToString();
+        }
     }
 }
