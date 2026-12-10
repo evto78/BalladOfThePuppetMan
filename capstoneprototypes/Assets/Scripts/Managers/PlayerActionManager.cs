@@ -54,12 +54,14 @@ public class PlayerActionManager : MonoBehaviour
     bool damageTakenDuringCombat = false;
     public bool firstRoundofCombat = true;
     public int memoryGain = 0;
+    bool combatSpeedSlowed = false;
 
     public Enemy targetedEnemy;
     public Transform targetUI;
 
     List<GameObject> inventoryItems = new List<GameObject>();
     List<GameObject> statusEffectIcons = new List<GameObject>();
+    float previousCombatSpeed;
 
     [Header("Visuals")]
     public List<ParticleSystem> parryParticles;
@@ -226,6 +228,33 @@ public class PlayerActionManager : MonoBehaviour
         if (curMemories >= 0) { memoryCount.color = positiveMemoriesColor; } else { memoryCount.color = negativeMemoriesColor; }
         if (gdm.gameState == GameDataManager.State.Shop) { memoryCount.transform.parent.gameObject.SetActive(true); }
         else if (!memoryAnimActive) { memoryCount.transform.parent.gameObject.SetActive(false); }
+
+        if (gdm.gameState == GameDataManager.State.RealTimeCombat)
+        {
+            if (Input.GetMouseButtonDown(2) && !combatSpeedSlowed)
+            {
+                foreach (ItemObject i in equippedItems)
+                {
+                    if (i.id == 15)
+                    {
+                        timeline.combatSpeed *= 0.5f;
+                        combatSpeedSlowed = true;
+                        break;
+                    }
+                }
+            }
+
+            if (Input.GetMouseButtonUp(2) && combatSpeedSlowed)
+            {
+                timeline.combatSpeed *= 2f;
+                combatSpeedSlowed = false;
+            }
+        }
+        else
+        {
+            timeline.combatSpeed = 1f;
+            combatSpeedSlowed = false;
+        }
     }
 
     void GetInputs()
