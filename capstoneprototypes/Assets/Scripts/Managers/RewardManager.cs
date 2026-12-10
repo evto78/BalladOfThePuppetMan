@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class RewardManager : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class RewardManager : MonoBehaviour
     public PlayerActionManager player;
     public TimelineManager timeline;
     public GameObject timelineObject, liveTimelineObject;
+    public GameObject reroll;
 
     PlayerSkill selectedSkill;
     GameDataManager gdm;
@@ -127,6 +129,16 @@ public class RewardManager : MonoBehaviour
 
             rewardObjects[i].GetComponentInChildren<ReadoutOnHover>().readoutText = skills[i].skillDescription;
         }
+
+        foreach (ItemObject i in player.equippedItems)
+        {
+            switch (i.id)
+            {
+                case 2:
+                    reroll.SetActive(true);
+                    break;
+            }
+        }
     }
 
     public void SelectReward(int slotIndex)
@@ -154,6 +166,7 @@ public class RewardManager : MonoBehaviour
             }
         }
         skipButton.SetActive(false);
+        DisableReroll();
     }
 
     public void ReplaceSkill(int slotIndex)
@@ -187,5 +200,10 @@ public class RewardManager : MonoBehaviour
 
         //Tutorial checking stuff
         if (player.gdm.tutorialMan.waitingFor == 10) { player.gdm.tutorialMan.progress++; }
+    }
+
+    public void DisableReroll()
+    {
+        reroll.SetActive(false);
     }
 }
