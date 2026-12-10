@@ -7103,8 +7103,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 65.7, y: 14.859}
-  m_SizeDelta: {x: 0, y: -17.717003}
+  m_AnchoredPosition: {x: 66.2, y: 26}
+  m_SizeDelta: {x: -22.721, y: 2.4119987}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &310813273
 MonoBehaviour:
@@ -7126,7 +7126,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e13b642b0367a56418d39e114eeba075, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6f3c120240cd9ef47b215a4f62e48390, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -25349,8 +25349,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: -62}
+  m_AnchoredPosition: {x: 0.014133453, y: 0.008102417}
+  m_SizeDelta: {x: -27.8995, y: -68.07769}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &493362685
 MonoBehaviour:
@@ -25372,7 +25372,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e13b642b0367a56418d39e114eeba075, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 57fbeb28b497a3745971334c4e123fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -30490,8 +30490,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: This is your first combat encounter. Select a skill and then click the
-    enemy you want to target with it.
+  m_text: This is a combat encounter. Select a skill you wish to use on the enemy
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
   m_sharedMaterial: {fileID: -4148658250172440944, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
@@ -31807,7 +31806,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16.45
+  m_fontSize: 13.6
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -41700,8 +41699,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -66.81, y: -16.8}
-  m_SizeDelta: {x: 0, y: -17.717003}
+  m_AnchoredPosition: {x: -66, y: -11.4}
+  m_SizeDelta: {x: -22.721, y: 2.4119987}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1151973986
 MonoBehaviour:
@@ -41723,7 +41722,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e13b642b0367a56418d39e114eeba075, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6f3c120240cd9ef47b215a4f62e48390, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -50127,7 +50126,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Now click the enemy you want to target with the skill.
+  m_text: Now click on the enemy you want to attack with the skill you selected
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
   m_sharedMaterial: {fileID: -4148658250172440944, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
@@ -51497,7 +51496,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: -62}
+  m_SizeDelta: {x: -27.915, y: -68.074}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1429025725
 MonoBehaviour:
@@ -51519,7 +51518,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e13b642b0367a56418d39e114eeba075, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 57fbeb28b497a3745971334c4e123fea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -65629,10 +65628,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1151973985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 120, y: 12}
+  m_AnchorMin: {x: 0.08316229, y: 0.111582726}
+  m_AnchorMax: {x: 0.9195442, y: 0.94420856}
+  m_AnchoredPosition: {x: -0.067214966, y: -0.9576184}
+  m_SizeDelta: {x: 128.07338, y: 17.735544}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1671051360
 MonoBehaviour:
@@ -65681,7 +65680,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16.45
+  m_fontSize: 19.2
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -75422,7 +75421,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1917681801
 Transform:
   m_ObjectHideFlags: 0
@@ -83512,7 +83511,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2095561264
 RectTransform:
   m_ObjectHideFlags: 0
