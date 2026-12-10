@@ -17,4 +17,4 @@ MonoBehaviour:
   isRare: 0
   sprite: {fileID: -67756367, guid: bb35f95c03ad25943b3d4bebae6924cd, type: 3}
   itemName: Trophy
-  itemDescription: End of combat rewards give one more option to pick from.
+  itemDescription: You are now able to reroll rewards one-time per combat.

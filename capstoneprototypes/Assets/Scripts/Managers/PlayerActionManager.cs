@@ -55,13 +55,13 @@ public class PlayerActionManager : MonoBehaviour
     public bool firstRoundofCombat = true;
     public int memoryGain = 0;
     bool combatSpeedSlowed = false;
+    int energyRegain = 2;
 
     public Enemy targetedEnemy;
     public Transform targetUI;
 
     List<GameObject> inventoryItems = new List<GameObject>();
     List<GameObject> statusEffectIcons = new List<GameObject>();
-    float previousCombatSpeed;
 
     [Header("Visuals")]
     public List<ParticleSystem> parryParticles;
@@ -96,6 +96,7 @@ public class PlayerActionManager : MonoBehaviour
     public Transform inventoryStartPos;
     public GameObject statusEffectIcon;
     public Transform statusEffectStartPos;
+    public TextMeshProUGUI energyRegainText;
 
     private void Awake()
     {
@@ -139,6 +140,7 @@ public class PlayerActionManager : MonoBehaviour
     public void SkillSelectStart()
     {
         energy = Mathf.Clamp(energy += 2, 0, maxEnergy);
+        energyRegain = 2;
         memoryGain = 0;
 
         List<StatusEffectInstance> deletedEffects = new List<StatusEffectInstance>();
@@ -175,6 +177,7 @@ public class PlayerActionManager : MonoBehaviour
                     {
                         energy = Mathf.Clamp(energy += 1, 0, maxEnergy);
                     }
+                    energyRegain = 3;
                     break;
             }
         }
@@ -182,6 +185,7 @@ public class PlayerActionManager : MonoBehaviour
 
         if (firstRoundofCombat) { firstRoundofCombat = false; }
         timeSpent = 0f;
+        energyRegainText.text = $"+{energyRegain}";
     }
 
     void SortStatusEffectData()
