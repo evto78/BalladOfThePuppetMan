@@ -403,6 +403,17 @@ MonoBehaviour:
   - {fileID: 657116002, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
   - {fileID: 2132978690, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
   - {fileID: -303747564, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  enemyHealthbar: {fileID: 1355404306}
+  enemyType: {fileID: 323289901}
+  typeSprites:
+  - {fileID: -560500466, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  - {fileID: 536091344, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  - {fileID: 657116002, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  - {fileID: 2132978690, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  - {fileID: -303747564, guid: 8bc6058566e0317429efec7615c9c852, type: 3}
+  enemyHealth: {fileID: 79418632}
+  enemyHPText: {fileID: 337252211}
+  enemyMHPText: {fileID: 307109002}
   hoverXOffset: 2
   readoutObjects: []
   targetingSkill: -1
@@ -2262,7 +2273,7 @@ MonoBehaviour:
   m_Direction: 0
   m_MinValue: 0
   m_MaxValue: 1
-  m_WholeNumbers: 0
+  m_WholeNumbers: 1
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:

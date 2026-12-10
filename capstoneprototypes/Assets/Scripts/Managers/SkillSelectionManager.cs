@@ -15,6 +15,13 @@ public class SkillSelectionManager : MonoBehaviour
     public List<Sprite> skillSprites;
     public List<Sprite> skillSpritesHover;
     public List<Sprite> skillElements;
+    public GameObject enemyHealthbar;
+    public SpriteRenderer enemyType;
+    public Sprite[] typeSprites;
+    public Slider enemyHealth;
+    public TextMeshProUGUI enemyHPText, enemyMHPText;
+    Enemy previousEnemy;
+    bool enemyHPBarChanged = false;
     GameDataManager gdm;
 
     [Header("Functional")]
@@ -86,6 +93,38 @@ public class SkillSelectionManager : MonoBehaviour
                     readout.text = readoutObj.readoutText;
                     hovering = true;
 
+                    if (readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy hoveredEnemy) && (!enemyHPBarChanged || hoveredEnemy != previousEnemy))
+                    {
+                        enemyHealthbar.SetActive(true);
+
+                        enemyHealth.maxValue = hoveredEnemy.mhp;
+                        enemyHealth.value = hoveredEnemy.hp;
+                        enemyMHPText.text = hoveredEnemy.mhp.ToString();
+                        enemyHPText.text = hoveredEnemy.hp.ToString();
+
+                        switch (hoveredEnemy.elementalType)
+                        {
+                            case ElementalTypes.Power:
+                                enemyType.sprite = typeSprites[0];
+                                break;
+                            case ElementalTypes.Money:
+                                enemyType.sprite = typeSprites[1];
+                                break;
+                            case ElementalTypes.Fame:
+                                enemyType.sprite = typeSprites[2];
+                                break;
+                            case ElementalTypes.Corruption:
+                                enemyType.sprite = typeSprites[3];
+                                break;
+                            case ElementalTypes.Purity:
+                                enemyType.sprite = typeSprites[4];
+                                break;
+                        }
+
+                        enemyHPBarChanged = true;
+                        previousEnemy = hoveredEnemy;
+                    }
+
                     if (targetingSkill != -1 && readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy enemyScript) && player.timeline.activeEnemies.Contains(enemyScript))
                     {
                         if (player.targetedEnemy != null) { player.targetedEnemy.isTargeted = false; }
@@ -107,6 +146,13 @@ public class SkillSelectionManager : MonoBehaviour
             }
 
             if (!targetHovering && Input.GetMouseButtonDown(0)) { StartTargetingSkill(-1); }
+
+            if (!hovering && enemyHPBarChanged)
+            {
+                enemyHealthbar.SetActive(false);
+                enemyHPBarChanged = false;
+            }
+
         }
         if (!hovering) { readout.text = "..."; }
 
