@@ -6009,6 +6009,7 @@ GameObject:
   - component: {fileID: 256904392}
   - component: {fileID: 256904391}
   - component: {fileID: 256904390}
+  - component: {fileID: 256904393}
   m_Layer: 5
   m_Name: Skill3_Button
   m_TagString: Untagged
@@ -6146,6 +6147,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 256904388}
   m_CullTransparentMesh: 1
+--- !u!114 &256904393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 256904388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f7523c6c001714c93b3faba4777af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundIDHover: 0
+  soundTypeHover: 2
+  soundVolHover: 1
+  soundPitchHover: 1
+  soundIDClick: 0
+  soundTypeClick: 0
+  soundVolClick: 0
+  soundPitchClick: 0
 --- !u!1 &266610214
 GameObject:
   m_ObjectHideFlags: 0
@@ -36004,6 +36025,7 @@ GameObject:
   - component: {fileID: 1099212234}
   - component: {fileID: 1099212233}
   - component: {fileID: 1099212232}
+  - component: {fileID: 1099212235}
   m_Layer: 5
   m_Name: Skill2_Button
   m_TagString: Untagged
@@ -36141,6 +36163,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1099212230}
   m_CullTransparentMesh: 1
+--- !u!114 &1099212235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099212230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f7523c6c001714c93b3faba4777af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundIDHover: 0
+  soundTypeHover: 2
+  soundVolHover: 1
+  soundPitchHover: 1
+  soundIDClick: 0
+  soundTypeClick: 0
+  soundVolClick: 0
+  soundPitchClick: 0
 --- !u!1 &1100022924
 GameObject:
   m_ObjectHideFlags: 0
@@ -51761,6 +51803,7 @@ GameObject:
   - component: {fileID: 1430147318}
   - component: {fileID: 1430147317}
   - component: {fileID: 1430147316}
+  - component: {fileID: 1430147319}
   m_Layer: 5
   m_Name: Skill4_Button
   m_TagString: Untagged
@@ -51898,6 +51941,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1430147314}
   m_CullTransparentMesh: 1
+--- !u!114 &1430147319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430147314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f7523c6c001714c93b3faba4777af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundIDHover: 0
+  soundTypeHover: 2
+  soundVolHover: 1
+  soundPitchHover: 1
+  soundIDClick: 0
+  soundTypeClick: 0
+  soundVolClick: 0
+  soundPitchClick: 0
 --- !u!1 &1431831299
 GameObject:
   m_ObjectHideFlags: 0
@@ -76554,6 +76617,7 @@ GameObject:
   - component: {fileID: 1989723252}
   - component: {fileID: 1989723251}
   - component: {fileID: 1989723250}
+  - component: {fileID: 1989723253}
   m_Layer: 5
   m_Name: Skill1_Button
   m_TagString: Untagged
@@ -76691,6 +76755,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1989723248}
   m_CullTransparentMesh: 1
+--- !u!114 &1989723253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989723248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f7523c6c001714c93b3faba4777af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundIDHover: 0
+  soundTypeHover: 2
+  soundVolHover: 1
+  soundPitchHover: 1
+  soundIDClick: 0
+  soundTypeClick: 0
+  soundVolClick: 0
+  soundPitchClick: 0
 --- !u!1 &1989900738
 GameObject:
   m_ObjectHideFlags: 0

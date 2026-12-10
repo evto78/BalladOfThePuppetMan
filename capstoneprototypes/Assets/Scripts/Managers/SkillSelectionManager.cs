@@ -12,6 +12,7 @@ public class SkillSelectionManager : MonoBehaviour
     public TextMeshProUGUI energyText;
     PlayerActionManager player;
     TargetingArrow tarArrow;
+    AudioManager audioMan;
     public List<Sprite> skillSprites;
     public List<Sprite> skillSpritesHover;
     public List<Sprite> skillElements;
@@ -37,7 +38,7 @@ public class SkillSelectionManager : MonoBehaviour
         gdm.skillSelectionMan = this;
         player = GameObject.Find("Player").GetComponent<PlayerActionManager>();
         tarArrow = GetComponentInChildren<TargetingArrow>();
-
+        audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         hoverProgress = new List<float>();
         initialPos = new List<Vector3>();
         foreach(SkillButton button in skillButtons)
@@ -197,10 +198,14 @@ public class SkillSelectionManager : MonoBehaviour
     public void StartTargetingSkill(int skillSlot)
     {
         targetingSkill = -1; player.targetedEnemy = null;
-
+        audioMan.PlaySound(1, AudioManager.SFXType.UI, 1f, 1f);
         if (skillSlot == -1) { return; }
 
-        if (!player.isSkillUseable(skillSlot)) { return; }
+        if (!player.isSkillUseable(skillSlot)) 
+        {
+            audioMan.PlaySound(2, AudioManager.SFXType.UI, 0.5f, 1f);
+            return; 
+        }
 
         switch (player.equippedSkills[skillSlot].target)
         {
