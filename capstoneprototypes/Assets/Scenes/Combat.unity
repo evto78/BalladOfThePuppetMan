@@ -13031,11 +13031,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'After every combat, you will have the opportunity to gain a new skill!
-
-    Click
-    on the skill you want, then click the skill you already have that you want to
-    replace it with.'
+  m_text: "After every combat encounter you will have the opportunity to gain a new
+    skill \r\n\nClick on the skill you want, then click on the skill you already
+    have that you wish to replace with \r\n\nYou also have the option to skip the
+    reward\r\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
   m_sharedMaterial: {fileID: -4148658250172440944, guid: e8bdc093ab2105540a57321ddb1a7123, type: 2}
@@ -13062,7 +13061,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 4.85
+  m_fontSize: 4.1
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -78288,7 +78287,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1917681801
 Transform:
   m_ObjectHideFlags: 0
@@ -81232,7 +81231,7 @@ GameObject:
   - component: {fileID: 2074687862}
   - component: {fileID: 2074687861}
   m_Layer: 5
-  m_Name: TutorialBox (7)
+  m_Name: Tutorial Section 1 Part 8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81255,8 +81254,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 60.528, y: 7.4000015}
-  m_SizeDelta: {x: -39.616, y: -62}
+  m_AnchoredPosition: {x: 63.8, y: 4.567}
+  m_SizeDelta: {x: -45.981, y: -45.981}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2074687861
 MonoBehaviour:
@@ -81278,7 +81277,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e13b642b0367a56418d39e114eeba075, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9fb8327df3e5a154b98669a68a25480d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -86333,7 +86332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2095561264
 RectTransform:
   m_ObjectHideFlags: 0
