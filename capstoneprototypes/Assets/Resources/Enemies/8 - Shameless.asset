@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75e7ab80feff4d34d9b540e9abd1ae67, type: 3}
+  m_Name: 8 - Shameless
+  m_EditorClassIdentifier: 
+  id: 8
+  maxHP: 35
+  type: 1
+  attackPatterns:
+  - timelineChangePriority: 3
+    timelineCombatTimePref: 10
+    timelineCombatSpeedPref: 1
+    actionSequence:
+    - actionType: 4
+      oneOff: 1
+      damage: 0
+      delayBeforeAction: 1
+      delayAfterAction: 0
+      playAnim: 0
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0
+      animWinddownEnd: 0
+    - actionType: 4
+      oneOff: 0
+      damage: 0
+      delayBeforeAction: 2
+      delayAfterAction: 4
+      playAnim: 1
+      animOverrideBefore: 0
+      animOverrideAfter: 1
+      animWindupStart: 1
+      animWinddownEnd: 2
+    - actionType: 4
+      oneOff: 0
+      damage: 0
+      delayBeforeAction: 1
+      delayAfterAction: 0
+      playAnim: 0
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0
+      animWinddownEnd: 0
+  - timelineChangePriority: 1
+    timelineCombatTimePref: 6
+    timelineCombatSpeedPref: 1
+    actionSequence:
+    - actionType: 4
+      oneOff: 1
+      damage: 0
+      delayBeforeAction: 1
+      delayAfterAction: 0
+      playAnim: 0
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0
+      animWinddownEnd: 0
+    - actionType: 0
+      oneOff: 0
+      damage: 3
+      delayBeforeAction: 0.5
+      delayAfterAction: 1
+      playAnim: 1
+      animOverrideBefore: -1
+      animOverrideAfter: -1
+      animWindupStart: 0.25
+      animWinddownEnd: 0.5
+  patternByRound: 0000000001000000
+  enemyName: Shameless
+  enemyDescription: Shameless. High HP, Summons Shams and upgrades them.
+  enemySprite: {fileID: 0}

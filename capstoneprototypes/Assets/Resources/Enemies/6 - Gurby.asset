@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 6 - Gurby
   m_EditorClassIdentifier: 
   id: 6
-  maxHP: 5
+  maxHP: 3
   type: 4
   attackPatterns:
   - timelineChangePriority: 1
