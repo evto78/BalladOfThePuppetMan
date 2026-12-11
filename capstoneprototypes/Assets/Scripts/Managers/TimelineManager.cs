@@ -438,6 +438,24 @@ public class TimelineManager : MonoBehaviour
                         RunEvent(e);
                     }
                 }
+
+                // ---Enemy Spesific---
+                if (e.enemyOwner != null && e.eventType == EventType.None)
+                {
+                    switch (e.enemyOwner.myData.id)
+                    {
+                        case 8: //Shameless Summon
+                            if (e.enemyAction.playAnim == true && e.enemyAction.animOverrideBefore == 0)
+                            {
+                                if (!e.removed && (e.timelineIndex == eventIndex || (e.timelineIndex < eventIndex && e.timelineIndex > eventIndex - catchUp)))
+                                {
+                                    RunEvent(e);
+                                    e.enemyOwner.ShamelessSummon();
+                                }
+                            }
+                            break;
+                    }
+                }
             }
         }
 

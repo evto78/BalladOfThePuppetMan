@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class EnemySpawnManager : MonoBehaviour
@@ -16,7 +17,7 @@ public class EnemySpawnManager : MonoBehaviour
         {
             GameObject spawnedEnemy = Instantiate(enemies[validEnemies[i].id], spawns[i].position, Quaternion.identity, spawns[i]);
 
-            spawnedEnemy.GetComponentInChildren<SpriteRenderer>().sortingOrder = Mathf.Abs(Mathf.RoundToInt(0f - spawnedEnemy.transform.localPosition.y));
+            spawnedEnemy.GetComponentInChildren<SpriteRenderer>().sortingOrder = Mathf.Abs(Mathf.RoundToInt(0f - spawnedEnemy.transform.position.y));
 
             Enemy enemyScript = spawnedEnemy.GetComponent<Enemy>();
             enemyScript.SetEnemyData(-1, validEnemies[i]);
@@ -29,8 +30,25 @@ public class EnemySpawnManager : MonoBehaviour
         int encounter = Random.Range(0, dl.allRandomEncounters.Count);
         encounter = dl.allEncounters.IndexOf(dl.allRandomEncounters[encounter]);
 
-        encounter = 14;
+        encounter = 13;
 
         SpawnEncounter(encounter);
+    }
+
+    public void SpawnEnemyMidCombat(int id)
+    {
+        //Check open slots
+        int openSlot = -1;
+        for (int i = 0; i < spawns.Length; i++)
+        {
+            if (spawns[i].childCount < 1) { openSlot = i; break; }
+        }
+        if (openSlot == -1) { return; } //All slots are full, cancel spawning.
+
+        GameObject spawnedEnemy = Instantiate(enemies[id], spawns[openSlot].position, Quaternion.identity, spawns[openSlot]);
+        spawnedEnemy.GetComponentInChildren<SpriteRenderer>().sortingOrder = Mathf.Abs(Mathf.RoundToInt(0f - spawnedEnemy.transform.position.y));
+
+        Enemy enemyScript = spawnedEnemy.GetComponent<Enemy>();
+        enemyScript.SetEnemyData(-1, dl.allEnemies[id]);
     }
 }

@@ -88487,7 +88487,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6127741487800079185, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
       propertyPath: whatHappensSprites.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6127741487800079185, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
       propertyPath: selectedRoomIcons.Array.data[5]
@@ -88517,6 +88517,10 @@ PrefabInstance:
       propertyPath: whatHappensSprites.Array.data[5]
       value: 
       objectReference: {fileID: 21300000, guid: d188b41273f815a47bce4d8bf7a92ab6, type: 3}
+    - target: {fileID: 6127741487800079185, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
+      propertyPath: whatHappensSprites.Array.data[6]
+      value: 
+      objectReference: {fileID: 21300000, guid: f25c139219478424dad91c61fe79954f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 757045483261776698, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
