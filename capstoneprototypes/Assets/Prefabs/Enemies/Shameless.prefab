@@ -163,7 +163,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.77330637, y: -0.08726013}
+  m_Offset: {x: -0.09628701, y: -0.08726013}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -174,7 +174,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 3.1466126, y: 3.1590073}
+  m_Size: {x: 3.020236, y: 3.1590073}
   m_EdgeRadius: 0
 --- !u!1 &2010603499587896557
 GameObject:
@@ -272,7 +272,7 @@ MonoBehaviour:
   isTargeted: 0
   recluseGaurd: 0
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
-  targetingBoxSR: {fileID: 4364846105868961771}
+  targetingBoxSR: {fileID: 6616203668879796060}
 --- !u!114 &5540902702781315351
 MonoBehaviour:
   m_ObjectHideFlags: 0
