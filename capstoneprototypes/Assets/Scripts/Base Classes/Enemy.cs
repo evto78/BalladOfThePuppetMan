@@ -267,19 +267,29 @@ public class Enemy : MonoBehaviour
 
     public void AddInitialOffset(float time)
     {
-        AttackPattern firstPattern = GetPatternFromRound(0);
-        Action offsetAction = new Action();
+        //Adds offset to each step of the pattern
+        List<int> checkedPatterns = new List<int>();
+        for(int i = 0; i < patternByRound.Count; i++)
+        {
+            if (!checkedPatterns.Contains(patternByRound[i]))
+            {
+                checkedPatterns.Add(patternByRound[i]);
 
-        offsetAction.actionType = TimelineManager.EventType.None;
-        offsetAction.oneOff = true;
-        offsetAction.damage = 0;
-        offsetAction.delayBeforeAction = time;
-        offsetAction.delayAfterAction = 0;
-        offsetAction.playAnim = false;
-        offsetAction.animWindupStart = 0;
-        offsetAction.animWinddownEnd = 0;
+                AttackPattern pattern = GetPatternFromRound(i);
+                Action offsetAction = new Action();
 
-        firstPattern.actionSequence.Insert(0, offsetAction);
+                offsetAction.actionType = TimelineManager.EventType.None;
+                offsetAction.oneOff = true;
+                offsetAction.damage = 0;
+                offsetAction.delayBeforeAction = time;
+                offsetAction.delayAfterAction = 0;
+                offsetAction.playAnim = false;
+                offsetAction.animWindupStart = 0;
+                offsetAction.animWinddownEnd = 0;
+
+                pattern.actionSequence.Insert(0, offsetAction);
+            }
+        }
     }
 
     void UpdateVisuals()

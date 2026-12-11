@@ -50,5 +50,10 @@ public class EnemySpawnManager : MonoBehaviour
 
         Enemy enemyScript = spawnedEnemy.GetComponent<Enemy>();
         enemyScript.SetEnemyData(-1, dl.allEnemies[id]);
+
+        if (id == 7) //If spawning shams, give them relative offset
+        {
+            enemyScript.AddInitialOffset(0.25f * openSlot);
+        }
     }
 }
