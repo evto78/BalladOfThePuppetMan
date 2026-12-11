@@ -12,3 +12,5 @@ ID,Enemy 1,Enemy 2,Enemy 3,Enemy 4,Enemy 5,Enemy 1 offset,Enemy 2 offset,Enemy 3
 10,Gurby,None,None,None,None,0,0,0,0,0,Scripted
 11,Shameling,None,None,None,None,0,0,0,0,0,Scripted
 12,Shamefool,Shamefool,None,None,None,0,0.25,0,0,0,Regular
+13,Sham,Shameless,Sham,None,None,0,0,0.5,0,0,Regular
+14,Sham,Sham,Sham,Sham,Sham,0.125,0,0.25,0.375,0.5,Regular

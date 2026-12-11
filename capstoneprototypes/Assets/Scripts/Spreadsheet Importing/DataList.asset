@@ -20,6 +20,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 17d00982ae3968041a365cc796334b61, type: 2}
   - {fileID: 11400000, guid: f59b557d68907bd4fbd21867202bafcc, type: 2}
   - {fileID: 11400000, guid: 901bc1496ba7b1644897ebda6b1dbb60, type: 2}
+  - {fileID: 11400000, guid: 0a7d60b566d740441af48337de9f2c60, type: 2}
+  - {fileID: 11400000, guid: ca50473e82db5114b9eb0ba371dc8db1, type: 2}
   allPlayerSkills:
   - {fileID: 11400000, guid: cffceb8e2c519c04597e536c484c1eef, type: 2}
   - {fileID: 11400000, guid: a869c62217e5ae94cb906ee8944e808b, type: 2}
@@ -47,6 +49,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}
   - {fileID: 11400000, guid: f6e8a5c4e4cdf6740ab7ac20f649dbe2, type: 2}
   - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
+  - {fileID: 11400000, guid: 03ee280e561fc3d449d7c3e6cda402e9, type: 2}
+  - {fileID: 11400000, guid: 81e25334b1098cf42a938ef229d9d127, type: 2}
   allRandomEncounters:
   - {fileID: 11400000, guid: 81cad993b47828847bb0439c014a9e22, type: 2}
   - {fileID: 11400000, guid: bae1960e09ff37746b85c20a0dce4916, type: 2}
@@ -58,6 +62,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b015c2bed71df44449660da7bc6ff61d, type: 2}
   - {fileID: 11400000, guid: b9cbb2fefac28af438bcefd681b840a8, type: 2}
   - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
+  - {fileID: 11400000, guid: 03ee280e561fc3d449d7c3e6cda402e9, type: 2}
+  - {fileID: 11400000, guid: 81e25334b1098cf42a938ef229d9d127, type: 2}
   allScriptedEncounters:
   - {fileID: 11400000, guid: 0976b080ba773cc428bd1527d4eddae6, type: 2}
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}

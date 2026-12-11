@@ -23,3 +23,14 @@ Enemy ID,Pattern ID,Timeline Change Priority,Timeline Combat Time Pref,Timeline 
 6,0,1,8,1,HealLeft,1,0.25,0.5,True,0.25,0.25,False,-1,-1
 6,0,1,8,1,HealRight,1,0.5,0.25,True,0.25,0.25,False,-1,-1
 6,0,1,8,1,HealRight,1,0.25,0.25,True,0.25,0.25,False,-1,-1
+7,0,1,6,1,None,0,0.5,0,False,0,0,True,-1,-1
+7,0,1,6,1,EnemyAtk,1,0.5,0.5,True,0.25,0.25,False,-1,-1
+7,0,1,6,1,None,0,0.5,0.5,True,0.25,0.25,False,0,1
+7,1,1,6,1,None,0,0.5,0,False,0,0,True,-1,-1
+7,1,1,6,1,None,0,0.5,0.5,True,0.25,0.25,False,0,1
+7,1,1,6,1,EnemyAtk,1,0.5,0.5,True,0.25,0.25,False,-1,-1
+8,0,3,10,1,None,0,1,0,False,0,0,True,-1,-1
+8,0,3,10,1,None,0,2,4,True,1,2,False,0,1
+8,0,3,10,1,None,0,1,0,False,0,0,False,-1,-1
+8,1,1,6,1,None,0,1,0,False,0,0,True,-1,-1
+8,1,1,6,1,EnemyAtk,3,0.5,1,True,0.25,0.5,False,-1,-1
