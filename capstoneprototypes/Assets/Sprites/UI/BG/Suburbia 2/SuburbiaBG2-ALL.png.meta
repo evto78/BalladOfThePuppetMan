@@ -97,28 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SuburbiaBG2-BG
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 1180
-        width: 212
-        height: 118
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 566d73c3a02b8634e98e908ef246e318
-      internalID: 438760274
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SuburbiaBG2-L1
+      name: SuburbiaBG2-ALL_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,20 +105,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f23c2e6a5b82e5498db50129d22a21b
-      internalID: 755373678
+      spriteID: a6ac39582b6c62a42ac3e1e1a853722f
+      internalID: 141141504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L2
+      name: SuburbiaBG2-ALL_1
       rect:
         serializedVersion: 2
         x: 0
@@ -147,20 +126,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 430a1cc5d48d29b42864782d034009ee
-      internalID: 1169693787
+      spriteID: a804de509f896bc4a8092db09069bc8e
+      internalID: 424825272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L3
+      name: SuburbiaBG2-ALL_2
       rect:
         serializedVersion: 2
         x: 0
@@ -168,20 +147,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e62d3d3c4dd18b4fbfeb3d8b4523e81
-      internalID: -1362861204
+      spriteID: 89bfbd2bf770a044284f3abffa8b9eeb
+      internalID: -1275485334
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L4
+      name: SuburbiaBG2-ALL_3
       rect:
         serializedVersion: 2
         x: 0
@@ -189,20 +168,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 69a85a98475f8ae4dbf1b1fb5cb8d0e1
-      internalID: 2112226966
+      spriteID: 95057bfcc700cea4299fd9ef8f75a2ed
+      internalID: -219058509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L5
+      name: SuburbiaBG2-ALL_4
       rect:
         serializedVersion: 2
         x: 0
@@ -210,20 +189,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d7e3d71774f577848a00bf57f92fbe6f
-      internalID: 368084041
+      spriteID: 03472aba306f5644e9826b13d4999fbe
+      internalID: 518736120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L6
+      name: SuburbiaBG2-ALL_5
       rect:
         serializedVersion: 2
         x: 0
@@ -231,20 +210,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 359ecdfbecab12b46ab3e3fd2244e534
-      internalID: -1960353403
+      spriteID: f31935e1ba9ca644f9bdc6833e02f489
+      internalID: 604066072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L7
+      name: SuburbiaBG2-ALL_6
       rect:
         serializedVersion: 2
         x: 0
@@ -252,20 +231,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e75885d431885d34eaf6b7068b82c0f9
-      internalID: -923543701
+      spriteID: 1f29067a19f3aab4c9c21a93f489824b
+      internalID: -1483179921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L8
+      name: SuburbiaBG2-ALL_7
       rect:
         serializedVersion: 2
         x: 0
@@ -273,20 +252,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b938def5cc7295446b6b39357918277e
-      internalID: 1010107482
+      spriteID: d852ee78d1318ff439eb3e7c0d6fd949
+      internalID: -1605157349
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-L9
+      name: SuburbiaBG2-ALL_8
       rect:
         serializedVersion: 2
         x: 0
@@ -294,20 +273,20 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1760e3dcd2a911e469d602f0323c4230
-      internalID: 191680941
+      spriteID: b7401cb6ab3a7bb46b92994e9e018c8b
+      internalID: 168522082
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SuburbiaBG2-FG
+      name: SuburbiaBG2-ALL_9
       rect:
         serializedVersion: 2
         x: 0
@@ -315,14 +294,14 @@ TextureImporter:
         width: 212
         height: 118
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1bb9efefc5c5ef5489555868f584e6c4
-      internalID: 1580492270
+      spriteID: 7efc1a4c60854a942adcbaaddc501e07
+      internalID: -1933968206
       vertices: []
       indices: 
       edges: []
@@ -338,17 +317,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      SuburbiaBG2-BG: 438760274
-      SuburbiaBG2-FG: 1580492270
-      SuburbiaBG2-L1: 755373678
-      SuburbiaBG2-L2: 1169693787
-      SuburbiaBG2-L3: -1362861204
-      SuburbiaBG2-L4: 2112226966
-      SuburbiaBG2-L5: 368084041
-      SuburbiaBG2-L6: -1960353403
-      SuburbiaBG2-L7: -923543701
-      SuburbiaBG2-L8: 1010107482
-      SuburbiaBG2-L9: 191680941
+      SuburbiaBG2-ALL_0: 141141504
+      SuburbiaBG2-ALL_1: 424825272
+      SuburbiaBG2-ALL_2: -1275485334
+      SuburbiaBG2-ALL_3: -219058509
+      SuburbiaBG2-ALL_4: 518736120
+      SuburbiaBG2-ALL_5: 604066072
+      SuburbiaBG2-ALL_6: -1483179921
+      SuburbiaBG2-ALL_7: -1605157349
+      SuburbiaBG2-ALL_8: 168522082
+      SuburbiaBG2-ALL_9: -1933968206
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
