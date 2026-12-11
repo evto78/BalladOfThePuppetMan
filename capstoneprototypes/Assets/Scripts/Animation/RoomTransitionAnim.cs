@@ -26,11 +26,12 @@ public class RoomTransitionAnim : MonoBehaviour
         transitionInProgress = true;
         progress = 0f;
 
-        StartCoroutine(TransitionAnim());
+        StartCoroutine(TransitionAnim(Random.Range(0,2)));
     }
-    IEnumerator TransitionAnim()
+    IEnumerator TransitionAnim(int nextBG)
     {
         parralaxBG.forceNormal = true;
+        nextParralaxBG.enabled = true;
         nextParralaxBG.forceNormal = true;
 
         perspectiveCam.SetActive(true);
@@ -39,12 +40,16 @@ public class RoomTransitionAnim : MonoBehaviour
         anim.speed = 1f;
         anim.SetTrigger("Start");
 
-        progress = 2.25f / anim.speed; // <- the length in seconds of the transition animation
+        nextParralaxBG.ChangeActiveBG(nextBG);
+
+        progress = 2.24f / anim.speed; // <- the length in seconds of the transition animation (-0.01 seconds for buffer)
         while(progress > 0) 
         {
             progress -= Time.deltaTime;
             yield return new WaitForEndOfFrame();
         }
+
+        parralaxBG.ChangeActiveBG(nextBG);
 
         perspectiveCam.SetActive(false);
         //backstage.SetActive(false);
@@ -52,6 +57,7 @@ public class RoomTransitionAnim : MonoBehaviour
         transitionInProgress = false;
         parralaxBG.forceNormal = false;
         nextParralaxBG.forceNormal = false;
+        nextParralaxBG.enabled = false;
         roomSelection.TransitionOver();
         yield return null;
     }

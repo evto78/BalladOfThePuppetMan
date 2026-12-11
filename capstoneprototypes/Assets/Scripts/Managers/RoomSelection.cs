@@ -20,6 +20,9 @@ public class RoomSelection : MonoBehaviour
     public RoomTransitionAnim roomTransitionAnim;
     public int lastSelectedRoom;
     Transform enemySpawnPositions;
+
+    public SpriteRenderer whatHappensNextSR;
+    public List<Sprite> whatHappensSprites;
     void Start()
     {
         gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
@@ -115,16 +118,18 @@ public class RoomSelection : MonoBehaviour
         if (paths[distance].y < 0) { timeIcons[1].sprite = moonIcon; } else { timeIcons[1].sprite = sunIcon; }
         if (paths[distance].z < 0) { timeIcons[2].sprite = moonIcon; } else { timeIcons[2].sprite = sunIcon; }
 
+        whatHappensNextSR.sprite = whatHappensSprites[0];
+
         if (IsTouchingMouse(optionSprites[0].gameObject))
-        { optionSprites[0].sprite = selectedThoughtBubbleSprite; optionSprites[0].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; }
+        { optionSprites[0].sprite = selectedThoughtBubbleSprite; optionSprites[0].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; }
         else { optionSprites[0].sprite = thoughtBubbleSprite; optionSprites[0].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; }
 
         if (IsTouchingMouse(optionSprites[1].gameObject))
-        { optionSprites[1].sprite = selectedThoughtBubbleSprite; optionSprites[1].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; }
+        { optionSprites[1].sprite = selectedThoughtBubbleSprite; optionSprites[1].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; }
         else { optionSprites[1].sprite = thoughtBubbleSprite; optionSprites[1].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; }
 
         if (IsTouchingMouse(optionSprites[2].gameObject))
-        { optionSprites[2].sprite = selectedThoughtBubbleSprite; optionSprites[2].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; }
+        { optionSprites[2].sprite = selectedThoughtBubbleSprite; optionSprites[2].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; }
         else { optionSprites[2].sprite = thoughtBubbleSprite; optionSprites[2].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; }
 
         //NEXT display 1
@@ -251,7 +256,7 @@ public class RoomSelection : MonoBehaviour
     public void BeforeBossRoom()
     {
         //Make enemy spawn points move with the next background.
-        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform.GetChild(0));
         enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         gdm.enemySpawnMan.SpawnEncounter(6); //Run encounter 6, which is the tonguetwister boss encounter.
@@ -278,7 +283,7 @@ public class RoomSelection : MonoBehaviour
     public void BeforeHealRoom()
     {
         //Make enemy spawn points move with the next background.
-        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform.GetChild(0));
         enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         gdm.enemySpawnMan.SpawnEncounter(10); //Run encounter 10, wich is Gurby.
@@ -295,7 +300,7 @@ public class RoomSelection : MonoBehaviour
     public void BeforeCombatRoom()
     {
         //Make enemy spawn points move with the next background.
-        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform);
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform.GetChild(0));
         enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
         if (tutorialDistance != 0 && distance < 5)

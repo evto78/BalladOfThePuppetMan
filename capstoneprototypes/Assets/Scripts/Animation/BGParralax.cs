@@ -26,22 +26,36 @@ public class BGParralax : MonoBehaviour
 
     public bool forceNormal;
 
+    public int activeBG;
+
     private void Start()
     {
         delayInput = Vector2.zero;
 
+        ChangeActiveBG(activeBG);
+    }
+
+    public void ChangeActiveBG(int newBG)
+    {
+        activeBG = newBG;
+
+        for(int i = 1; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.SetActive(i == activeBG+1);
+        }
+
         layers = new List<Transform>();
         layerWeight = new List<float>();
 
-        for(int i = 0; i < transform.childCount; i++)
+        for (int i = 0; i < transform.GetChild(activeBG+1).childCount; i++)
         {
-            layers.Add(transform.GetChild(i));
+            layers.Add(transform.GetChild(activeBG+1).GetChild(i));
             layerWeight.Add(1f);
         }
 
-        for(int i = 0; i < layerWeight.Count; i++)
+        for (int i = 0; i < layerWeight.Count; i++)
         {
-            layerWeight[i] = (float)((layerWeight.Count-1f) - i) / ((float)layerWeight.Count-1f);
+            layerWeight[i] = (float)((layerWeight.Count - 1f) - i) / ((float)layerWeight.Count - 1f);
             if (i == layerWeight.Count - 1) { layerWeight[i] = 0; }
         }
     }
@@ -69,6 +83,11 @@ public class BGParralax : MonoBehaviour
             if (pixelPerfect) { newPos = new Vector3((Mathf.RoundToInt(newPos.x * 10f) / 10f), (Mathf.RoundToInt(newPos.y * 10f) / 10f), (Mathf.RoundToInt(newPos.z * 10f) / 10f)); }
             layers[i].transform.localPosition = newPos;
         }
+
+        //TEST
+        if (Input.GetKeyDown(KeyCode.Alpha0)) { ChangeActiveBG(0); }
+        if (Input.GetKeyDown(KeyCode.Alpha1)) { ChangeActiveBG(1); }
+        if (Input.GetKeyDown(KeyCode.Alpha2)) { ChangeActiveBG(2); }
     }
 
     void GetInput()

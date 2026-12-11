@@ -329,7 +329,7 @@ public class PlayerActionManager : MonoBehaviour
                 {
                     if (parryActive)
                     { parryActive = true; trueParry = true; attackProcessed = true; MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
-                    tempTimer -= Time.deltaTime;
+                    tempTimer -= Time.deltaTime * timeline.combatSpeed;
                     yield return new WaitForEndOfFrame();
                 }
                 tempTimer = 0;
@@ -348,7 +348,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (perfectActive) 
                 { perfectActive = true; truePerfect = true; attackProcessed = true; PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime;
+                tempTimer -= Time.deltaTime * timeline.combatSpeed;
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
@@ -365,7 +365,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (perfectActive)
                 { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime;
+                tempTimer -= Time.deltaTime * timeline.combatSpeed;
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
@@ -382,7 +382,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (parryActive) 
                 { parryActive = true; trueParry = true; attackProcessed = true; GurbyHeal(onComingEvent, (parryWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime;
+                tempTimer -= Time.deltaTime * timeline.combatSpeed;
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
