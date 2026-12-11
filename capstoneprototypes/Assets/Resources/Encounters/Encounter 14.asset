@@ -20,9 +20,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a7d60b566d740441af48337de9f2c60, type: 2}
   - {fileID: 11400000, guid: 0a7d60b566d740441af48337de9f2c60, type: 2}
   offset:
-  - 0.125
-  - 0
-  - 0.25
-  - 0.375
   - 0.5
+  - 0
+  - 1
+  - 1.5
+  - 2
   encounterType: 0
