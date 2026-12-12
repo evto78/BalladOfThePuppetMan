@@ -7,6 +7,7 @@ public class MainMenuManager : MonoBehaviour
 {
     public GameObject tutorialPopUp;
     public GameObject buttonsHolder;
+    public GameObject socialsUI;
 
     private void Start()
     {
@@ -44,6 +45,13 @@ public class MainMenuManager : MonoBehaviour
         Application.Quit();
     }
 
+    //Display the Socials for the game
+    public void SocialsUI()
+    {
+        socialsUI.SetActive(true);
+    }
+
+    //Allows for buttons to work with links and take people there
     public void OpenLinkURL(string link)
     {
         Application.OpenURL(link);
