@@ -976,10 +976,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1790282787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.03237552}
-  m_AnchorMax: {x: 0.298322, y: 0.15750206}
-  m_AnchoredPosition: {x: -1.4000244, y: -0.10003662}
-  m_SizeDelta: {x: -2, y: -1}
+  m_AnchorMin: {x: 0, y: 0.033851855}
+  m_AnchorMax: {x: 0.32743752, y: 0.156}
+  m_AnchoredPosition: {x: 0, y: 0.099975586}
+  m_SizeDelta: {x: 0, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &531207986
 MonoBehaviour:
@@ -1010,8 +1010,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 21300000, guid: 3a75265e707ecbd4b9a43372a7e5475c, type: 3}
-    m_PressedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d62e6b475bb92984c8776b0b708a19fc, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 65e05bf9b131b1f419ac4d537a56174a, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1728ea8c0a9603a49870abb12c0e4cc5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: aa7ba9b2fa3e33d478fe8a65a12edfc2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1267,7 +1267,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.324, y: 0.07700001}
   m_AnchorMax: {x: 0.6767291, y: 0.16900001}
-  m_AnchoredPosition: {x: -0.460083, y: 0.67510986}
+  m_AnchoredPosition: {x: -0.460083, y: 0.6750488}
   m_SizeDelta: {x: 1.0499878, y: -1.3501999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &744631084
@@ -1638,10 +1638,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 49550418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2943615, y: 0.38724896}
-  m_AnchorMax: {x: 0.98722607, y: 0.98}
-  m_AnchoredPosition: {x: 0.39996338, y: -1}
-  m_SizeDelta: {x: -1.2399902, y: 0}
+  m_AnchorMin: {x: 0.29700002, y: 0.38633338}
+  m_AnchorMax: {x: 0.98750013, y: 0.9797038}
+  m_AnchoredPosition: {x: -3.1000366, y: -1}
+  m_SizeDelta: {x: 3.7600098, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &834782432
 MonoBehaviour:
@@ -2536,10 +2536,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1790282787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.49037135}
-  m_AnchorMax: {x: 0.256322, y: 0.615502}
-  m_AnchoredPosition: {x: -1.3000488, y: -0.1000061}
-  m_SizeDelta: {x: 0, y: -1}
+  m_AnchorMin: {x: 0, y: 0.4888889}
+  m_AnchorMax: {x: 0.286, y: 0.614}
+  m_AnchoredPosition: {x: 0, y: 1.300003}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1226292873
 MonoBehaviour:
@@ -2560,7 +2560,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2570,8 +2570,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: 4f10ac104f05dc046a70202fc0cdee88, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: ac48d55357c35854dac7053be8180ba9, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -2617,7 +2617,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ec57c5361467e0e43a826ee3e2ad443e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 73006cad768182d4eb94d9a8053c7fe2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3191,10 +3191,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1790282787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.18362449}
-  m_AnchorMax: {x: 0.28245202, y: 0.30837554}
-  m_AnchoredPosition: {x: -0.5999756, y: 0.8999939}
-  m_SizeDelta: {x: 0, y: -1}
+  m_AnchorMin: {x: 0, y: 0.185}
+  m_AnchorMax: {x: 0.3134792, y: 0.30800003}
+  m_AnchoredPosition: {x: 0, y: 2.000122}
+  m_SizeDelta: {x: 0, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1808074653
 MonoBehaviour:
@@ -3215,7 +3215,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3225,8 +3225,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: d738851f4e0534042ad95416537023b5, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: a03ddacd68e2bf243838d02303d12846, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -3272,7 +3272,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 712b8b78e55c00c4897e38d17bb634c6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a92cf39088094e443a3d25d047ae79ea, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3515,10 +3515,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1790282787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.33775106}
-  m_AnchorMax: {x: 0.27022603, y: 0.4601266}
-  m_AnchoredPosition: {x: -1.9000244, y: 0.8999939}
-  m_SizeDelta: {x: -1, y: 1}
+  m_AnchorMin: {x: 0, y: 0.33400002}
+  m_AnchorMax: {x: 0.3004792, y: 0.46}
+  m_AnchoredPosition: {x: -1, y: 0.7000122}
+  m_SizeDelta: {x: -2, y: -2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2141250258
 MonoBehaviour:
@@ -3539,7 +3539,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3549,8 +3549,8 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
+    m_HighlightedSprite: {fileID: 21300000, guid: f5ccf311ee6f4df439fa0acb3077ebad, type: 3}
+    m_PressedSprite: {fileID: 21300000, guid: 091a4ac261195b7418d6f1b6d8dfeac4, type: 3}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -3584,7 +3584,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 628cabfc0123a1c48bd1bee74d58f39b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7363947778b27ea4388885ce62a5eb05, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
