@@ -296,7 +296,7 @@ public class PlayerActionManager : MonoBehaviour
 
         fillBar.fillAmount = (float)hp / (float)mhp;
         energyFill.fillAmount = (Mathf.CeilToInt((visualEnergyLeft / (float)maxEnergy) * 16f)) / 16f;
-        healthBar.sprite = healthBarStates[Mathf.FloorToInt(((float)hp/(float)mhp)*(healthBarStates.Count-1))];
+        healthBar.sprite = healthBarStates[Mathf.Clamp(Mathf.FloorToInt(((float)hp/(float)mhp)*(healthBarStates.Count-1)), 0, healthBarStates.Count-1)];
 
         healthTxt.text = hp.ToString();
         maxHealthTxt.text = mhp.ToString();
@@ -496,24 +496,33 @@ public class PlayerActionManager : MonoBehaviour
         }
 
         switch (skill.id)
-            {
-                case 0: StandardAttack(attackEvent, skill, perfectMult); break; //Strike
-                case 1: StandardAttack(attackEvent, skill, perfectMult); break; //Bash
-                case 2: StandardAttack(attackEvent, skill, perfectMult); break; //Heavy Bash
-                case 4: AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Focus
-                case 5: StandardAttack(attackEvent, skill, perfectMult); break; //Barrage
-                case 6: StandardAttack(attackEvent, skill, perfectMult); break; //Headbutt
-                case 7: StandardAttack(attackEvent, skill, perfectMult); break; //Calm Punch
-                case 8: StandardAttack(attackEvent, skill, perfectMult); AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Focused Strike
-                case 9: StandardAttack(attackEvent, skill, perfectMult); break; //Strong Swing
-                case 10: StandardAttack(attackEvent, skill, perfectMult); break; //Poke
-                case 11: StandardAttack(attackEvent, skill, perfectMult); break; //Devistating Blow
-                case 12: StandardAttack(attackEvent, skill, perfectMult); break; //KILL
-            }
+        {
+            case 0: StandardAttack(attackEvent, skill, perfectMult); break; //Strike
+            case 1: StandardAttack(attackEvent, skill, perfectMult); break; //Bash
+            case 2: StandardAttack(attackEvent, skill, perfectMult); break; //Heavy Bash
+            case 3: break; //Wait
+            case 4: AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Focus
+            case 5: StandardAttack(attackEvent, skill, perfectMult); break; //Poke
+            case 6: StandardAttack(attackEvent, skill, perfectMult); break; //Headbutt
+            case 7: StandardAttack(attackEvent, skill, perfectMult); break; //Shout
+            case 8: StandardAttack(attackEvent, skill, perfectMult); AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Investment
+            case 9: StandardAttack(attackEvent, skill, perfectMult); break; //Strong Swing
+            case 10: StandardAttack(attackEvent, skill, perfectMult); break; //Poke
+            case 11: StandardAttack(attackEvent, skill, perfectMult); break; //Devastating Blow
+            case 12: StandardAttack(attackEvent, skill, perfectMult); break; //Blind Rage
+            case 13: StandardAttack(attackEvent, skill, perfectMult); break; //Cash Out
+            case 14: TakeDamage(Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Spa Treatment
+            case 15: AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * energy * perfectMult)); energy = 0; break; //X-Spend
+            case 16: StandardAttack(attackEvent, skill, perfectMult); break; //Bad Deal
+            case 17: TakeDamage(Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Burnout
+        }
     }
 
     void StandardAttack(TimelineManager.TimelineEvent attackEvent, PlayerSkill skill, float perfectMult)
     {
+        //If a non-perfect devistating blow, take self damage.
+        if (skill.id == 11 && perfectMult == 1) { TakeDamage(5); }
+
         float bonusMult = 1f;
         float elementalMult = 1f;
         List<StatusEffectInstance> deletedEffects = new List<StatusEffectInstance>();
@@ -523,7 +532,20 @@ public class PlayerActionManager : MonoBehaviour
             {
                 case 0:
                     bonusMult += 0.5f * se.stacks * (1+finalStatusEffectMult);
-                    deletedEffects.Add(se);
+
+                    if (skill.id == 6 && perfectMult > 1)
+                    {
+                        //If a perfect headbutt, dont remove stacks.
+                    }
+                    else if (skill.id == 13)
+                    {
+                        //If cashout, affected by focus stacks again.
+                        bonusMult += 0.5f * se.stacks * (1 + finalStatusEffectMult);
+                    }
+                    else
+                    {
+                        deletedEffects.Add(se);
+                    }
                     break;
             }
         }
@@ -602,6 +624,9 @@ public class PlayerActionManager : MonoBehaviour
             else if (timeline.activeEnemies.Count == 0) { return; }
             //Do the attack.
             attackEvent.enemyTargeted.TakeDamage(Mathf.CeilToInt(skill.intensity * bonusMult * perfectMult * elementalMult * (1 + finalDamageMult)));
+
+            //If Bad Deal, Heal if the enemy is dead
+            if (skill.id == 16 && attackEvent.enemyTargeted.hp <= 0) { TakeDamage(-Mathf.CeilToInt(skill.intensity * bonusMult * perfectMult * elementalMult * (1 + finalDamageMult))); }
         }
         else if (skill.target == PlayerSkill.TargetType.AllEnemies)
         {
@@ -623,6 +648,51 @@ public class PlayerActionManager : MonoBehaviour
                 e.TakeDamage(Mathf.CeilToInt(skill.intensity * bonusMult * perfectMult * elementalMult * (1+finalDamageMult)));
             }
             
+        }
+        else if (skill.id == 12) //Blind rage hits random enemies!
+        {
+            //If no enemies are left alive, cancel the attack.
+            if (timeline.activeEnemies.Count == 0) { return; }
+
+            Enemy randomTarget = timeline.activeEnemies[UnityEngine.Random.Range(0, timeline.activeEnemies.Count)];
+
+            elementalMult = ElementalMods.Modifier(skill.elementalType, randomTarget.elementalType);
+            foreach (ItemObject i in equippedItems)
+            {
+                switch (i.id)
+                {
+                    case 1:
+                        if (elementalMult > 1f)
+                        {
+                            elementalMult = ((elementalMult - 1) * 1.5f) + 1;
+                        }
+                        break;
+                }
+            }
+
+            //If enemy previously targeted is gone, aim for another enemy.
+            if (randomTarget == null && timeline.activeEnemies.Count > 0)
+            {
+                if (targetedEnemy == null) { randomTarget = timeline.activeEnemies[0]; }
+                else
+                {
+                    randomTarget = targetedEnemy;
+                }
+            }
+            //Do the attack.
+            randomTarget.TakeDamage(Mathf.CeilToInt(skill.intensity * bonusMult * perfectMult * elementalMult * (1 + finalDamageMult)));
+
+            //Perfect landed, so attack again!
+            if (perfectMult > 1)
+            {
+                int timeIndex = timeline.IndexFromTime(timeline.timePassed + skill.prepTime);
+                int timePassedIndex = timeline.IndexFromTime(timeline.timePassed);
+
+                Enemy enemyTargeted = timeline.activeEnemies[UnityEngine.Random.Range(0, timeline.activeEnemies.Count)];
+
+                timeline.AddMarker(timeIndex, TimelineManager.EventType.PlayerAtk, null, null, skill, enemyTargeted);
+                //timeline.AddSkillBlock(timeIndex, timePassedIndex);
+            }
         }
     }
 
@@ -805,6 +875,8 @@ public class PlayerActionManager : MonoBehaviour
     {
         perfectLanded = true;
         curPerfectCooldown = 0;
+        if (timeline.roomSelection.lastSelectedRoom == 2) { ParryLanded(); return; }
+
         foreach (ParticleSystem ps in perfectParticles) { ps.Stop(); ps.Play(); }
         timeline.HitParticles();
 

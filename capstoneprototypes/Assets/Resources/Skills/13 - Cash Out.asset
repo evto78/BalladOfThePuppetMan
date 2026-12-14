@@ -20,6 +20,6 @@ MonoBehaviour:
   perfectMultiplier: 2
   elementalType: 1
   skillName: Cash Out
-  skillDescription: (NEEDS TO BE BUILT) Deals 2 money damage with a 2x perfect multiplier.
-    This skill is affected by your stacks of focus twice.
+  skillDescription: Deals 2 money damage with a 2x perfect multiplier. This skill
+    is affected by your stacks of focus twice.
   perfectable: 1

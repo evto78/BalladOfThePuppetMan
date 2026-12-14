@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 8 - Shameless
   m_EditorClassIdentifier: 
   id: 8
-  maxHP: 35
+  maxHP: 50
   type: 1
   attackPatterns:
   - timelineChangePriority: 3

@@ -20,7 +20,7 @@ MonoBehaviour:
   perfectMultiplier: 2
   elementalType: 0
   skillName: Blind Rage
-  skillDescription: (NEEDS TO BE BUILT) Deals 3 power damage with a 2x perfect multiplier.
-    If you get a perfect, the attack happens again. This repeats until you miss a
-    perfect.
+  skillDescription: Deals 3 power damage with a 2x perfect multiplier to a random
+    enemy. If you get a perfect, the attack happens again. This repeats until you
+    miss a perfect.
   perfectable: 1

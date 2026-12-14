@@ -219,6 +219,7 @@ public class TimelineManager : MonoBehaviour
         {
             liveMarkers[i].gameObject.SetActive(sortedTimeUntil[i] > minMaxTimeUntil.x && sortedTimeUntil[i] < minMaxTimeUntil.y);
             liveMarkers[i].SetType(sortedEventList[i].eventType);
+            if (sortedEventList[i].eventType == EventType.PlayerAtk && !sortedEventList[i].playerSkill.perfectable) { liveMarkers[i].gameObject.SetActive(false); }
             liveMarkers[i].transform.localPosition = new Vector3(zeroPos + (35f * sortedTimeUntil[i]), liveMarkers[i].transform.localPosition.y, 0);
 
             float relIndex = sortedEventList[i].timelineIndex - eventIndex;
@@ -472,8 +473,8 @@ public class TimelineManager : MonoBehaviour
         if (!softPause) { timePassed += Time.deltaTime * combatSpeed; }
         prevEventIndex = eventIndex;
 
-        //If no enemies are left, rapidly speed up the combat speed.
-        if (activeEnemies.Count == 0) 
+        //If no enemies are left, rapidly speed up the combat speed. OR speed up if the only enemy left is an old year
+        if (activeEnemies.Count == 0 || (activeEnemies.Count == 1 && activeEnemies[0].myData.id == 3)) 
         { 
             //Remove player events so they dont show up.
             foreach (TimelineEvent e in eventList)

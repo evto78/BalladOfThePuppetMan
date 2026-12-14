@@ -30,6 +30,10 @@ public class PlayerSpriteAnimator : MonoBehaviour
     {
         activeSprite = 0;
 
+        if (timeline.roomSelection.lastSelectedRoom == 1 || timeline.roomSelection.lastSelectedRoom == 2)
+        { activeSprite = 12; }
+        if (timeline.roomSelection.lastSelectedRoom == 4) { activeSprite = 13; }
+
         if (!timeline.combatPause && timeline.combatActive) { CheckTimeline(parryActive, parryLanded, perfectActive, perfectLanded); }
         else { parryOverrideTimer = 0; }
 
@@ -94,6 +98,18 @@ public class PlayerSpriteAnimator : MonoBehaviour
 
         if (parryLanded || player.curParryCooldownVisual > player.curParryCooldown) { activeSprite = 3; parryOverrideTimer = 0.1f; }
         else if (parryOverrideTimer > 0) { activeSprite = 3; parryOverrideTimer -= Time.deltaTime; }
+
+        if (timeline.roomSelection.lastSelectedRoom == 2)
+        {
+            if (activeSprite == 3 || (activeSprite >= 6 && activeSprite <= 9))
+            {
+                activeSprite = 13; //Hold anim 
+            }
+            else
+            {
+                activeSprite = 12; //Lean anim
+            }
+        }
 
     }
 }

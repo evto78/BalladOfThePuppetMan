@@ -34,9 +34,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0caab2bee5ed84f44963471082cc59e7, type: 2}
   - {fileID: 11400000, guid: 73f833ac7c18ee54ba385f90ab4a985a, type: 2}
   - {fileID: 11400000, guid: dfc80f562c2c0204bb2043ba9f202c05, type: 2}
-  - {fileID: 11400000, guid: 3d517c690404c4d418307e5523c1843e, type: 2}
+  - {fileID: 11400000, guid: 1f831dcddb321374a8838e4df37702ce, type: 2}
   - {fileID: 11400000, guid: 1da92ea220b8f3d46a98e05e5f1cc8bf, type: 2}
   - {fileID: 11400000, guid: 4405f68c6cc9a784bb98bb1c32ad34b5, type: 2}
+  - {fileID: 11400000, guid: 3d8cb9679b8a46449a4acc5c7bc1974c, type: 2}
+  - {fileID: 11400000, guid: eb8abd52362b72246aa89d465427610a, type: 2}
+  - {fileID: 11400000, guid: b9ec7a076e716314580d280e6cc2caac, type: 2}
+  - {fileID: 11400000, guid: 92c3d96b39994224e99e62d244248e98, type: 2}
   allEncounters:
   - {fileID: 11400000, guid: 81cad993b47828847bb0439c014a9e22, type: 2}
   - {fileID: 11400000, guid: bae1960e09ff37746b85c20a0dce4916, type: 2}
