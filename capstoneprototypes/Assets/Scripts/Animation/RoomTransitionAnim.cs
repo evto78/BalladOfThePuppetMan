@@ -8,7 +8,7 @@ public class RoomTransitionAnim : MonoBehaviour
 
     public GameObject perspectiveCam;
     public GameObject backstage;
-
+    AudioManager audioMan;
     public BGParralax parralaxBG;
     public BGParralax nextParralaxBG;
     Animator anim;
@@ -19,6 +19,7 @@ public class RoomTransitionAnim : MonoBehaviour
     private void Start()
     {
         anim = GetComponent<Animator>();
+        audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         transitionInProgress = false;
     }
     public void StartRoomTransition()
@@ -33,7 +34,7 @@ public class RoomTransitionAnim : MonoBehaviour
         parralaxBG.forceNormal = true;
         nextParralaxBG.enabled = true;
         nextParralaxBG.forceNormal = true;
-
+        audioMan.PlaySound(8, AudioManager.SFXType.Effect, 1f, 1f);
         perspectiveCam.SetActive(true);
         //backstage.SetActive(true);
 

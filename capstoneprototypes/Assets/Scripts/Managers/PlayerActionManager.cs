@@ -686,6 +686,7 @@ public class PlayerActionManager : MonoBehaviour
         if (tEvent.skillBlock != null)
         {
             timeline.RemoveEventAndMarker(tEvent, true);
+            audioMan.PlaySound(3, AudioManager.SFXType.UI, 1f, 1f);
         }
     }
 
