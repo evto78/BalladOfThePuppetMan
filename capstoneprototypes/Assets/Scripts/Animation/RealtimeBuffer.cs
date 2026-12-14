@@ -8,6 +8,7 @@ public class RealtimeBuffer : MonoBehaviour
     GameDataManager gdm;
     TextMeshProUGUI txt;
     float timer;
+    AudioManager audioMan;
     public Vector3 startPos;
     public Vector3 screenPos;
     GeneralAnimator gAnim;
@@ -18,6 +19,7 @@ public class RealtimeBuffer : MonoBehaviour
     private void Start()
     {
         gAnim = GetComponent<GeneralAnimator>();
+        audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         transform.position = startPos;
         timer = 0f;
     }
@@ -37,7 +39,7 @@ public class RealtimeBuffer : MonoBehaviour
         timer = 3.5f;
         txt.text = text1;
         gAnim.StartCoroutine(gAnim.GlideToPos(screenPos, 0.5f, false));
-
+        audioMan.PlaySound(4, AudioManager.SFXType.UI, 1f, 1f);
         while (timer > 0)
         {
             if (timer > 2 && txt.text != text1) { txt.text = text1; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
