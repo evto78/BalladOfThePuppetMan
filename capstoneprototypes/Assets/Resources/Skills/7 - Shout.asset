@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e4c19e84dd55b34c8f809c0a669f1bd, type: 3}
-  m_Name: 5 - Barrage
+  m_Name: 7 - Shout
   m_EditorClassIdentifier: 
-  id: 5
-  cost: 1
-  prepTime: 1
-  target: 1
-  intensity: 1
+  id: 7
+  cost: 2
+  prepTime: 2
+  target: 2
+  intensity: 3
   perfectMultiplier: 1.5
-  elementalType: 0
-  skillName: Barrage
-  skillDescription: Deals 1 power damage with 1.5x perfect multiplier.
+  elementalType: 2
+  skillName: Shout
+  skillDescription: Deals 3 fame damage to ALL ENEMIES with 1.5x perfect multiplier.
   perfectable: 1

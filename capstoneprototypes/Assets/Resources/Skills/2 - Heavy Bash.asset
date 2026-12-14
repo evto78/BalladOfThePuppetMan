@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: 2 - Heavy Bash
   m_EditorClassIdentifier: 
   id: 2
-  cost: 2
+  cost: 3
   prepTime: 3
   target: 1
-  intensity: 6
+  intensity: 5
   perfectMultiplier: 2
   elementalType: 4
   skillName: Heavy Bash
-  skillDescription: Deals 6 purity damage with 2x perfect multiplier.
+  skillDescription: Deals 5 purity damage with 2x perfect multiplier.
   perfectable: 1

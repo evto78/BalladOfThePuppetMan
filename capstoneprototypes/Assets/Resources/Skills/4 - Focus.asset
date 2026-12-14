@@ -20,6 +20,6 @@ MonoBehaviour:
   perfectMultiplier: 2
   elementalType: 4
   skillName: Focus
-  skillDescription: Your next attack will do 50% more damage for each stack of Focus.
-    Lose all Focus when taking damage.
+  skillDescription: Gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack
+    will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)
   perfectable: 1

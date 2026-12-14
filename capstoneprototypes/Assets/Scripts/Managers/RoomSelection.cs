@@ -45,23 +45,23 @@ public class RoomSelection : MonoBehaviour
     }
     void GeneratePaths()
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 20; i++)
         {
             Vector3 newPath; 
 
-            if (paths.Count > 6 + tutorialDistance)
+            if (paths.Count > 12 + tutorialDistance)
             {
                 //Past the boss encounter, just place null rooms as a placeholder
                 newPath = new Vector3(-5.1f, -5.1f, -5.1f);
             }
-            else if (paths.Count == 6 + tutorialDistance) 
+            else if (paths.Count == 12 + tutorialDistance) 
             {
                 //Force the boss encounter on the 6th room
                 newPath = new Vector3(-0.1f, 0.1f, -0.1f);
             }
-            else if (paths.Count == 4 + tutorialDistance)
+            else if (paths.Count == 4 + tutorialDistance || paths.Count == 8 + tutorialDistance)
             {
-                //Always place a shop and 2 heals on the 4th room
+                //Always place a shop and 2 heals on the 4th and 8th room
                 newPath = new Vector3(2.1f, 4.1f, 2.1f);
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(-newPath.x, newPath.y, newPath.z); }
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, -newPath.y, newPath.z); }
@@ -219,6 +219,7 @@ public class RoomSelection : MonoBehaviour
             case 2: BeforeHealRoom(); break;
             case 3: BeforeCombatRoom(); break;
             case 4: BeforeShopRoom(); break;
+            case 6: BeforeEliteRoom(); break;
         }
 
         roomTransitionAnim.StartRoomTransition();
@@ -233,6 +234,7 @@ public class RoomSelection : MonoBehaviour
             case 2: HealRoom(); break;
             case 3: CombatRoom(); break;
             case 4: ShopRoom(); break;
+            case 6: EliteRoom(); break;
         }
 
         //Play the tutorials for the room, if tutorial is active
@@ -333,5 +335,23 @@ public class RoomSelection : MonoBehaviour
     public void ShopRoom()
     {
         gdm.ChangeState(GameDataManager.State.Shop);
+    }
+
+    public void BeforeEliteRoom()
+    {
+        //Make enemy spawn points move with the next background.
+        enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform.GetChild(0));
+        enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
+
+        //Currently 13 is the only elite encounter!
+        gdm.enemySpawnMan.SpawnEncounter(13);
+    }
+    public void EliteRoom()
+    {
+        //Bring enemy spawn points back to their normal position.
+        enemySpawnPositions.SetParent(gdm.enemySpawnMan.transform);
+        enemySpawnPositions.localPosition = Vector3.zero;
+
+        gdm.ChangeState(GameDataManager.State.StartCombat);
     }
 }

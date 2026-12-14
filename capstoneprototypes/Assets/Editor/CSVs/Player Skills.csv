@@ -1,13 +1,15 @@
 ID,Skill Name,Element Type,Cost (energy),PrepTime (seconds),Target,Intensity (Damage / Heal),Prefect Multiplier,Perfectable?,Skill Description
-0,Strike,Purity,0,3,SingleEnemy,1,1,False,Deals 1 purity damage with no perfect multiplier.
+0,Strike,Purity,0,2,SingleEnemy,1,1,False,Deals 1 purity damage with no perfect multiplier.
 1,Bash,Purity,1,2,SingleEnemy,2,1.5,True,Deals 2 purity damage with 1.5x perfect multiplier.
-2,Heavy Bash,Purity,2,3,SingleEnemy,6,2,True,Deals 6 purity damage with 2x perfect multiplier.
+2,Heavy Bash,Purity,3,3,SingleEnemy,5,2,True,Deals 5 purity damage with 2x perfect multiplier.
 3,Wait,Purity,0,1,Self,0,1,False,Just waits 1 second.
-4,Focus,Purity,1,2,Self,1,2,True,Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.
-5,Barrage,Power,1,1,SingleEnemy,1,1.5,True,Deals 1 power damage with 1.5x perfect multiplier.
-6,Headbutt,Money,3,3,SingleEnemy,4,2,True,Deals 4 money damage 2ith 2x perfect multiplier.
-7,Calm Punch,Fame,2,2,SingleEnemy,2,1.5,True,Deals 2 fame damage with 1.5x perfect multiplier.
-8,Focused Strike,Fame,1,2,SingleEnemy,1,1.5,True,Deals 1 fame damage with 1.5x perfect multiplier. Applies 1 stack of focus.
-9,Strong Swing,Power,4,5,SingleEnemy,5,2,True,Deals 5 power damage with 2x perfect multiplier.
-10,Poke,Money,1,1,SingleEnemy,1,1.5,True,Deals 1 money damage with 1.5x perfect multiplier.
-11,Devistating Blow,Corruption,5,3,SingleEnemy,5,2.5,True,Deals 5 corruption damage with a 2.5x perfect multiplier.
+4,Focus,Purity,1,2,Self,1,2,True,"Gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
+5,Poke,Power,1,0.5,SingleEnemy,1,2,True,Deals 1 power damage with 2x perfect multiplier.
+6,Headbutt,Money,4,3,SingleEnemy,4,2,True,"Deals 4 money damage with 2x perfect multiplier. If you get a perfect, this skill doesn't consume your stacks of focus. (It still benefits from them.)"
+7,Shout,Fame,2,2,AllEnemies,3,1.5,True,Deals 3 fame damage to ALL ENEMIES with 1.5x perfect multiplier.
+8,Investment,Money,1,2,SingleEnemy,1,2,True,"Deals 1 money damage with 2x perfect multiplier. Applies 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
+9,Strong Swing,Power,4,3,AllEnemies,5,2,True,Deals 5 power damage to ALL ENEMIES with 2x perfect multiplier.
+10,Poke,Fame,1,1.5,SingleEnemy,4,1,False,Deals 4 fame damage with no perfect multiplier.
+11,Devistating Blow,Corruption,5,5,SingleEnemy,5,4,True,"Deals 5 corruption damage with a 4x perfect multiplier. If you miss the perfect, you take 5 damage."
+12,Blind Rage,Power,5,1,Self,3,2,True,"(NEEDS TO BE BUILT) Deals 3 power damage with a 2x perfect multiplier. If you get a perfect, the attack happens again. This repeats until you miss a perfect."
+13,Cash Out,Money,3,3,SingleEnemy,2,2,True,(NEEDS TO BE BUILT) Deals 2 money damage with a 2x perfect multiplier. This skill is affected by your stacks of focus twice.

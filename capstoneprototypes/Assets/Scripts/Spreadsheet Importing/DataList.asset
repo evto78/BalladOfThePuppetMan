@@ -28,13 +28,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f0f93e43decb1b94ca1c75b227cbaca3, type: 2}
   - {fileID: 11400000, guid: e603506f7eb4b1d4cb61a3690e9b4e05, type: 2}
   - {fileID: 11400000, guid: c1ca2c352ae34e44f8a331bf34df78c1, type: 2}
-  - {fileID: 11400000, guid: 2a3e4ac2c7526fd4da0f343bf326cf0d, type: 2}
+  - {fileID: 11400000, guid: 9050e866d0f37a9469201bd127dbbccb, type: 2}
   - {fileID: 11400000, guid: 37fb8cc4d2265c44f9436db78fd9fcd4, type: 2}
-  - {fileID: 11400000, guid: 19fb4434d17e7ea42bb935ae838a17d8, type: 2}
-  - {fileID: 11400000, guid: 9ad5b487061685e4c95105ebad1b3041, type: 2}
+  - {fileID: 11400000, guid: 48cdb983fc4732a48a7014a0847f14e5, type: 2}
+  - {fileID: 11400000, guid: 0caab2bee5ed84f44963471082cc59e7, type: 2}
   - {fileID: 11400000, guid: 73f833ac7c18ee54ba385f90ab4a985a, type: 2}
   - {fileID: 11400000, guid: dfc80f562c2c0204bb2043ba9f202c05, type: 2}
   - {fileID: 11400000, guid: 3d517c690404c4d418307e5523c1843e, type: 2}
+  - {fileID: 11400000, guid: 1da92ea220b8f3d46a98e05e5f1cc8bf, type: 2}
+  - {fileID: 11400000, guid: 4405f68c6cc9a784bb98bb1c32ad34b5, type: 2}
   allEncounters:
   - {fileID: 11400000, guid: 81cad993b47828847bb0439c014a9e22, type: 2}
   - {fileID: 11400000, guid: bae1960e09ff37746b85c20a0dce4916, type: 2}
@@ -49,7 +51,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}
   - {fileID: 11400000, guid: f6e8a5c4e4cdf6740ab7ac20f649dbe2, type: 2}
   - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
-  - {fileID: 11400000, guid: 03ee280e561fc3d449d7c3e6cda402e9, type: 2}
+  - {fileID: 11400000, guid: 629c9f659502f604c9defd4296afd659, type: 2}
   - {fileID: 11400000, guid: 81e25334b1098cf42a938ef229d9d127, type: 2}
   allRandomEncounters:
   - {fileID: 11400000, guid: 81cad993b47828847bb0439c014a9e22, type: 2}
@@ -62,12 +64,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b015c2bed71df44449660da7bc6ff61d, type: 2}
   - {fileID: 11400000, guid: b9cbb2fefac28af438bcefd681b840a8, type: 2}
   - {fileID: 11400000, guid: 4fa89557801b42548a26e8d1f2545b82, type: 2}
-  - {fileID: 11400000, guid: 03ee280e561fc3d449d7c3e6cda402e9, type: 2}
   - {fileID: 11400000, guid: 81e25334b1098cf42a938ef229d9d127, type: 2}
   allScriptedEncounters:
   - {fileID: 11400000, guid: 0976b080ba773cc428bd1527d4eddae6, type: 2}
   - {fileID: 11400000, guid: a79123e26b108144084e0e9e9099160b, type: 2}
   - {fileID: 11400000, guid: f6e8a5c4e4cdf6740ab7ac20f649dbe2, type: 2}
+  - {fileID: 11400000, guid: 629c9f659502f604c9defd4296afd659, type: 2}
   allItems:
   - {fileID: 11400000, guid: 37b314aa88d97b04dacacded9dfcf726, type: 2}
   - {fileID: 11400000, guid: 7ed96a71538503c41a67c3e3e46d3a2c, type: 2}

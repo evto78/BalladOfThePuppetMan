@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e4c19e84dd55b34c8f809c0a669f1bd, type: 3}
-  m_Name: 7 - Calm Punch
+  m_Name: 12 - Blind Rage
   m_EditorClassIdentifier: 
-  id: 7
-  cost: 2
-  prepTime: 2
-  target: 1
-  intensity: 2
-  perfectMultiplier: 1.5
-  elementalType: 2
-  skillName: Calm Punch
-  skillDescription: Deals 2 fame damage with 1.5x perfect multiplier.
+  id: 12
+  cost: 5
+  prepTime: 1
+  target: 0
+  intensity: 3
+  perfectMultiplier: 2
+  elementalType: 0
+  skillName: Blind Rage
+  skillDescription: (NEEDS TO BE BUILT) Deals 3 power damage with a 2x perfect multiplier.
+    If you get a perfect, the attack happens again. This repeats until you miss a
+    perfect.
   perfectable: 1
