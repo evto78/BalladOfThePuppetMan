@@ -401,11 +401,17 @@ public class TimelineManager : MonoBehaviour
         { 
             gdm.ChangeState(GameDataManager.State.RoomSelection); 
         }
-        else 
+        else if (roomSelection.lastSelectedRoom == 6)
+        {
+            //REWARD memory for winning a elite fight! (3x normal payout)
+            player.GainLoseMemory((5 + Mathf.Clamp(gdm.roomSelection.distance - gdm.roomSelection.tutorialDistance, 0, int.MaxValue)) * 3);
+            gdm.ChangeState(GameDataManager.State.CombatEnd);
+        }
+        else
         {
             //REWARD memory for winning a fight!
             player.GainLoseMemory(5 + Mathf.Clamp(gdm.roomSelection.distance - gdm.roomSelection.tutorialDistance, 0, int.MaxValue));
-            gdm.ChangeState(GameDataManager.State.CombatEnd); 
+            gdm.ChangeState(GameDataManager.State.CombatEnd);
         }
 
         //Tutorial checking stuff

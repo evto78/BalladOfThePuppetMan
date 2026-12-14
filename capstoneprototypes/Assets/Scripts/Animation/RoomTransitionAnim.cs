@@ -26,7 +26,7 @@ public class RoomTransitionAnim : MonoBehaviour
         transitionInProgress = true;
         progress = 0f;
 
-        StartCoroutine(TransitionAnim(Random.Range(0,2)));
+        StartCoroutine(TransitionAnim(Random.Range(0,6)));
     }
     IEnumerator TransitionAnim(int nextBG)
     {

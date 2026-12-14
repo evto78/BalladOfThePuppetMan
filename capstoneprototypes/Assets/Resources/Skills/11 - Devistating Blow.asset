@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 11
   cost: 5
-  prepTime: 3
+  prepTime: 5
   target: 1
   intensity: 5
-  perfectMultiplier: 2.5
+  perfectMultiplier: 4
   elementalType: 3
   skillName: Devistating Blow
-  skillDescription: Deals 5 corruption damage with a 2.5x perfect multiplier.
+  skillDescription: Deals 5 corruption damage with a 4x perfect multiplier. If you
+    miss the perfect, you take 5 damage.
   perfectable: 1

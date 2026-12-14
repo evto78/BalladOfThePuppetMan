@@ -85,9 +85,12 @@ public class BGParralax : MonoBehaviour
         }
 
         //TEST
-        //if (Input.GetKeyDown(KeyCode.Alpha0)) { ChangeActiveBG(0); }
-        //if (Input.GetKeyDown(KeyCode.Alpha1)) { ChangeActiveBG(1); }
-        //if (Input.GetKeyDown(KeyCode.Alpha2)) { ChangeActiveBG(2); }
+        if (Input.GetKeyDown(KeyCode.Alpha0)) { ChangeActiveBG(0); }
+        if (Input.GetKeyDown(KeyCode.Alpha1)) { ChangeActiveBG(1); }
+        if (Input.GetKeyDown(KeyCode.Alpha2)) { ChangeActiveBG(2); }
+        if (Input.GetKeyDown(KeyCode.Alpha3)) { ChangeActiveBG(3); }
+        if (Input.GetKeyDown(KeyCode.Alpha4)) { ChangeActiveBG(4); }
+        if (Input.GetKeyDown(KeyCode.Alpha5)) { ChangeActiveBG(5); }
     }
 
     void GetInput()

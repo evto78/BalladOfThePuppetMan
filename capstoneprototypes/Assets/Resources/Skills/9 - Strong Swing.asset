@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 9
   cost: 4
-  prepTime: 5
-  target: 1
+  prepTime: 3
+  target: 2
   intensity: 5
   perfectMultiplier: 2
   elementalType: 0
   skillName: Strong Swing
-  skillDescription: Deals 5 power damage with 2x perfect multiplier.
+  skillDescription: Deals 5 power damage to ALL ENEMIES with 2x perfect multiplier.
   perfectable: 1

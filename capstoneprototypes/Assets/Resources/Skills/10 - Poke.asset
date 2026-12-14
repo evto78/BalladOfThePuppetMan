@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 10
   cost: 1
-  prepTime: 1
+  prepTime: 1.5
   target: 1
-  intensity: 1
-  perfectMultiplier: 1.5
-  elementalType: 1
+  intensity: 4
+  perfectMultiplier: 1
+  elementalType: 2
   skillName: Poke
-  skillDescription: Deals 1 money damage with 1.5x perfect multiplier.
-  perfectable: 1
+  skillDescription: Deals 4 fame damage with no perfect multiplier.
+  perfectable: 0
