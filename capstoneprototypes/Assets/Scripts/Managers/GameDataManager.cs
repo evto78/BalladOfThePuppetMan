@@ -69,6 +69,19 @@ public class GameDataManager : MonoBehaviour
                 timeline.StartCombat();
                 player.ChangeInventoryOffset(-17);
                 player.statusEffectStartPos.gameObject.SetActive(true);
+                if (roomSelection.lastSelectedRoom != 1 && roomSelection.lastSelectedRoom != 2 && roomSelection.lastSelectedRoom != 4)
+                {
+                    if (roomSelection.lastSelectedRoom == 0)
+                    {
+                        audioMan.StopMusic();
+                        audioMan.PlayMusic(6, 0.5f, 1); // Start playing the Music
+                    }
+                    else
+                    {
+                        audioMan.StopMusic();
+                        audioMan.PlayMusic(5, 0.5f, 1); // Start playing the Music
+                    }
+                }
                 break;
             case State.TurnBasedCombat:
                 inventory.ChangeInventoryUI(true);
@@ -82,18 +95,26 @@ public class GameDataManager : MonoBehaviour
                 player.statusEffectStartPos.gameObject.SetActive(false);
                 break;
             case State.RewardSelection:
+                audioMan.StopMusic();
+                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the music
                 rewardManager.RandomizeRewards();
                 camGlide.isUp = false;
                 player.ChangeInventoryOffset(-17);
                 break;
             case State.RoomSelection:
+                audioMan.StopMusic();
+                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the Music
                 camGlide.isUp = true;
                 player.ChangeInventoryOffset(23);
                 break;
             case State.GameOver:
+                audioMan.StopMusic();
+                audioMan.PlayMusic(3, 0.5f, 1); // Start playing the Music
                 player.gameOverAnim.PlayAnim();
                 break;
             case State.Shop:
+                audioMan.StopMusic();
+                audioMan.PlayMusic(4, 0.5f, 1); // Start playing the Music
                 shopManager.gameObject.SetActive(true);
                 shopManager.StartShop();
                 player.ChangeInventoryOffset(-17);

@@ -14,6 +14,7 @@ public class MainMenuManager : MonoBehaviour
     {
         audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
         audioMan.PlayAmbiance(1, 1, 1); // Start playing the ambience
+        audioMan.PlayMusic(3, 0.5f, 1); // Start playing the music
 
         PlayerPrefs.SetInt("TutorialPlayed", 0);
 
