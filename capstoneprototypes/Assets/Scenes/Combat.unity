@@ -27462,7 +27462,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &477290456
 Transform:
   m_ObjectHideFlags: 0
@@ -32060,7 +32060,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &676608707
 Transform:
   m_ObjectHideFlags: 0
@@ -95653,7 +95653,7 @@ PrefabInstance:
     - target: {fileID: 6127741487800079185, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
       propertyPath: whatHappensSprites.Array.data[6]
       value: 
-      objectReference: {fileID: 21300000, guid: f25c139219478424dad91c61fe79954f, type: 3}
+      objectReference: {fileID: 21300000, guid: dd452916717342147b5b7bd4d64d23a8, type: 3}
     - target: {fileID: 6127741487800079185, guid: 73ede6cbf15a6c34bb9122816e450d4c, type: 3}
       propertyPath: whatHappensSprites.Array.data[7]
       value: 
