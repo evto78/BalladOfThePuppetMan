@@ -64,4 +64,36 @@ public class EventManager : MonoBehaviour
 
         gdm.ChangeState(GameDataManager.State.RoomSelection);
     }
+
+    // ---Event Spesific---
+    public void TAKE()
+    {
+        List<ItemObject> availableRareItems = new List<ItemObject>();
+
+        for(int i = 0; i < gdm.itemData.Count; i++)
+        {
+            if (gdm.itemData[i].isRare && !gdm.player.equippedItems.Contains(gdm.itemData[i])) { availableRareItems.Add(gdm.itemData[i]); }
+        }
+
+        //if there is an available rare item, give it
+        if (availableRareItems.Count > 0) { gdm.player.equippedItems.Add(availableRareItems[Random.Range(0, availableRareItems.Count)]); }
+        else
+        {
+            //Otherwise just give 25 memories
+            gdm.player.GainLoseMemory(25);
+        }
+    }
+    public void GIVE()
+    {
+        //If you have positive memories, lose half of them
+        if (gdm.player.curMemories > 0)
+        {
+            gdm.player.GainLoseMemory(-Mathf.CeilToInt((float)gdm.player.curMemories / 2f));
+        }
+        else
+        {
+            //Otherwise lose 25 memories
+            gdm.player.GainLoseMemory(-25);
+        }
+    }
 }
