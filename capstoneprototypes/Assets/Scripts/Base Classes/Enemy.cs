@@ -375,6 +375,7 @@ public class Enemy : MonoBehaviour
         audioMan.PlaySound(6, AudioManager.SFXType.Effect, 1f, 1f);
         Destroy(gameObject, 0.01f);
     }
+
     public void UpdateHoverTxt(PlayerSkill skill)
     {
         hoverDmgTxtTimer = 0.01f;
