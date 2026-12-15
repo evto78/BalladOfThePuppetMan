@@ -523,7 +523,19 @@ public class PlayerActionManager : MonoBehaviour
         //If a non-perfect devistating blow, take self damage.
         if (skill.id == 11 && perfectMult == 1) { TakeDamage(5); }
 
-        float bonusMult = 1f;
+        //If enemy previously targeted is gone, aim for another enemy.
+        if (attackEvent.enemyTargeted == null && timeline.activeEnemies.Count > 0)
+        {
+            if (targetedEnemy == null) { attackEvent.enemyTargeted = timeline.activeEnemies[0]; }
+            else
+            {
+                attackEvent.enemyTargeted = targetedEnemy;
+            }
+        }
+        //If no enemies are left alive, cancel the attack.
+        else if (timeline.activeEnemies.Count == 0) { return; }
+
+        float bonusMult = CalcBonusDmg(skill, attackEvent.enemyTargeted);
         float elementalMult = 1f;
         List<StatusEffectInstance> deletedEffects = new List<StatusEffectInstance>();
         foreach (StatusEffectInstance se in statEffects)
@@ -531,7 +543,7 @@ public class PlayerActionManager : MonoBehaviour
             switch (se.data.id)
             {
                 case 0:
-                    bonusMult += 0.5f * se.stacks * (1+finalStatusEffectMult);
+                    //bonusMult += 0.5f * se.stacks * (1+finalStatusEffectMult);
 
                     if (skill.id == 6 && perfectMult > 1)
                     {
@@ -540,7 +552,8 @@ public class PlayerActionManager : MonoBehaviour
                     else if (skill.id == 13)
                     {
                         //If cashout, affected by focus stacks again.
-                        bonusMult += 0.5f * se.stacks * (1 + finalStatusEffectMult);
+                        //bonusMult += 0.5f * se.stacks * (1 + finalStatusEffectMult);
+                        deletedEffects.Add(se);
                     }
                     else
                     {
@@ -557,25 +570,25 @@ public class PlayerActionManager : MonoBehaviour
                 case 6:
                     if (skill.elementalType == ElementalTypes.Power)
                     {
-                        bonusMult += 0.5f;
+                        //bonusMult += 0.5f;
                     }
                     break;
                 case 7:
                     if (skill.elementalType == ElementalTypes.Money)
                     {
-                        bonusMult += 0.5f;
+                        //bonusMult += 0.5f;
                     }
                     break;
                 case 8:
                     if (skill.elementalType == ElementalTypes.Fame)
                     {
-                        bonusMult += 0.5f;
+                        //bonusMult += 0.5f;
                     }
                     break;
                 case 13:
                     if (skill.elementalType == ElementalTypes.Corruption)
                     {
-                        bonusMult += 0.5f;
+                        //bonusMult += 0.5f;
                         TakeDamage(1);
                     }
                     break;
@@ -584,12 +597,12 @@ public class PlayerActionManager : MonoBehaviour
                     if (curMemories > 0)
                     {
                         coinMult = Mathf.Clamp(coinMult += 0.01f * curMemories, 0f, 1f);
-                        bonusMult += coinMult;
+                        //bonusMult += coinMult;
                     }
                     else if (curMemories < 0)
                     {
                         coinMult = Mathf.Clamp(coinMult += 0.005f * curMemories, -0.5f, 0f);
-                        bonusMult += coinMult;
+                        //bonusMult += coinMult;
                     }
                     break;
             }
@@ -611,17 +624,6 @@ public class PlayerActionManager : MonoBehaviour
                 }
             }
 
-            //If enemy previously targeted is gone, aim for another enemy.
-            if (attackEvent.enemyTargeted == null && timeline.activeEnemies.Count > 0)
-            {
-                if (targetedEnemy == null) { attackEvent.enemyTargeted = timeline.activeEnemies[0]; }
-                else
-                {
-                    attackEvent.enemyTargeted = targetedEnemy;
-                }
-            }
-            //If no enemies are left alive, cancel the attack.
-            else if (timeline.activeEnemies.Count == 0) { return; }
             //Do the attack.
             attackEvent.enemyTargeted.TakeDamage(Mathf.CeilToInt(skill.intensity * bonusMult * perfectMult * elementalMult * (1 + finalDamageMult)));
 
@@ -694,6 +696,69 @@ public class PlayerActionManager : MonoBehaviour
                 //timeline.AddSkillBlock(timeIndex, timePassedIndex);
             }
         }
+    }
+
+    public float CalcBonusDmg(PlayerSkill skill, Enemy target)
+    {
+        float bonusMult = 1f;
+        foreach (StatusEffectInstance se in statEffects)
+        {
+            switch (se.data.id)
+            {
+                case 0:
+                    bonusMult += 0.5f * se.stacks * (1 + finalStatusEffectMult);
+                    if (skill.id == 13)
+                    {
+                        //If cashout, affected by focus stacks again.
+                        bonusMult += 0.5f * se.stacks * (1 + finalStatusEffectMult);
+                    }
+                    break;
+            }
+        }
+        foreach (ItemObject i in equippedItems)
+        {
+            switch (i.id)
+            {
+                case 6:
+                    if (skill.elementalType == ElementalTypes.Power)
+                    {
+                        bonusMult += 0.5f;
+                    }
+                    break;
+                case 7:
+                    if (skill.elementalType == ElementalTypes.Money)
+                    {
+                        bonusMult += 0.5f;
+                    }
+                    break;
+                case 8:
+                    if (skill.elementalType == ElementalTypes.Fame)
+                    {
+                        bonusMult += 0.5f;
+                    }
+                    break;
+                case 13:
+                    if (skill.elementalType == ElementalTypes.Corruption)
+                    {
+                        bonusMult += 0.5f;
+                    }
+                    break;
+                case 16:
+                    float coinMult = 0;
+                    if (curMemories > 0)
+                    {
+                        coinMult = Mathf.Clamp(coinMult += 0.01f * curMemories, 0f, 1f);
+                        bonusMult += coinMult;
+                    }
+                    else if (curMemories < 0)
+                    {
+                        coinMult = Mathf.Clamp(coinMult += 0.005f * curMemories, -0.5f, 0f);
+                        bonusMult += coinMult;
+                    }
+                    break;
+            }
+        }
+        return bonusMult;
     }
 
     //Called by the skill selection buttons when clicked

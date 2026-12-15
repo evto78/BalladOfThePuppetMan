@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 //Base class for all enemies
@@ -41,6 +42,7 @@ public class Enemy : MonoBehaviour
     public GameObject particles;
     public List<ParticleSystem> deathParticles;
     GameObject damageIndicatorObj;
+    float hoverDmgTxtTimer = 0;
 
     [Header("Stats")]
     public int mhp;
@@ -68,6 +70,7 @@ public class Enemy : MonoBehaviour
     public GameObject damageIndicatorPrefab;
     ReadoutOnHover readout;
     public SpriteRenderer targetingBoxSR;
+    public TextMeshProUGUI dmgHoverTxt;
 
     private void Awake()
     {
@@ -312,6 +315,10 @@ public class Enemy : MonoBehaviour
         {
             targetingBoxSR.enabled = false;
         }
+
+        
+        if (hoverDmgTxtTimer > 0) { hoverDmgTxtTimer -= Time.deltaTime; dmgHoverTxt.transform.parent.gameObject.SetActive(true); }
+        else if (hoverDmgTxtTimer <= 0) { hoverDmgTxtTimer = 0; dmgHoverTxt.transform.parent.gameObject.SetActive(false); }
     }
 
     public void Attack(TimelineManager.TimelineEvent attackEvent)
@@ -367,6 +374,35 @@ public class Enemy : MonoBehaviour
         Destroy(particles, 8f);
         audioMan.PlaySound(6, AudioManager.SFXType.Effect, 1f, 1f);
         Destroy(gameObject, 0.01f);
+    }
+    public void UpdateHoverTxt(PlayerSkill skill)
+    {
+        hoverDmgTxtTimer = 0.01f;
+
+        int actingDmg = skill.intensity;
+
+        actingDmg = Mathf.CeilToInt((float)actingDmg * player.CalcBonusDmg(skill, this));
+        float elementalMult = 1;
+        elementalMult = ElementalMods.Modifier(skill.elementalType, this.elementalType);
+        foreach (ItemObject i in player.equippedItems)
+        {
+            switch (i.id)
+            {
+                case 1:
+                    if (elementalMult > 1f)
+                    {
+                        elementalMult = ((elementalMult - 1) * 1.5f) + 1;
+                    }
+                    break;
+            }
+        }
+        actingDmg = Mathf.CeilToInt((float)actingDmg * elementalMult);
+
+        //   ---Enemy spesific---
+        // Recluse gaurd
+        if (myData.id == 5 && recluseGaurd) { actingDmg /= 4; if (actingDmg < 1) { actingDmg = 1; } }
+
+        dmgHoverTxt.text = actingDmg.ToString();
     }
 
     // ---Enemy Spesific---

@@ -69,6 +69,14 @@ public class SkillSelectionManager : MonoBehaviour
                     hoverProgress[i] += Time.deltaTime * 12;
                     readout.text = player.equippedSkills[i].skillDescription;
                     player.PreviewSkill(i);
+
+                    if (player.equippedSkills[i].target == PlayerSkill.TargetType.AllEnemies)
+                    {
+                        foreach (Enemy enemyScript in player.timeline.activeEnemies)
+                        {
+                            enemyScript.UpdateHoverTxt(player.equippedSkills[i]);
+                        }
+                    }
                 }
                 else
                 {
@@ -132,6 +140,12 @@ public class SkillSelectionManager : MonoBehaviour
                         player.targetedEnemy = enemyScript;
                         enemyScript.isTargeted = true;
                         targetHovering = true;
+
+                        if (player.equippedSkills[targetingSkill].target == PlayerSkill.TargetType.SingleEnemy)
+                        {
+                            enemyScript.UpdateHoverTxt(player.equippedSkills[targetingSkill]);
+                        }
+
                         if (Input.GetMouseButtonDown(0))
                         {
                             player.AttemptUseSkill(targetingSkill);
