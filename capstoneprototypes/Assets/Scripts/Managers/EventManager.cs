@@ -8,6 +8,8 @@ public class EventManager : MonoBehaviour
     public List<GameObject> eventObjects;
     public GameObject perspectiveCam;
     public List<GameObject> BGLayers;
+    public List<Sprite> flatBGs;
+    public SpriteRenderer flatBGSR;
     GameDataManager gdm;
 
     private void Awake()
@@ -30,6 +32,7 @@ public class EventManager : MonoBehaviour
                 eventObjects[1].SetActive(true);
                 eventObjects[1].GetComponentInChildren<Animator>().SetBool("IsUp", false);
                 foreach (GameObject obj in BGLayers) { obj.SetActive(false); }
+                flatBGSR.sprite = flatBGs[gdm.roomSelection.roomTransitionAnim.parralaxBG.activeBG];
                 break; 
         }
     }
