@@ -5,12 +5,16 @@ using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
+    AudioManager audioMan;
     public GameObject tutorialPopUp;
     public GameObject buttonsHolder;
     public GameObject socialsUI;
 
     private void Start()
     {
+        audioMan = GameObject.Find("AudioManager").GetComponent<AudioManager>();
+        audioMan.PlayAmbiance(1, 1, 1); // Start playing the ambience
+
         PlayerPrefs.SetInt("TutorialPlayed", 0);
 
         buttonsHolder.SetActive(true);

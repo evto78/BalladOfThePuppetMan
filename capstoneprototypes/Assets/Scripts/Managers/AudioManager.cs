@@ -35,6 +35,7 @@ public class AudioManager : MonoBehaviour
     public List<SFXSource> unactiveSources;
     public List<SFXSource> activeSources;
     SFXSource musicSource;
+    SFXSource ambianceSource;
     List<List<SFXObject>> sfxData; //0 is effect list, 1 is music list, 2 is UI list.
     List<SFXObject> effectAudioData;
     List<SFXObject> musicAudioData;
@@ -72,6 +73,12 @@ public class AudioManager : MonoBehaviour
         AudioSource source = Instantiate(audioSourcePrefab, transform).GetComponent<AudioSource>();
         source.gameObject.name = "SFXSource-MUSIC";
         musicSource.source = source;
+
+        //Make the ambianceSource
+        ambianceSource = new SFXSource();
+        AudioSource sourceA = Instantiate(audioSourcePrefab, transform).GetComponent<AudioSource>();
+        sourceA.gameObject.name = "SFXSource-AMBIANCE";
+        ambianceSource.source = sourceA;
     }
     List<SFXObject> SortSFXObjectData(List<SFXObject> inputData)
     {
@@ -184,6 +191,24 @@ public class AudioManager : MonoBehaviour
     public void StopMusic()
     {
         musicSource.source.Stop();
+    }
+    public void PlayAmbiance(int clipID, float vol, float pitch)
+    {
+        SFXObject sfxObj = sfxData[1][clipID];
+        float volMod = musicVol;
+
+        ambianceSource.source.volume = vol; ambianceSource.source.pitch = pitch;
+        ambianceSource.source.volume *= volMod; ambianceSource.source.volume *= masterVol;
+        ambianceSource.source.clip = sfxObj.clip;
+        ambianceSource.source.loop = true;
+
+        ambianceSource.source.Play();
+
+        ambianceSource.sfxObj = sfxObj;
+    }
+    public void StopAmbiance()
+    {
+        ambianceSource.source.Stop();
     }
 
     public void ChangeMasterVolume(int valueChange)
