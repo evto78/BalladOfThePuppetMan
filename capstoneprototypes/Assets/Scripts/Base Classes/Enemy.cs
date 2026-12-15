@@ -92,6 +92,8 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
+        hoverDmgTxtTimer = 0;
+
         curTimePassed = 0;
 
         SetUpAnims();
