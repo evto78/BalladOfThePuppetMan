@@ -384,6 +384,18 @@ public class Enemy : MonoBehaviour
         actingDmg = Mathf.CeilToInt((float)actingDmg * player.CalcBonusDmg(skill, this));
         float elementalMult = 1;
         elementalMult = ElementalMods.Modifier(skill.elementalType, this.elementalType);
+
+        dmgHoverTxt.transform.parent.GetChild(1).gameObject.SetActive(false);
+        dmgHoverTxt.transform.parent.GetChild(2).gameObject.SetActive(false);
+        if (elementalMult > 1)
+        {
+            dmgHoverTxt.transform.parent.GetChild(1).gameObject.SetActive(true);
+        }
+        else if (elementalMult < 1)
+        {
+            dmgHoverTxt.transform.parent.GetChild(2).gameObject.SetActive(true);
+        }
+
         foreach (ItemObject i in player.equippedItems)
         {
             switch (i.id)
