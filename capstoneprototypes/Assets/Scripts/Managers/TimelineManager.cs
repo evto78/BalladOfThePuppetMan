@@ -275,7 +275,7 @@ public class TimelineManager : MonoBehaviour
         camGlide.isUp = true;
 
         //Tutorial checking stuff
-        if (player.gdm.tutorialMan.waitingFor == 6) { player.gdm.tutorialMan.progress++; }
+        if (player.gdm.tutorialMan.activeTutorial == 0 && player.gdm.tutorialMan.waitingFor == 6) { player.gdm.tutorialMan.progress++; }
     }
     void EndRound()
     {
@@ -416,7 +416,7 @@ public class TimelineManager : MonoBehaviour
         }
 
         //Tutorial checking stuff
-        if (player.gdm.tutorialMan.waitingFor == 9) { player.gdm.tutorialMan.progress++; }
+        if (player.gdm.tutorialMan.activeTutorial == 0 && player.gdm.tutorialMan.waitingFor == 9) { player.gdm.tutorialMan.progress++; }
         onRoundEnd?.Invoke();
     }
     void UpdateCombat()
@@ -470,7 +470,7 @@ public class TimelineManager : MonoBehaviour
 
         UpdateVisuals();
         prevTimePassed = timePassed;
-        if (!softPause) { timePassed += Time.deltaTime * combatSpeed; }
+        if (!softPause && !gdm.settingsMan.paused) { timePassed += Time.deltaTime * combatSpeed; }
         prevEventIndex = eventIndex;
 
         //If no enemies are left, rapidly speed up the combat speed. OR speed up if the only enemy left is an old year

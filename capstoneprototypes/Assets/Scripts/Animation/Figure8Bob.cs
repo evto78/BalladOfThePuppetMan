@@ -8,7 +8,7 @@ public class Figure8Bob : MonoBehaviour
     public float speed;
     public float intensity;
     Vector3 startPos;
-    float timer;
+    public float timer;
     private void Start()
     {
         startPos = transform.localPosition;

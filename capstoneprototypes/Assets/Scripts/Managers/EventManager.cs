@@ -48,6 +48,8 @@ public class EventManager : MonoBehaviour
 
     public void EndEvent(int eventID)
     {
+        if (gdm.settingsMan.paused) { return; }
+
         switch (eventID)
         {
             case 0: //TakeOneLeaveOne Event
@@ -68,6 +70,8 @@ public class EventManager : MonoBehaviour
     // ---Event Spesific---
     public void TAKE()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         List<ItemObject> availableRareItems = new List<ItemObject>();
 
         for(int i = 0; i < gdm.itemData.Count; i++)
@@ -85,6 +89,8 @@ public class EventManager : MonoBehaviour
     }
     public void GIVE()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         //If you have positive memories, lose half of them
         if (gdm.player.curMemories > 0)
         {

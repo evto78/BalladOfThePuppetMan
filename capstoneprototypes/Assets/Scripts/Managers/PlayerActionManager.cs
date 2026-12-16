@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,7 +29,13 @@ public class PlayerActionManager : MonoBehaviour
     public float finalStatusEffectMult = 0;
     public int oldmhp;
 
-    float timeSpent;
+    public float timeSpent;
+
+
+    public float easyParryWindow;
+    public float easyParryCooldown;
+    public float normalParryWindow;
+    public float normalParryCooldown;
 
     public float parryWindow;
     public float parryCooldown;
@@ -36,6 +43,12 @@ public class PlayerActionManager : MonoBehaviour
     public float curParryCooldownVisual = 0;
     bool parryActive;
     bool parryLanded;
+
+
+    public float easyPerfectWindow;
+    public float easyPerfectCooldown;
+    public float normalPerfectWindow;
+    public float normalPerfectCooldown;
 
     public float perfectWindow;
     public float perfectCooldown;
@@ -214,11 +227,30 @@ public class PlayerActionManager : MonoBehaviour
 
     void Update()
     {
-        //Manage Timers
-        curParryCooldown -= Time.deltaTime; if (curParryCooldown < 0) { curParryCooldown = 0; }
-        curPerfectCooldown -= Time.deltaTime; if (curPerfectCooldown < 0) { curPerfectCooldown = 0; }
-        curParryCooldownVisual -= Time.deltaTime; if (curParryCooldownVisual < 0) { curParryCooldownVisual = 0; }
-        curPerfectCooldownVisual -= Time.deltaTime; if (curPerfectCooldownVisual < 0) { curPerfectCooldownVisual = 0; }
+        //Check for easy parry
+        if (PlayerPrefs.GetInt("EasyParry", 0) == 1)
+        {
+            parryWindow = normalParryWindow;
+            parryCooldown = normalParryCooldown;
+            perfectWindow = normalPerfectWindow;
+            perfectCooldown = normalPerfectCooldown;
+        }
+        else
+        {
+            parryWindow = easyParryWindow;
+            parryCooldown = easyParryCooldown;
+            perfectWindow = easyPerfectWindow;
+            perfectCooldown = easyPerfectCooldown;
+        }
+
+        if (!gdm.settingsMan.paused)
+        {
+            //Manage Timers
+            curParryCooldown -= Time.deltaTime; if (curParryCooldown < 0) { curParryCooldown = 0; }
+            curPerfectCooldown -= Time.deltaTime; if (curPerfectCooldown < 0) { curPerfectCooldown = 0; }
+            curParryCooldownVisual -= Time.deltaTime; if (curParryCooldownVisual < 0) { curParryCooldownVisual = 0; }
+            curPerfectCooldownVisual -= Time.deltaTime; if (curPerfectCooldownVisual < 0) { curPerfectCooldownVisual = 0; }
+        }
 
         //Check if parry / perfect window is over
         parryActive = parryCooldown - curParryCooldown < parryWindow / 2f; if (!parryActive) { parryLanded = false; }
@@ -235,7 +267,7 @@ public class PlayerActionManager : MonoBehaviour
 
         if (gdm.gameState == GameDataManager.State.RealTimeCombat)
         {
-            if (Input.GetMouseButtonDown(2) && !combatSpeedSlowed)
+            if (Input.GetMouseButtonDown(2) && !combatSpeedSlowed && !gdm.settingsMan.paused)
             {
                 foreach (ItemObject i in equippedItems)
                 {
@@ -263,7 +295,7 @@ public class PlayerActionManager : MonoBehaviour
 
     void GetInputs()
     {
-        if (!timeline.combatPause && timeline.combatActive)
+        if (!timeline.combatPause && timeline.combatActive && !gdm.settingsMan.paused)
         {
             if (Input.GetMouseButtonDown(1)) { AttemptParry(); }
             if (Input.GetMouseButtonDown(0)) { AttemptPerfect(); }
@@ -277,8 +309,6 @@ public class PlayerActionManager : MonoBehaviour
         curParryCooldown = parryCooldown;
         curParryCooldownVisual = parryCooldown;
         parryActive = true;
-
-
     }
 
     void AttemptPerfect()
@@ -329,7 +359,7 @@ public class PlayerActionManager : MonoBehaviour
                 {
                     if (parryActive)
                     { parryActive = true; trueParry = true; attackProcessed = true; MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
-                    tempTimer -= Time.deltaTime * timeline.combatSpeed;
+                    if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                     yield return new WaitForEndOfFrame();
                 }
                 tempTimer = 0;
@@ -348,7 +378,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (perfectActive) 
                 { perfectActive = true; truePerfect = true; attackProcessed = true; PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime * timeline.combatSpeed;
+                if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
@@ -365,7 +395,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (perfectActive)
                 { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime * timeline.combatSpeed;
+                if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
@@ -382,7 +412,7 @@ public class PlayerActionManager : MonoBehaviour
             {
                 if (parryActive) 
                 { parryActive = true; trueParry = true; attackProcessed = true; GurbyHeal(onComingEvent, (parryWindow) - tempTimer); }
-                tempTimer -= Time.deltaTime * timeline.combatSpeed;
+                if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
@@ -764,7 +794,7 @@ public class PlayerActionManager : MonoBehaviour
     //Called by the skill selection buttons when clicked
     public void AttemptUseSkill(int skillSlotIndex)
     {
-        if (timeline.combatActive && timeline.combatPause)
+        if (timeline.combatActive && timeline.combatPause && !gdm.settingsMan.paused)
         {
             if (!isSkillUseable(skillSlotIndex)) { return; }
 
@@ -795,6 +825,7 @@ public class PlayerActionManager : MonoBehaviour
         if (timeline.combatTime - timeSpent < skill.prepTime) { Debug.LogWarning("Not enough time to use skill."); return false; }
         if (energy < skill.cost) { Debug.LogWarning("Not enough energy to use skill."); return false; }
         if (timeline.activeEnemies.Count < 0) { Debug.LogWarning("No enemies!"); return false; }
+        if (gdm.settingsMan.paused) { return false; }
 
         return true;
     }
@@ -818,6 +849,8 @@ public class PlayerActionManager : MonoBehaviour
     //Called by the skill blocks when clicked
     public void AttemptRemoveSkill(TimelineManager.TimelineEvent tEvent)
     {
+        if (gdm.settingsMan.paused) { return; }
+
         if (tEvent.skillBlock != null)
         {
             timeline.RemoveEventAndMarker(tEvent, true);
@@ -957,12 +990,6 @@ public class PlayerActionManager : MonoBehaviour
                     break;
             }
         }
-    }
-
-    //Ran when a healing room is selected
-    public void HealRoom()
-    {
-        hp = mhp;
     }
 
     public void GainLoseMemory(int amount)

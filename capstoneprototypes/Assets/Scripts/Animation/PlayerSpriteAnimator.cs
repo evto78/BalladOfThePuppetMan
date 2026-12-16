@@ -43,16 +43,19 @@ public class PlayerSpriteAnimator : MonoBehaviour
         {
             sr.sprite = spriteList[11]; //HangSprite;
 
-            //xSway
-            swayTimer += Time.deltaTime;
-            if (swayTimer > 2 * Mathf.PI) { swayTimer -= 2 * Mathf.PI; }
-            xSway = Mathf.Sin(swayTimer) * 0.5f;
+            if (!player.gdm.settingsMan.paused)
+            {
+                //xSway
+                swayTimer += Time.deltaTime;
+                if (swayTimer > 2 * Mathf.PI) { swayTimer -= 2 * Mathf.PI; }
+                xSway = Mathf.Sin(swayTimer) * 0.5f;
 
-            //Vertical Position
-            Vector3 flatCursorPos = new Vector3(xSway, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
-            spriteGAnim.transform.localPosition = Vector3.Lerp(spriteGAnim.transform.localPosition, flatCursorPos + (Vector3.up * 3.6f), Time.deltaTime * 5f);
-            if (spriteGAnim.transform.localPosition.y < 0) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 0f, 0f); }
-            if (spriteGAnim.transform.localPosition.y > 6.5f) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 6.5f, 0f); }
+                //Vertical Position
+                Vector3 flatCursorPos = new Vector3(xSway, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
+                spriteGAnim.transform.localPosition = Vector3.Lerp(spriteGAnim.transform.localPosition, flatCursorPos + (Vector3.up * 3.6f), Time.deltaTime * 5f);
+                if (spriteGAnim.transform.localPosition.y < 0) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 0f, 0f); }
+                if (spriteGAnim.transform.localPosition.y > 6.5f) { spriteGAnim.transform.localPosition = new Vector3(spriteGAnim.transform.localPosition.x, 6.5f, 0f); }
+            }
         }
         else if (spriteGAnim.transform.localPosition != Vector3.zero)
         {

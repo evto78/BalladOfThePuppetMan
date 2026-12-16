@@ -55,7 +55,7 @@ public class SkillBlock : MonoBehaviour
 
     private void Update()
     {
-        if (invalidPlacement && Input.GetMouseButtonDown(0)) { gAnim.StartCoroutine(gAnim.Shake(Vector3.up/4f,6f,6f,-Vector3.one)); }
+        if (invalidPlacement && Input.GetMouseButtonDown(0) && !player.gdm.settingsMan.paused) { gAnim.StartCoroutine(gAnim.Shake(Vector3.up/4f,6f,6f,-Vector3.one)); }
 
         isHoveredOver = IsTouchingMouse(gameObject);
 
@@ -75,17 +75,19 @@ public class SkillBlock : MonoBehaviour
             }
         }
 
-        if (isHoveredOver && Input.GetMouseButtonUp(0) && representedEvent != null) 
+        if (isHoveredOver && Input.GetMouseButtonUp(0) && representedEvent != null && !player.gdm.settingsMan.paused) 
         { 
             player.AttemptRemoveSkill(representedEvent);
 
             //Tutorial checking stuff
-            if (player.gdm.tutorialMan.waitingFor == 3) { player.gdm.tutorialMan.progress++; }
+            if (player.gdm.tutorialMan.activeTutorial == 0 && player.gdm.tutorialMan.waitingFor == 3) { player.gdm.tutorialMan.progress++; }
         }
     }
 
     public bool IsTouchingMouse(GameObject g)
     {
+        if (player.gdm.settingsMan.paused) { return false; }
+
         Vector2 point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         return g.GetComponentInChildren<Collider2D>().OverlapPoint(point);
     }

@@ -37,6 +37,8 @@ public class ShopSlot : MonoBehaviour
 
     public bool IsTouchingMouse(GameObject g)
     {
+        if (shopMan.gdm.settingsMan.paused) { return false; }
+
         Vector2 point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         return g.GetComponentInChildren<Collider2D>().OverlapPoint(point);
     }

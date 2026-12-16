@@ -152,7 +152,7 @@ public class SkillSelectionManager : MonoBehaviour
                             StartTargetingSkill(-1);
 
                             //Tutorial checking stuff
-                            if (gdm.tutorialMan.waitingFor == 2) { gdm.tutorialMan.progress++; }
+                            if (player.gdm.tutorialMan.activeTutorial == 0 && gdm.tutorialMan.waitingFor == 2) { gdm.tutorialMan.progress++; }
 
                             break;
                         }
@@ -160,7 +160,7 @@ public class SkillSelectionManager : MonoBehaviour
                 }
             }
 
-            if (!targetHovering && Input.GetMouseButtonDown(0)) { StartTargetingSkill(-1); }
+            if (!targetHovering && Input.GetMouseButtonDown(0) && !gdm.settingsMan.paused) { StartTargetingSkill(-1); }
 
             if (!hovering && enemyHPBarChanged)
             {
@@ -191,7 +191,7 @@ public class SkillSelectionManager : MonoBehaviour
 
             if (gdm.gameState != GameDataManager.State.RewardSelection)
             {
-                if (player.equippedSkills[i].cost > player.energy)
+                if (player.equippedSkills[i].cost > player.energy || player.equippedSkills[i].prepTime > (player.timeline.combatTime - player.timeSpent))
                 { btn.GetComponentInChildren<Button>().interactable = false; btn.energyIcon.SetActive(false); }
                 else
                 { btn.GetComponentInChildren<Button>().interactable = true; btn.energyIcon.SetActive(true); }
@@ -229,11 +229,13 @@ public class SkillSelectionManager : MonoBehaviour
         }
 
         //Tutorial checking stuff
-        if (gdm.tutorialMan.waitingFor == 1) { gdm.tutorialMan.progress++; }
+        if (player.gdm.tutorialMan.activeTutorial == 0 && gdm.tutorialMan.waitingFor == 1) { gdm.tutorialMan.progress++; }
     }
 
     public bool IsTouchingMouse(GameObject g)
     {
+        if (gdm.settingsMan.paused) { return false; }
+
         Vector2 point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         return g.GetComponent<Collider2D>().OverlapPoint(point);
     }

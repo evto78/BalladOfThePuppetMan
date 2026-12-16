@@ -5,6 +5,8 @@ using static UnityEngine.GraphicsBuffer;
 
 public class TargetingArrow : MonoBehaviour
 {
+    GameDataManager gdm;
+
     List<Transform> orbs = new List<Transform>();
     Transform pointer;
     Vector3 startPos; Vector3 endPos;
@@ -12,6 +14,8 @@ public class TargetingArrow : MonoBehaviour
     public AnimationCurve leanCurve;
     private void Start()
     {
+        gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
+
         pointer = transform.GetChild(0);
         orbs.Add(transform.GetChild(1));
         orbs.Add(transform.GetChild(2));
@@ -24,6 +28,8 @@ public class TargetingArrow : MonoBehaviour
     }
     void Update()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         startPos = transform.position;
         endPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         endPos = new Vector3(endPos.x, endPos.y, 0);

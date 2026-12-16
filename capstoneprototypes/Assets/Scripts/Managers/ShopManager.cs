@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 
 public class ShopManager : MonoBehaviour
 {
-    GameDataManager gdm;
+    public GameDataManager gdm;
     List<ItemObject> items;
     List<ItemObject> rareItems;
     List<ItemObject> availableItems;
@@ -106,6 +106,8 @@ public class ShopManager : MonoBehaviour
     }
     public void AttemptPurchaseItem(int slot)
     {
+        if (gdm.settingsMan.paused) { return; }
+
         ItemObject item = shopSlots[slot];
         if (gdm.player.curMemories >= item.cost)
         {
@@ -126,6 +128,8 @@ public class ShopManager : MonoBehaviour
     }
     public void ExitShop()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         PurchaseItems();
 
         gdm.ChangeState(GameDataManager.State.RoomSelection);

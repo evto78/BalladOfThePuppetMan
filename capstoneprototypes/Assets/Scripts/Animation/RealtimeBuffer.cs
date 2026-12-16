@@ -16,6 +16,8 @@ public class RealtimeBuffer : MonoBehaviour
     public string text2; //2..
     public string text3; //1.
     public string text4; //GO!
+
+    public bool holdTimer = false; //if true, stops the timer from going down.
     private void Start()
     {
         gAnim = GetComponent<GeneralAnimator>();
@@ -39,6 +41,7 @@ public class RealtimeBuffer : MonoBehaviour
         timer = 3.5f;
         txt.text = text1;
         gAnim.StartCoroutine(gAnim.GlideToPos(screenPos, 0.5f, false));
+        while (holdTimer) { yield return new WaitForEndOfFrame(); }
         audioMan.PlaySound(4, AudioManager.SFXType.UI, 1f, 1f);
         while (timer > 0)
         {
@@ -46,7 +49,7 @@ public class RealtimeBuffer : MonoBehaviour
             else if (timer < 2 && timer > 1 && txt.text != text2) { txt.text = text2; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
             else if (timer < 1 && timer > 0 && txt.text != text3) { txt.text = text3; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
 
-            timer -= Time.deltaTime * 2f;
+            if (!holdTimer && !gdm.settingsMan.paused) { timer -= Time.deltaTime * 2f; }
             yield return new WaitForEndOfFrame();
         }
         txt.text = text4;

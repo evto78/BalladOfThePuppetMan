@@ -95,15 +95,15 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        masterVolSlider = PlayerPrefs.GetInt("MasterVolume", 20);
-        musicVolSlider = PlayerPrefs.GetInt("MusicVolume", 20);
-        effectVolSlider = PlayerPrefs.GetInt("EffectVolume", 20);
-        uiVolSlider = PlayerPrefs.GetInt("UIVolume", 20);
+        masterVolSlider = PlayerPrefs.GetInt("MasterVolume", 2);
+        musicVolSlider = PlayerPrefs.GetInt("MusicVolume", 10);
+        effectVolSlider = PlayerPrefs.GetInt("EffectVolume", 10);
+        uiVolSlider = PlayerPrefs.GetInt("UIVolume", 15);
 
-        masterVol = masterVolSlider / 20f;
-        musicVol = musicVolSlider / 20f;
-        effectVol = effectVolSlider / 20f;
-        uiVol = uiVolSlider / 20f;
+        masterVol = (float)masterVolSlider / 20f;
+        musicVol = (float)musicVolSlider / 20f;
+        effectVol = (float)effectVolSlider / 20f;
+        uiVol = (float)uiVolSlider / 20f;
 
         UpdateVolumeImages();
     }
@@ -221,7 +221,6 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save();
 
         UpdateVolumeImages();
-
     }
 
     public void ChangeMusicVolume(int valueChange)
@@ -234,7 +233,6 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save();
 
         UpdateVolumeImages();
-
     }
 
     public void ChangeEffectVolume(int valueChange)
@@ -247,7 +245,6 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save();
 
         UpdateVolumeImages();
-
     }
 
     public void ChangeUIVolume(int valueChange)
@@ -260,11 +257,73 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save();
 
         UpdateVolumeImages();
+    }
 
+    public void SetMasterVolume(int volSet)
+    {
+        if (masterVolSlider == 1) { volSet = 0; }
+
+        masterVolSlider = volSet;
+        masterVolSlider = Mathf.Clamp(masterVolSlider, 0, 20);
+        masterVol = masterVolSlider / 20f;
+
+        PlayerPrefs.SetInt("MasterVolume", masterVolSlider);
+        PlayerPrefs.Save();
+
+        UpdateVolumeImages();
+    }
+
+    public void SetMusicVolume(int volSet)
+    {
+        if (musicVolSlider == 1) { volSet = 0; }
+
+        musicVolSlider = volSet;
+        musicVolSlider = Mathf.Clamp(musicVolSlider, 0, 20);
+        musicVol = musicVolSlider / 20f;
+
+        PlayerPrefs.SetInt("MusicVolume", musicVolSlider);
+        PlayerPrefs.Save();
+
+        UpdateVolumeImages();
+    }
+
+    public void SetEffectVolume(int volSet)
+    {
+        if (effectVolSlider == 1) { volSet = 0; }
+
+        effectVolSlider = volSet;
+        effectVolSlider = Mathf.Clamp(effectVolSlider, 0, 20);
+        effectVol = effectVolSlider / 20f;
+
+        PlayerPrefs.SetInt("EffectVolume", effectVolSlider);
+        PlayerPrefs.Save();
+
+        UpdateVolumeImages();
+    }
+
+    public void SetUIVolume(int volSet)
+    {
+        if (uiVolSlider == 1) { volSet = 0; }
+
+        uiVolSlider = volSet;
+        uiVolSlider = Mathf.Clamp(uiVolSlider, 0, 20);
+        uiVol = uiVolSlider / 20f;
+
+        PlayerPrefs.SetInt("UIVolume", uiVolSlider);
+        PlayerPrefs.Save();
+
+        UpdateVolumeImages();
     }
 
     void UpdateVolumeImages()
     {
+        //Update the actual volume
+        masterVol = (float)masterVolSlider / 20f;
+        musicVol = (float)musicVolSlider / 20f;
+        effectVol = (float)effectVolSlider / 20f;
+        uiVol = (float)uiVolSlider / 20f;
+
+        //Update the visuals
         for (int i = 0; i < masterVolImage.Length; i++)
         {
             if (masterVolSlider >= i + 1)

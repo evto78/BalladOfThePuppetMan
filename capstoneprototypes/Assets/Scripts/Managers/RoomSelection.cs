@@ -86,8 +86,8 @@ public class RoomSelection : MonoBehaviour
 
         paths.Add(new Vector3(-5.1f, 3.1f, -5.1f)); //Combat
         paths.Add(new Vector3(-5.1f, 2.1f, -5.1f)); //Heal
-        paths.Add(new Vector3(-5.1f, 3.1f, -5.1f)); //Combat
         paths.Add(new Vector3(-5.1f, 4.1f, -5.1f)); //Shop
+        paths.Add(new Vector3(-5.1f, 3.1f, -5.1f)); //Combat
         paths.Add(new Vector3(-5.1f, 3.1f, -5.1f)); //Combat
         tutorialDistance = 5;
 
@@ -120,15 +120,15 @@ public class RoomSelection : MonoBehaviour
 
         whatHappensNextSR.sprite = whatHappensSprites[0];
 
-        if (IsTouchingMouse(optionSprites[0].gameObject))
+        if (IsTouchingMouse(optionSprites[0].gameObject) && !gdm.settingsMan.paused)
         { optionSprites[0].sprite = selectedThoughtBubbleSprite; optionSprites[0].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; }
         else { optionSprites[0].sprite = thoughtBubbleSprite; optionSprites[0].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].x))]; }
 
-        if (IsTouchingMouse(optionSprites[1].gameObject))
+        if (IsTouchingMouse(optionSprites[1].gameObject) && !gdm.settingsMan.paused)
         { optionSprites[1].sprite = selectedThoughtBubbleSprite; optionSprites[1].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; }
         else { optionSprites[1].sprite = thoughtBubbleSprite; optionSprites[1].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].y))]; }
 
-        if (IsTouchingMouse(optionSprites[2].gameObject))
+        if (IsTouchingMouse(optionSprites[2].gameObject) && !gdm.settingsMan.paused)
         { optionSprites[2].sprite = selectedThoughtBubbleSprite; optionSprites[2].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = selectedRoomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; whatHappensNextSR.sprite = whatHappensSprites[1 + Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; }
         else { optionSprites[2].sprite = thoughtBubbleSprite; optionSprites[2].transform.GetChild(0).GetComponent<SpriteRenderer>().sprite = roomIcons[Mathf.Abs(Mathf.RoundToInt(paths[distance].z))]; }
 
@@ -164,6 +164,8 @@ public class RoomSelection : MonoBehaviour
     }
     public bool IsTouchingMouse(GameObject g)
     {
+        if (gdm.settingsMan.paused) { return false; }
+
         Vector2 point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         return g.GetComponent<Collider2D>().OverlapPoint(point);
     }
@@ -171,7 +173,7 @@ public class RoomSelection : MonoBehaviour
     {
         DisplayPaths();
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !gdm.settingsMan.paused)
         {
             if (IsTouchingMouse(optionSprites[0].gameObject) && !bufferActive) { SelectRoom(0); }
             else if (IsTouchingMouse(optionSprites[1].gameObject) && !bufferActive) { SelectRoom(1); }
@@ -195,10 +197,11 @@ public class RoomSelection : MonoBehaviour
         {
             // ~70% chance of a random event room, elsewise random chance for another random room.
             int rand = Random.Range(0, 100);
-            if (rand > 30)
+            if (rand > 35)
             {
                 //It remains a event room.
             }
+            else if (rand > 30) { lastSelectedRoom = 6; } //Elite room instead
             else if (rand > 20) { lastSelectedRoom = 2; } //Heal room instead
             else if (rand > 10) { lastSelectedRoom = 3; } //Combat room instead
             else { lastSelectedRoom = 4; } //Shop room instead
@@ -310,7 +313,7 @@ public class RoomSelection : MonoBehaviour
             switch (distance)
             {
                 case 0: gdm.enemySpawnMan.SpawnEncounter(11); break; //Tutorial, Single shameling.
-                case 2: gdm.enemySpawnMan.SpawnEncounter(2); break; //Tutorial, shameling and shamefool.
+                case 3: gdm.enemySpawnMan.SpawnEncounter(2); break; //Tutorial, shameling and shamefool.
                 case 4: gdm.enemySpawnMan.SpawnEncounter(1); break; //Tutorial, shameling and new year.
             }
         }

@@ -143,6 +143,8 @@ public class RewardManager : MonoBehaviour
 
     public void SelectReward(int slotIndex)
     {
+        if (gdm.settingsMan.paused) { return; }
+
         selectedSkill = skills[slotIndex];
 
         for (int i = 0; i < skillReplacement.Length; i++)
@@ -171,6 +173,9 @@ public class RewardManager : MonoBehaviour
 
     public void ReplaceSkill(int slotIndex)
     {
+        if (gdm == null) { gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>(); }
+        if (gdm.settingsMan.paused) { return; }
+
         if (!timeline.combatActive) {
             player.equippedSkills[slotIndex] = selectedSkill;
 
@@ -187,6 +192,8 @@ public class RewardManager : MonoBehaviour
 
     public void SkipSelection()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         player.UpdateSkillsByItem();
 
         for (int i = 0; i < skillReplacement.Length; i++)
@@ -199,7 +206,7 @@ public class RewardManager : MonoBehaviour
         gdm.ChangeState(GameDataManager.State.RoomSelection);
 
         //Tutorial checking stuff
-        if (player.gdm.tutorialMan.waitingFor == 10) { player.gdm.tutorialMan.progress++; }
+        if (player.gdm.tutorialMan.activeTutorial == 0 && player.gdm.tutorialMan.waitingFor == 10) { player.gdm.tutorialMan.progress++; }
     }
 
     public void DisableReroll()

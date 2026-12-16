@@ -7,8 +7,17 @@ public class GoToCursor : MonoBehaviour
     public float speed;
     public bool pixelPerfect;
     public bool instant;
+
+    GameDataManager gdm;
+    private void Start()
+    {
+        gdm = GameObject.Find("GameDataManager").GetComponent<GameDataManager>();
+    }
+
     void Update()
     {
+        if (gdm.settingsMan.paused) { return; }
+
         Vector3 flatPos = new Vector3(Camera.main.ScreenToWorldPoint(Input.mousePosition).x, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
         transform.position = Vector3.Lerp(transform.position, flatPos, Time.deltaTime * speed);
         if (instant) { transform.position = flatPos; }
