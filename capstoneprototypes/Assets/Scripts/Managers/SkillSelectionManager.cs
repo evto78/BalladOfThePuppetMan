@@ -102,7 +102,7 @@ public class SkillSelectionManager : MonoBehaviour
                     readout.text = readoutObj.readoutText;
                     hovering = true;
 
-                    if (readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy hoveredEnemy) && (!enemyHPBarChanged || hoveredEnemy != previousEnemy))
+                    if (readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy hoveredEnemy) && (!enemyHPBarChanged || hoveredEnemy != previousEnemy) && gdm.gameState == GameDataManager.State.TurnBasedCombat)
                     {
                         enemyHealthbar.SetActive(true);
 
