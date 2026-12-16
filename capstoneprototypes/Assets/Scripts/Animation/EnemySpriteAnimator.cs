@@ -44,6 +44,8 @@ public class EnemySpriteAnimator : MonoBehaviour
 
         if (enemyScript.myData.id == 5) { hurtTimer = 0; } //if enemy is the recluse, ignore the hurt animations.
 
+        if (activeAnim == preAttackAnim) { hurtTimer = 0; }
+
         if (overrideIdleTimer <= 0) 
         { 
             overrideIdleTimer = 0f; 

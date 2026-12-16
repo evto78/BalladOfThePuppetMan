@@ -30,20 +30,25 @@ public class EnemySpawnManager : MonoBehaviour
         int encounter = Random.Range(0, dl.allRandomEncounters.Count);
         encounter = dl.allEncounters.IndexOf(dl.allRandomEncounters[encounter]);
 
-        //encounter = 13;
+        //encounter = 15;
 
         SpawnEncounter(encounter);
     }
 
-    public void SpawnEnemyMidCombat(int id)
+    public void SpawnEnemyMidCombat(int id, int forceSlot)
     {
         //Check open slots
         int openSlot = -1;
-        for (int i = 0; i < spawns.Length; i++)
+
+        if (forceSlot != -1) { openSlot = forceSlot; }
+        else
         {
-            if (spawns[i].childCount < 1) { openSlot = i; break; }
+            for (int i = 0; i < spawns.Length; i++)
+            {
+                if (spawns[i].childCount < 1) { openSlot = i; break; }
+            }
+            if (openSlot == -1) { return; } //All slots are full, cancel spawning.
         }
-        if (openSlot == -1) { return; } //All slots are full, cancel spawning.
 
         GameObject spawnedEnemy = Instantiate(enemies[id], spawns[openSlot].position, Quaternion.identity, spawns[openSlot]);
         spawnedEnemy.GetComponentInChildren<SpriteRenderer>().sortingOrder = Mathf.Abs(Mathf.RoundToInt(0f - spawnedEnemy.transform.position.y));

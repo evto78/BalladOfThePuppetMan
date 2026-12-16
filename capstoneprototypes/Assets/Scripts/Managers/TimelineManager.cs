@@ -328,6 +328,8 @@ public class TimelineManager : MonoBehaviour
     }
     void PrepareNextRound()
     {
+        Debug.Log("SPEED 1: " + combatSpeed);
+
         int highestPriority = -1;
         Enemy.AttackPattern priorityEnemyPattern = null;
         foreach (Enemy enemy in activeEnemies)
@@ -356,6 +358,8 @@ public class TimelineManager : MonoBehaviour
             combatTime = 6f;
             combatSpeed = 1f;
         }
+
+        Debug.Log("SPEED 2: " + combatSpeed);
 
         //Prepare beat markers
         foreach (MarkerObject marker in beatMarkers) { Destroy(marker.gameObject); }

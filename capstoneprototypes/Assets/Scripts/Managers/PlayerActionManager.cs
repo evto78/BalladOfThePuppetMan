@@ -288,8 +288,8 @@ public class PlayerActionManager : MonoBehaviour
         }
         else
         {
-            timeline.combatSpeed = 1f;
-            combatSpeedSlowed = false;
+            //timeline.combatSpeed = 1f;
+            //combatSpeedSlowed = false;
         }
     }
 

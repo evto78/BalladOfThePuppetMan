@@ -16,8 +16,8 @@ MonoBehaviour:
   maxHP: 15
   type: 2
   attackPatterns:
-  - timelineChangePriority: 1
-    timelineCombatTimePref: 5
+  - timelineChangePriority: 4
+    timelineCombatTimePref: 6
     timelineCombatSpeedPref: 0.75
     actionSequence:
     - actionType: 4

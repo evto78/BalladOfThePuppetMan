@@ -105,13 +105,8 @@ public class Enemy : MonoBehaviour
         gAnim.ResetAll();
         switch (myData.id)
         {
-            // If this is the recluse or fauxmoon, begin the bobbing...
+            // If this is the recluse, begin the bobbing...
             case 5: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
-            case 9: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
-            case 10: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
-            case 11: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
-            case 12: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
-            case 13: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
         }
     }
 
@@ -436,10 +431,10 @@ public class Enemy : MonoBehaviour
     // ---Enemy Spesific---
     public void ShamelessSummon()
     {
-        player.gdm.enemySpawnMan.SpawnEnemyMidCombat(7);
+        player.gdm.enemySpawnMan.SpawnEnemyMidCombat(7, -1);
     }
     public void FauxMoonSummon(int nextID)
     {
-        player.gdm.enemySpawnMan.SpawnEnemyMidCombat(nextID);
+        player.gdm.enemySpawnMan.SpawnEnemyMidCombat(nextID, 0);
     }
 }
