@@ -376,6 +376,14 @@ public class Enemy : MonoBehaviour
         Destroy(particles, 8f);
         audioMan.PlaySound(6, AudioManager.SFXType.Effect, 1f, 1f);
         Destroy(gameObject, 0.01f);
+
+        switch (myData.id)
+        {
+            case 9: FauxMoonSummon(10); break;
+            case 10: FauxMoonSummon(11); break;
+            case 11: FauxMoonSummon(12); break;
+            case 12: FauxMoonSummon(13); break;
+        }
     }
 
     public void UpdateHoverTxt(PlayerSkill skill)
@@ -424,5 +432,9 @@ public class Enemy : MonoBehaviour
     public void ShamelessSummon()
     {
         player.gdm.enemySpawnMan.SpawnEnemyMidCombat(7);
+    }
+    public void FauxMoonSummon(int nextID)
+    {
+        player.gdm.enemySpawnMan.SpawnEnemyMidCombat(nextID);
     }
 }
