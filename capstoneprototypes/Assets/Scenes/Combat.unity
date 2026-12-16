@@ -88955,7 +88955,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
       propertyPath: enemies.Array.size
-      value: 9
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
       propertyPath: spawns.Array.data[5]
@@ -88986,9 +88986,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2573266613902475739, guid: a4c4d10f183a1804a8641d474d564245, type: 3}
     - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
+      propertyPath: enemies.Array.data[9]
+      value: 
+      objectReference: {fileID: 8794168709281493107, guid: 27b57da9af6118b4db8198bfc4a041ae, type: 3}
+    - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
       propertyPath: spawns.Array.data[10]
       value: 
       objectReference: {fileID: 371452132}
+    - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
+      propertyPath: enemies.Array.data[10]
+      value: 
+      objectReference: {fileID: 8794168709281493107, guid: d242ae5f46cb437468485bbf38c8b61b, type: 3}
+    - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
+      propertyPath: enemies.Array.data[11]
+      value: 
+      objectReference: {fileID: 8794168709281493107, guid: 02c72ada88c0f42408fbb4ed3c233bce, type: 3}
+    - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
+      propertyPath: enemies.Array.data[12]
+      value: 
+      objectReference: {fileID: 8794168709281493107, guid: 56b519ce95b56644386b06da453429a4, type: 3}
+    - target: {fileID: 2622858863055161794, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
+      propertyPath: enemies.Array.data[13]
+      value: 
+      objectReference: {fileID: 8794168709281493107, guid: cbe8c503b92bdcf44abd1344dd679e19, type: 3}
     - target: {fileID: 2778155254089773873, guid: f4d36188c86c789458234650fe6b71ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.2000003

@@ -105,8 +105,13 @@ public class Enemy : MonoBehaviour
         gAnim.ResetAll();
         switch (myData.id)
         {
-            // If this is the recluse, begin the bobbing...
+            // If this is the recluse or fauxmoon, begin the bobbing...
             case 5: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
+            case 9: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
+            case 10: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
+            case 11: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
+            case 12: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
+            case 13: gAnim.StartCoroutine(gAnim.ContinuousBobbing(Vector3.up * 0.2f, 1f, -Vector3.one)); break;
         }
     }
 

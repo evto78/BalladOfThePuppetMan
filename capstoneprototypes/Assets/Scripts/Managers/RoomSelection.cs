@@ -346,8 +346,12 @@ public class RoomSelection : MonoBehaviour
         enemySpawnPositions.SetParent(roomTransitionAnim.nextParralaxBG.transform.GetChild(0));
         enemySpawnPositions.localPosition = new Vector3(0f, enemySpawnPositions.localPosition.y, 0f);
 
-        //Currently 13 is the only elite encounter!
-        gdm.enemySpawnMan.SpawnEncounter(13);
+        //Pick the elite encounter ( !!!needs to be manually updated!!! )
+        switch (Random.Range(0, 2))
+        {
+            case 0: gdm.enemySpawnMan.SpawnEncounter(13); break;
+            case 1: gdm.enemySpawnMan.SpawnEncounter(15); break;
+        }
     }
     public void EliteRoom()
     {
