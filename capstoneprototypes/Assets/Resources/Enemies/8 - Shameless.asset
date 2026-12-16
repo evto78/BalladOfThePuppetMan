@@ -23,7 +23,7 @@ MonoBehaviour:
     - actionType: 4
       oneOff: 1
       damage: 0
-      delayBeforeAction: 1
+      delayBeforeAction: 0.5
       delayAfterAction: 0
       playAnim: 0
       animOverrideBefore: -1
@@ -34,16 +34,16 @@ MonoBehaviour:
       oneOff: 0
       damage: 0
       delayBeforeAction: 2
-      delayAfterAction: 4
+      delayAfterAction: 2
       playAnim: 1
       animOverrideBefore: 0
       animOverrideAfter: 1
       animWindupStart: 1
-      animWinddownEnd: 2
+      animWinddownEnd: 1
     - actionType: 4
       oneOff: 0
       damage: 0
-      delayBeforeAction: 1
+      delayBeforeAction: 3
       delayAfterAction: 0
       playAnim: 0
       animOverrideBefore: -1

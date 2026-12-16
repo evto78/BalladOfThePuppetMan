@@ -86,6 +86,8 @@ public class EventManager : MonoBehaviour
             //Otherwise just give 25 memories
             gdm.player.GainLoseMemory(25);
         }
+
+        gdm.player.UpdateSkillsByItem();
     }
     public void GIVE()
     {
@@ -101,5 +103,7 @@ public class EventManager : MonoBehaviour
             //Otherwise lose 25 memories
             gdm.player.GainLoseMemory(-25);
         }
+
+        gdm.player.UpdateSkillsByItem();
     }
 }

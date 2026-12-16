@@ -77,7 +77,6 @@ public class ShopManager : MonoBehaviour
                 itemPicked = null; shopSlotSprites[i].sprite = standardSprite;
             }
 
-
             if (availableItems.Contains(itemPicked)) { availableItems.Remove(itemPicked); }
             if (availableRareItems.Contains(itemPicked)) { availableRareItems.Remove(itemPicked); }
 

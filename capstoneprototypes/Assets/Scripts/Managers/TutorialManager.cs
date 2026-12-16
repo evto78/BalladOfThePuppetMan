@@ -151,11 +151,12 @@ public class TutorialManager : MonoBehaviour
 
             waitingFor = progress + 1;
 
-            if (progress == 0) { gdm.timeline.combatSpeed = 0; gdm.timeline.bufferScript.holdTimer = true; } 
-            else { gdm.timeline.combatSpeed = 1; gdm.timeline.bufferScript.holdTimer = false; }
+            if (progress == 0) { gdm.timeline.bufferScript.holdTimer = true; } 
+            else { gdm.timeline.bufferScript.holdTimer = false; }
 
             yield return new WaitForEndOfFrame();
         }
+        gdm.timeline.bufferScript.holdTimer = false;
         gdm.timeline.combatSpeed = 1;
 
         progress = 0;

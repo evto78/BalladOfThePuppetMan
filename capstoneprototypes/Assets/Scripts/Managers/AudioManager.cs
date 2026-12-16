@@ -323,6 +323,10 @@ public class AudioManager : MonoBehaviour
         effectVol = (float)effectVolSlider / 20f;
         uiVol = (float)uiVolSlider / 20f;
 
+        //Update active music / ambiance tracks
+        musicSource.source.volume = musicVol * masterVol;
+        ambianceSource.source.volume = musicVol * masterVol;
+
         //Update the visuals
         for (int i = 0; i < masterVolImage.Length; i++)
         {

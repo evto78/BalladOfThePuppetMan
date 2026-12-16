@@ -328,7 +328,7 @@ public class TimelineManager : MonoBehaviour
     }
     void PrepareNextRound()
     {
-        Debug.Log("SPEED 1: " + combatSpeed);
+        //Debug.Log("SPEED 1: " + combatSpeed);
 
         int highestPriority = -1;
         Enemy.AttackPattern priorityEnemyPattern = null;
@@ -359,7 +359,7 @@ public class TimelineManager : MonoBehaviour
             combatSpeed = 1f;
         }
 
-        Debug.Log("SPEED 2: " + combatSpeed);
+        //Debug.Log("SPEED 2: " + combatSpeed);
 
         //Prepare beat markers
         foreach (MarkerObject marker in beatMarkers) { Destroy(marker.gameObject); }
@@ -478,7 +478,7 @@ public class TimelineManager : MonoBehaviour
         prevEventIndex = eventIndex;
 
         //If no enemies are left, rapidly speed up the combat speed. OR speed up if the only enemy left is an old year
-        if (activeEnemies.Count == 0 || (activeEnemies.Count == 1 && activeEnemies[0].myData.id == 3)) 
+        if (activeEnemies.Count == 0) 
         { 
             //Remove player events so they dont show up.
             foreach (TimelineEvent e in eventList)
