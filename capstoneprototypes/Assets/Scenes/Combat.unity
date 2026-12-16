@@ -43574,6 +43574,7 @@ MonoBehaviour:
   offset: 0
   speed: 0.002
   intensity: 0.1
+  timer: 0
 --- !u!114 &1126206064 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1242966869084403187, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
@@ -55333,6 +55334,7 @@ MonoBehaviour:
   offset: 0.5
   speed: 0.002
   intensity: 0.1
+  timer: 0
 --- !u!1 &1480682973
 GameObject:
   m_ObjectHideFlags: 0
@@ -78012,6 +78014,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377b1eb7c6ed3db40811252a67ff40f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gdm: {fileID: 0}
   disableUI:
   - {fileID: 770523076}
   - {fileID: 1816991419}
