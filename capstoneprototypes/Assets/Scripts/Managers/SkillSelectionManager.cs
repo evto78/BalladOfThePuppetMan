@@ -9,6 +9,7 @@ public class SkillSelectionManager : MonoBehaviour
     [Header("References")]
     public List<SkillButton> skillButtons;
     public TextMeshProUGUI readout;
+    public TextMeshProUGUI inventoryReadout;
     public TextMeshProUGUI energyText;
     PlayerActionManager player;
     TargetingArrow tarArrow;
@@ -99,8 +100,19 @@ public class SkillSelectionManager : MonoBehaviour
                 if (IsTouchingMouse(readoutObj.gameObject))
                 {
                     readoutObj.isHoveredOver = true;
-                    readout.text = readoutObj.readoutText;
                     hovering = true;
+
+                    //Debug.Log(readoutObj.transform.gameObject.name);
+                    if (readoutObj.transform.gameObject.name == "InventoryItem(Clone)" && player.timeline.camGlide.isUp)
+                    {
+                        inventoryReadout.transform.parent.parent.gameObject.SetActive(true);
+                        inventoryReadout.text = readoutObj.readoutText;
+                    }
+                    else
+                    {
+                        inventoryReadout.transform.parent.parent.gameObject.SetActive(false);
+                        readout.text = readoutObj.readoutText;
+                    }
 
                     if (readoutObj.transform.parent.TryGetComponent<Enemy>(out Enemy hoveredEnemy) && (!enemyHPBarChanged || hoveredEnemy != previousEnemy) && gdm.gameState == GameDataManager.State.TurnBasedCombat)
                     {
@@ -169,7 +181,7 @@ public class SkillSelectionManager : MonoBehaviour
             }
 
         }
-        if (!hovering) { readout.text = "..."; }
+        if (!hovering) { readout.text = "..."; inventoryReadout.text = "..."; }
 
         UpdateVisuals();
     }

@@ -118,7 +118,7 @@ public class TutorialManager : MonoBehaviour
             { nextRoundBtn.interactable = true; nextRoundBtn.transform.GetComponent<SpriteChangeOnMouse>().enabled = true; }
             else { nextRoundBtn.interactable = false; nextRoundBtn.transform.GetComponent<SpriteChangeOnMouse>().enabled = false; }
 
-            if (progress == 6 || progress == 7) { gdm.timeline.combatSpeed = 0; } else if (gdm.timeline.combatSpeed == 0) { gdm.timeline.combatSpeed = 1; }
+            if (progress == 6 || progress == 7) { gdm.timeline.bufferScript.holdTimer = true; } else if (gdm.timeline.bufferScript.holdTimer == true) { gdm.timeline.bufferScript.holdTimer = false; }
 
             yield return new WaitForEndOfFrame();
         }

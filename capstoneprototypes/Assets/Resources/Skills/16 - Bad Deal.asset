@@ -21,5 +21,5 @@ MonoBehaviour:
   elementalType: 3
   skillName: Bad Deal
   skillDescription: Deals 2 corruption damage with 1.5x perfect multiplier. If you
-    kill an enemy with this skill, you heal an amount equal to the damage delt.
+    kill an enemy with this skill, you heal an amount equal to the damage dealt.
   perfectable: 1

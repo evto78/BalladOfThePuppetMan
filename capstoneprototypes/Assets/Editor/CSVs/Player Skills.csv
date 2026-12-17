@@ -4,7 +4,7 @@ ID,Skill Name,Element Type,Cost (energy),PrepTime (seconds),Target,Intensity (Da
 2,Heavy Bash,Purity,3,3,SingleEnemy,5,2,True,Deals 5 purity damage with 2x perfect multiplier.
 3,Wait,Purity,0,1,Self,0,1,False,Just waits 1 second.
 4,Focus,Purity,1,2,Self,1,2,True,"Gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
-5,Poke,Power,1,0.5,SingleEnemy,1,2,True,Deals 1 power damage with 2x perfect multiplier.
+5,Jab,Power,1,0.5,SingleEnemy,1,2,True,Deals 1 power damage with 2x perfect multiplier.
 6,Headbutt,Money,4,3,SingleEnemy,4,2,True,"Deals 4 money damage with 2x perfect multiplier. If you get a perfect, this skill doesn't consume your stacks of focus. (It still benefits from them.)"
 7,Shout,Fame,2,2,AllEnemies,3,1.5,True,Deals 3 fame damage to ALL ENEMIES with 1.5x perfect multiplier.
 8,Investment,Money,1,2,SingleEnemy,1,2,True,"Deals 1 money damage with 2x perfect multiplier. Applies 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
@@ -15,5 +15,5 @@ ID,Skill Name,Element Type,Cost (energy),PrepTime (seconds),Target,Intensity (Da
 13,Cash Out,Money,3,3,SingleEnemy,2,2,True,Deals 2 money damage with a 2x perfect multiplier. This skill is affected by your stacks of focus twice.
 14,Spa Treatment,Fame,2,6,Self,-2,2,True,Heal for 2 hp with a 2x perfect multiplier.
 15,X-Spend,Money,0,2.5,Self,1,2,True,"Use the rest of your energy. For each point of energy used this way, gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
-16,Bad Deal,Corruption,1,2,SingleEnemy,2,1.5,True,"Deals 2 corruption damage with 1.5x perfect multiplier. If you kill an enemy with this skill, you heal an amount equal to the damage delt."
+16,Bad Deal,Corruption,1,2,SingleEnemy,2,1.5,True,"Deals 2 corruption damage with 1.5x perfect multiplier. If you kill an enemy with this skill, you heal an amount equal to the damage dealt."
 17,Burnout,Corruption,-1,0.5,Self,1,1,False,Recover 1 energy when selecting this skill. Deal 1 damage to yourself.

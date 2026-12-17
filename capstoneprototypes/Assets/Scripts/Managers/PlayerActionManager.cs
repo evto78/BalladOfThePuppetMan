@@ -1199,6 +1199,7 @@ public class PlayerActionManager : MonoBehaviour
             inventoryItems.Add(Instantiate(inventorySlots, spawnPos, Quaternion.identity, inventoryStartPos));
             Image itemImage = inventoryItems[i].GetComponent<Image>();
             itemImage.sprite = equippedItems[i].sprite;
+            inventoryItems[i].GetComponent<ReadoutOnHover>().readoutText = "Cost: " + equippedItems[i].cost + " | " + equippedItems[i].itemName + " | " + equippedItems[i].itemDescription;
         }
     }
 

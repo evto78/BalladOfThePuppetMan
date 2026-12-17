@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e4c19e84dd55b34c8f809c0a669f1bd, type: 3}
-  m_Name: 5 - Poke
+  m_Name: 5 - Jab
   m_EditorClassIdentifier: 
   id: 5
   cost: 1
@@ -19,6 +19,6 @@ MonoBehaviour:
   intensity: 1
   perfectMultiplier: 2
   elementalType: 0
-  skillName: Poke
+  skillName: Jab
   skillDescription: Deals 1 power damage with 2x perfect multiplier.
   perfectable: 1
