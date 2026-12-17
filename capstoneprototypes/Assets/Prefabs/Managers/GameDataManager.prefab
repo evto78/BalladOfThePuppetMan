@@ -46,10 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: []
   startingSkills:
-  - {fileID: 11400000, guid: 747ef5a16c96a4743a410afb104203e0, type: 2}
-  - {fileID: 11400000, guid: a869c62217e5ae94cb906ee8944e808b, type: 2}
-  - {fileID: 11400000, guid: f0f93e43decb1b94ca1c75b227cbaca3, type: 2}
-  - {fileID: 11400000, guid: 9ad5b487061685e4c95105ebad1b3041, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   dl: {fileID: 11400000, guid: ef6111f1f439079409a923c15985f764, type: 2}
   gameState: 0
   areaID: 0
@@ -61,3 +61,9 @@ MonoBehaviour:
   rewardManager: {fileID: 0}
   shopManager: {fileID: 0}
   camGlide: {fileID: 0}
+  tutorialMan: {fileID: 0}
+  eventMan: {fileID: 0}
+  inventory: {fileID: 0}
+  skillSelectionMan: {fileID: 0}
+  settingsMan: {fileID: 0}
+  thanksForPlayingScreen: {fileID: 0}

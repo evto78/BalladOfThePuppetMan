@@ -401,9 +401,16 @@ public class TimelineManager : MonoBehaviour
 
         camGlide.isUp = true;
 
-        //If this combat was entered via a heal room, dont give reward selection.
-        if (roomSelection.lastSelectedRoom == 2) 
-        { 
+        
+        if (roomSelection.lastSelectedRoom == 0)
+        {
+            //REWARD memory for winning the boss fight! (10x normal payout)
+            player.GainLoseMemory((10 + Mathf.Clamp(gdm.roomSelection.distance - gdm.roomSelection.tutorialDistance, 0, int.MaxValue)) * 10);
+            gdm.ChangeState(GameDataManager.State.ThanksForPlaying);
+        }
+        else if (roomSelection.lastSelectedRoom == 2) 
+        {
+            //If this combat was entered via a heal room, dont give reward selection.
             gdm.ChangeState(GameDataManager.State.RoomSelection); 
         }
         else if (roomSelection.lastSelectedRoom == 6)

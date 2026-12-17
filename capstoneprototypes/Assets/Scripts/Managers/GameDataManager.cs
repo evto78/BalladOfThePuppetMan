@@ -9,7 +9,7 @@ public class GameDataManager : MonoBehaviour
     public List<ItemObject> itemData;
     public List<PlayerSkill> startingSkills;
     public DataList dl;
-    public enum State { StartGame, StartCombat, TurnBasedCombat, RealTimeCombat, CombatEnd, RewardSelection, RoomSelection, GameOver, Shop, Tutorial, Event}
+    public enum State { StartGame, StartCombat, TurnBasedCombat, RealTimeCombat, CombatEnd, RewardSelection, RoomSelection, GameOver, Shop, Tutorial, Event, ThanksForPlaying}
     public State gameState = State.StartGame;
     public int areaID; // The ID number of the current area, since we only have suburbia rn, this should only ever be 0.
 
@@ -27,6 +27,7 @@ public class GameDataManager : MonoBehaviour
     public InventoryManager inventory;
     public SkillSelectionManager skillSelectionMan;
     public GameSettings settingsMan;
+    public GameObject thanksForPlayingScreen;
 
     private void Awake()
     {
@@ -129,6 +130,12 @@ public class GameDataManager : MonoBehaviour
                 camGlide.isUp = true;
                 player.ChangeInventoryOffset(23);
                 break;
+            case State.ThanksForPlaying:
+                camGlide.isUp = true;
+                thanksForPlayingScreen.SetActive(true);
+                audioMan.StopMusic();
+                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the Music
+                break;
         }
     }
 
@@ -151,5 +158,11 @@ public class GameDataManager : MonoBehaviour
     public void QuitToMainMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void ContinueEndless()
+    {
+        ChangeState(State.RoomSelection);
+        thanksForPlayingScreen.SetActive(false);
     }
 }

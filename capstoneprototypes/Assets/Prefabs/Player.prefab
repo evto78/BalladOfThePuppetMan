@@ -4899,7 +4899,7 @@ GameObject:
   - component: {fileID: 1093640860580412883}
   - component: {fileID: 7005099938305749997}
   m_Layer: 0
-  m_Name: Square
+  m_Name: SR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4961,7 +4961,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 1928479980, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
+  m_Sprite: {fileID: 335669027, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4981,6 +4981,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7327144127688567852}
+  - component: {fileID: 1292000059423968892}
   m_Layer: 0
   m_Name: PlayerSprite
   m_TagString: Untagged
@@ -5008,6 +5009,19 @@ Transform:
   - {fileID: 5703715482495279506}
   m_Father: {fileID: 5629271319892038021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1292000059423968892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351911508285778689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75825fb7ba7d3134b84132d1d8805c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocal: 1
 --- !u!1 &1523102721083865969
 GameObject:
   m_ObjectHideFlags: 0
@@ -15400,11 +15414,20 @@ MonoBehaviour:
   finalMemoryGainMult: 0
   finalStatusEffectMult: 0
   oldmhp: 0
-  parryWindow: 0.15
+  timeSpent: 0
+  easyParryWindow: 0.3
+  easyParryCooldown: 0.35
+  normalParryWindow: 0.2
+  normalParryCooldown: 0.3
+  parryWindow: 0.2
   parryCooldown: 0.3
   curParryCooldown: 0
   curParryCooldownVisual: 0
-  perfectWindow: 0.15
+  easyPerfectWindow: 0.3
+  easyPerfectCooldown: 0.35
+  normalPerfectWindow: 0.2
+  normalPerfectCooldown: 0.3
+  perfectWindow: 0.2
   perfectCooldown: 0.3
   curPerfectCooldown: 0
   curPerfectCooldownVisual: 0
@@ -15418,8 +15441,6 @@ MonoBehaviour:
   memoryGain: 0
   targetedEnemy: {fileID: 0}
   targetUI: {fileID: 0}
-  largeTarget: {fileID: 0}
-  smallTarget: {fileID: 0}
   parryParticles:
   - {fileID: 5306769666429092706}
   - {fileID: 6065430576673606583}
@@ -15488,6 +15509,12 @@ MonoBehaviour:
   gdm: {fileID: 0}
   memoryCount: {fileID: 0}
   damageIndicatorPrefab: {fileID: 9204953870382014862, guid: ab899e5d3d06d66478a7e62d5c8f046f, type: 3}
+  inventory: {fileID: 0}
+  inventorySlots: {fileID: 3000492126483546989, guid: e02ca1e80b20a5b4f86dbd0273833285, type: 3}
+  inventoryStartPos: {fileID: 0}
+  statusEffectIcon: {fileID: 4680084177961095861, guid: fed6e7c0072c89949b4062c3a29b5378, type: 3}
+  statusEffectStartPos: {fileID: 0}
+  energyRegainText: {fileID: 0}
 --- !u!114 &8049032091685368057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15501,18 +15528,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sr: {fileID: 7005099938305749997}
+  spriteGAnim: {fileID: 1292000059423968892}
   spriteList:
-  - {fileID: 1928479980, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 1735301062, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 168160439, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 878876358, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 342086560, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 731232601, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: -736365860, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 2118661395, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: -469475358, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: -1822368204, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
-  - {fileID: 1506307125, guid: f4840fe9d44b70c41946075385babdfb, type: 3}
+  - {fileID: 335669027, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: -1008412850, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 105259683, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 327802394, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: -966392464, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: -1443132281, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 1361087889, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: -312963369, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 938950798, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 401177241, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 372526261, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 1533702228, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: 1064515713, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
+  - {fileID: -1241122657, guid: d4a1915d04d06b74db1dc9b53bc16df0, type: 3}
   parryOverrideTimer: 0
   hitOverrideTimer: 0
 --- !u!114 &8927721334131760205
@@ -25721,6 +25752,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1282207b29033e94fac172d08383a199, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isHoveredOver: 0
   readoutText: Your health. Run out of it, and you die. Try to avoid that.
 --- !u!61 &2922797278705735800
 BoxCollider2D:

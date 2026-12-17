@@ -51,8 +51,8 @@ public class RoomSelection : MonoBehaviour
 
             if (paths.Count > 12 + tutorialDistance)
             {
-                //Past the boss encounter, just place null rooms as a placeholder
-                newPath = new Vector3(-5.1f, -5.1f, -5.1f);
+                //Past the boss encounter, just place random event rooms as a placeholder
+                newPath = new Vector3(-1.1f, 1.1f, -1.1f);
             }
             else if (paths.Count == 12 + tutorialDistance) 
             {
