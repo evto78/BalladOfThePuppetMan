@@ -52,7 +52,8 @@ public class RoomSelection : MonoBehaviour
             if (paths.Count > 12 + tutorialDistance)
             {
                 //Past the boss encounter, just place random event rooms as a placeholder
-                newPath = new Vector3(-1.1f, 1.1f, -1.1f);
+                newPath = new Vector3(-5.1f, 1.1f, -5.1f);
+                if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, -newPath.y, newPath.z); }
             }
             else if (paths.Count == 12 + tutorialDistance) 
             {
@@ -61,8 +62,8 @@ public class RoomSelection : MonoBehaviour
             }
             else if (paths.Count == 4 + tutorialDistance || paths.Count == 8 + tutorialDistance)
             {
-                //Always place a shop and 2 heals on the 4th and 8th room
-                newPath = new Vector3(2.1f, 4.1f, 2.1f);
+                //Always place a shop, heal, and random room on the 4th and 8th room
+                newPath = new Vector3(2.1f, 1.1f, 4.1f);
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(-newPath.x, newPath.y, newPath.z); }
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, -newPath.y, newPath.z); }
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, newPath.y, -newPath.z); }
@@ -75,6 +76,8 @@ public class RoomSelection : MonoBehaviour
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, -newPath.y, newPath.z); }
                 if (Random.Range(0, 2) == 0) { newPath = new Vector3(newPath.x, newPath.y, -newPath.z); }
             }
+
+            //newPath = new Vector3(-0.1f, 0.1f, -0.1f);
 
             paths.Add(newPath);
         }

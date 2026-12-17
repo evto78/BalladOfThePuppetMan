@@ -339,8 +339,11 @@ public class PlayerActionManager : MonoBehaviour
     }
 
     bool trueParry; bool truePerfect;
+    List<TimelineManager.TimelineEvent> reactableEventQue = new List<TimelineManager.TimelineEvent>();
     public IEnumerator ReactableEvent(TimelineManager.TimelineEvent onComingEvent)
     {
+        reactableEventQue.Add(onComingEvent);
+
         trueParry = false; truePerfect = false;
 
         //If player is already parrying, then resolve this now.
@@ -351,11 +354,12 @@ public class PlayerActionManager : MonoBehaviour
             if (parryActive) 
             {
                 MonsterAttacked(onComingEvent, (parryWindow) - tempTimer);
+                attackProcessed = true;
             }
             else
             {
                 //Otherwise, Wait for up to half of the parry window, and check again.
-                while (tempTimer > 0 && attackProcessed == false)
+                while (tempTimer > 0 && !attackProcessed)
                 {
                     if (parryActive)
                     { parryActive = true; trueParry = true; attackProcessed = true; MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
@@ -366,6 +370,7 @@ public class PlayerActionManager : MonoBehaviour
                 //If the attack still wasn't parried, send it now.
                 if (!attackProcessed) { MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
             }
+            if (attackProcessed) { reactableEventQue.Remove(onComingEvent); }
         }
 
         //If player is already perfecting, then resolve this now.
@@ -377,13 +382,13 @@ public class PlayerActionManager : MonoBehaviour
             while (tempTimer > 0 && attackProcessed == false)
             {
                 if (perfectActive) 
-                { perfectActive = true; truePerfect = true; attackProcessed = true; PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); }
+                { perfectActive = true; truePerfect = true; attackProcessed = true; PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
             //If the attack still wasn't parried, send it now.
-            if (!attackProcessed) { PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); }
+            if (!attackProcessed) { PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
         }
 
         else if (onComingEvent.eventType == TimelineManager.EventType.HealLeft)
@@ -394,13 +399,13 @@ public class PlayerActionManager : MonoBehaviour
             while (tempTimer > 0 && attackProcessed == false)
             {
                 if (perfectActive)
-                { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
+                { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
             //If the attack still wasn't parried, send it now.
-            if (!attackProcessed) { GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); }
+            if (!attackProcessed) { GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
         }
 
         else if (onComingEvent.eventType == TimelineManager.EventType.HealRight)
@@ -411,13 +416,13 @@ public class PlayerActionManager : MonoBehaviour
             while (tempTimer > 0 && attackProcessed == false)
             {
                 if (parryActive) 
-                { parryActive = true; trueParry = true; attackProcessed = true; GurbyHeal(onComingEvent, (parryWindow) - tempTimer); }
+                { parryActive = true; trueParry = true; attackProcessed = true; GurbyHeal(onComingEvent, (parryWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
             }
             tempTimer = 0;
             //If the attack still wasn't parried, send it now.
-            if (!attackProcessed) { GurbyHeal(onComingEvent, (parryWindow) - tempTimer); }
+            if (!attackProcessed) { GurbyHeal(onComingEvent, (parryWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
         }
 
         yield return null;
