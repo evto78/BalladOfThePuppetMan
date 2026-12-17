@@ -42,11 +42,11 @@ public class RealtimeBuffer : MonoBehaviour
         txt.text = text1;
         gAnim.StartCoroutine(gAnim.GlideToPos(screenPos, 0.5f, false));
         while (holdTimer) { yield return new WaitForEndOfFrame(); }
-        audioMan.PlaySound(4, AudioManager.SFXType.UI, 1f, 1f);
+        //audioMan.PlaySound(4, AudioManager.SFXType.UI, 1f, 1f);
         while (timer > 0)
         {
             if (timer > 2 && txt.text != text1) { txt.text = text1; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
-            else if (timer < 2 && timer > 1 && txt.text != text2) { txt.text = text2; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
+            else if (timer < 2 && timer > 1 && txt.text != text2) { txt.text = text2; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); audioMan.PlaySound(4, AudioManager.SFXType.UI, 1f, 1f); }
             else if (timer < 1 && timer > 0 && txt.text != text3) { txt.text = text3; gAnim.StartCoroutine(gAnim.Shake(new Vector3(0.5f, 0.25f, 0f)/3f, 5f, 5f, -Vector3.one)); }
 
             if (!holdTimer && !gdm.settingsMan.paused) { timer -= Time.deltaTime * 2f; }

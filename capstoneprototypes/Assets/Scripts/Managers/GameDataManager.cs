@@ -64,7 +64,7 @@ public class GameDataManager : MonoBehaviour
         {
             case State.StartGame: 
                 player.equippedSkills = startingSkills; //Equip the player
-                audioMan.PlayAmbiance(1, 1, 1); // Start playing the ambience
+                audioMan.PlayAmbiance(1, 0.5f, 1); // Start playing the ambience
                 ChangeState(State.RoomSelection); // Open up room selection
                 break;
             case State.StartCombat:
@@ -76,12 +76,12 @@ public class GameDataManager : MonoBehaviour
                     if (roomSelection.lastSelectedRoom == 0)
                     {
                         audioMan.StopMusic();
-                        audioMan.PlayMusic(6, 0.5f, 1); // Start playing the Music
+                        audioMan.PlayMusic(6, 0.6f, 1); // Start playing the Music
                     }
                     else
                     {
                         audioMan.StopMusic();
-                        audioMan.PlayMusic(5, 0.5f, 1); // Start playing the Music
+                        audioMan.PlayMusic(5, 0.6f, 1); // Start playing the Music
                     }
                 }
                 break;
@@ -98,32 +98,32 @@ public class GameDataManager : MonoBehaviour
                 break;
             case State.RewardSelection:
                 audioMan.StopMusic();
-                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the music
+                audioMan.PlayMusic(2, 0.6f, 1); // Start playing the music
                 rewardManager.RandomizeRewards();
                 camGlide.isUp = false;
                 player.ChangeInventoryOffset(-17);
                 break;
             case State.RoomSelection:
                 audioMan.StopMusic();
-                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the Music
+                audioMan.PlayMusic(2, 0.6f, 1); // Start playing the Music
                 camGlide.isUp = true;
                 player.ChangeInventoryOffset(23);
                 break;
             case State.GameOver:
                 audioMan.StopMusic();
-                audioMan.PlayMusic(3, 0.5f, 1); // Start playing the Music
+                audioMan.PlayMusic(3, 0.6f, 1); // Start playing the Music
                 player.gameOverAnim.PlayAnim();
                 break;
             case State.Shop:
                 audioMan.StopMusic();
-                audioMan.PlayMusic(4, 0.5f, 1); // Start playing the Music
+                audioMan.PlayMusic(4, 0.6f, 1); // Start playing the Music
                 shopManager.gameObject.SetActive(true);
                 shopManager.StartShop();
                 player.ChangeInventoryOffset(-17);
                 break;
             case State.Tutorial:
                 player.equippedSkills = startingSkills; //Equip the player
-                audioMan.PlayAmbiance(0, 1, 1); // Start playing the ambience
+                audioMan.PlayAmbiance(0, 0.5f, 1); // Start playing the ambience
                 ChangeState(State.RoomSelection); // Open up room selection
                 break;
             case State.Event:
@@ -134,7 +134,7 @@ public class GameDataManager : MonoBehaviour
                 camGlide.isUp = true;
                 thanksForPlayingScreen.SetActive(true);
                 audioMan.StopMusic();
-                audioMan.PlayMusic(2, 0.5f, 1); // Start playing the Music
+                audioMan.PlayMusic(2, 0.6f, 1); // Start playing the Music
                 break;
         }
     }
