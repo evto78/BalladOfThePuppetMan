@@ -19,4 +19,4 @@ ID,Skill Name,Element Type,Cost (energy),PrepTime (seconds),Target,Intensity (Da
 17,Burnout,Corruption,-1,0.5,Self,1,1,False,Recover 1 energy when selecting this skill. Deal 1 damage to yourself.
 18,Spare Change,Money,1,2,SingleEnemy,1,1.5,True,Deals 1 money damage with a 1.5x perfect multiplier.
 19,Empowered Strike,Power,2,3,SingleEnemy,2,2,True,Deals 2 power damage with a 2x perfect multiplier.
-20,Rest Day,Fame,1,1,Self,-1,1,False,Heal for 1 hp with no perfect multiplier.
+20,Rest Day,Fame,1,4,Self,-1,1,False,Heal for 1 hp with no perfect multiplier.
