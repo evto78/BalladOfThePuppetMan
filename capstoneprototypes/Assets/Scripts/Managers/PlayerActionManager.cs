@@ -123,7 +123,7 @@ public class PlayerActionManager : MonoBehaviour
         statData.AddRange(Resources.LoadAll<StatusEffect>("StatusEffects"));
         SortStatusEffectData();
 
-        skillData.AddRange(Resources.LoadAll<PlayerSkill>("Skills"));
+        skillData.AddRange(gdm.dl.allPlayerSkills);
         SortSkillData();
 
         equippedItems = new List<ItemObject>();
