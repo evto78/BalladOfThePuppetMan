@@ -89114,11 +89114,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 782047911017582678, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 782047911017582678, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -550
       objectReference: {fileID: 0}
     - target: {fileID: 870874551807864144, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -89202,11 +89202,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1618718924868750156, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 1618718924868750156, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -150
       objectReference: {fileID: 0}
     - target: {fileID: 1666245916045888335, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -89298,11 +89298,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3666160726636968136, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 3666160726636968136, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -250
       objectReference: {fileID: 0}
     - target: {fileID: 3796515151576278958, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -89450,7 +89450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6447870409267267419, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 6447870409267267419, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -89486,11 +89486,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6838936983193631810, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 6838936983193631810, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -450
       objectReference: {fileID: 0}
     - target: {fileID: 6976619275680465740, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -89550,7 +89550,7 @@ PrefabInstance:
       objectReference: {fileID: 3241559207093765000}
     - target: {fileID: 8261529521410813788, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8318821736402352113, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -89570,11 +89570,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8715931444624666561, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 430.26874
       objectReference: {fileID: 0}
     - target: {fileID: 8715931444624666561, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -350
       objectReference: {fileID: 0}
     - target: {fileID: 8811012091094820288, guid: 1f7649996861c8b4ea55057277f326fc, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
