@@ -10,6 +10,6 @@ ID,Enemy Name,Element Type,Max HP,PatternByRound,Enemy Description
 8,Shameless,Money,50,0-1,"Shameless. High HP, Summons Shams and upgrades them."
 9,PureFauxMoon,Purity,15,0,"Faux Moon. Med HP, A kind soul with a heart of gold!"
 10,PowerfulFauxMoon,Power,15,0,"Faux Moon. Med HP, A powerful soul with a steel will!"
-11,FamousFauxMoon,Fame,15,0,"Faux Moon. Med HP, A popular sould with charisma in spades!"
+11,FamousFauxMoon,Fame,15,0,"Faux Moon. Med HP, A popular soul with charisma in spades!"
 12,RichFauxMoon,Money,15,0,"Faux Moon. Med HP, A greedy soul with the riches to match!"
 13,FauxMoon,Corruption,15,0,"Faux Moon. Med HP, A liar!"

@@ -62,5 +62,5 @@ MonoBehaviour:
       animWinddownEnd: 0.125
   patternByRound: 00000000
   enemyName: FamousFauxMoon
-  enemyDescription: Faux Moon. Med HP, A popular sould with charisma in spades!
+  enemyDescription: Faux Moon. Med HP, A popular soul with charisma in spades!
   enemySprite: {fileID: 0}
