@@ -1236,6 +1236,7 @@ public class PlayerActionManager : MonoBehaviour
             statusEffectIcons.Add(Instantiate(statusEffectIcon, spawnPos, Quaternion.identity, statusEffectStartPos));
             Image itemImage = statusEffectIcons[i].GetComponent<Image>();
             itemImage.sprite = statEffects[i].data.sprite;
+            statusEffectIcons[i].GetComponent<ReadoutOnHover>().readoutText = statEffects[i].data.statusDescription;
             TextMeshProUGUI stackText = statusEffectIcons[i].GetComponentInChildren<TextMeshProUGUI>();
             stackText.text = statEffects[i].stacks.ToString();
         }
