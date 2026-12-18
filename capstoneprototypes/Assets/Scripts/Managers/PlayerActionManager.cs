@@ -549,6 +549,9 @@ public class PlayerActionManager : MonoBehaviour
             case 15: AddStatusEffect(0, Mathf.CeilToInt(skill.intensity * energy * perfectMult)); energy = 0; break; //X-Spend
             case 16: StandardAttack(attackEvent, skill, perfectMult); break; //Bad Deal
             case 17: TakeDamage(Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Burnout
+            case 18: StandardAttack(attackEvent, skill, perfectMult); break; //Spare Change
+            case 19: StandardAttack(attackEvent, skill, perfectMult); break; //Empowered Strike
+            case 20: TakeDamage(Mathf.CeilToInt(skill.intensity * perfectMult)); break; //Rest Day
         }
     }
 

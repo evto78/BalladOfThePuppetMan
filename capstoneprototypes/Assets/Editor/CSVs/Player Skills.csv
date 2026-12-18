@@ -14,6 +14,9 @@ ID,Skill Name,Element Type,Cost (energy),PrepTime (seconds),Target,Intensity (Da
 12,Blind Rage,Power,5,1,Self,3,2,True,"Deals 3 power damage with a 2x perfect multiplier to a random enemy. If you get a perfect, the attack happens again. This repeats until you miss a perfect."
 13,Cash Out,Money,3,3,SingleEnemy,2,2,True,Deals 2 money damage with a 2x perfect multiplier. This skill is affected by your stacks of focus twice.
 14,Spa Treatment,Fame,2,6,Self,-2,2,True,Heal for 2 hp with a 2x perfect multiplier.
-15,X-Spend,Money,0,2.5,Self,1,2,True,"Use the rest of your energy. For each point of energy used this way, gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
+15,X-Spend,Money,0,2.5,Self,1,2,False,"Use the rest of your energy. For each point of energy used this way, gain 1 stack of focus. (Your next attack will do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)"
 16,Bad Deal,Corruption,1,2,SingleEnemy,2,1.5,True,"Deals 2 corruption damage with 1.5x perfect multiplier. If you kill an enemy with this skill, you heal an amount equal to the damage dealt."
 17,Burnout,Corruption,-1,0.5,Self,1,1,False,Recover 1 energy when selecting this skill. Deal 1 damage to yourself.
+18,Spare Change,Money,1,2,SingleEnemy,1,1.5,True,Deals 1 money damage with a 1.5x perfect multiplier.
+19,Empowered Strike,Power,2,3,SingleEnemy,2,2,True,Deals 2 power damage with a 2x perfect multiplier.
+20,Rest Day,Fame,1,1,Self,-1,1,False,Heal for 1 hp with no perfect multiplier.

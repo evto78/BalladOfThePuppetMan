@@ -21,6 +21,6 @@ MonoBehaviour:
   elementalType: 1
   skillName: X-Spend
   skillDescription: Use the rest of your energy. For each point of energy used this
-    way, gain 1 stack of focus, or 2 stacks on a perfect. (Your next attack will
-    do 50% more damage for each stack of Focus. Lose all Focus when taking damage.)
-  perfectable: 1
+    way, gain 1 stack of focus. (Your next attack will do 50% more damage for each
+    stack of Focus. Lose all Focus when taking damage.)
+  perfectable: 0
