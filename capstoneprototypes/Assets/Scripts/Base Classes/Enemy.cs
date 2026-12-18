@@ -62,6 +62,7 @@ public class Enemy : MonoBehaviour
     int curLoop; //Number of times that the action sequence has looped this round.
     public List<int> patternByRound;
     public bool isTargeted; //Is this enemy currently targeted by the player.
+    bool isDead = false;
 
     [Header("Enemy Spesific")]
     public bool recluseGaurd = false;
@@ -74,6 +75,8 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
+        isDead = false;
+
         spriteLib = GameObject.Find("EnemySpriteLibrary").GetComponent<EnemySpriteLibrary>();
 
         if (myData != null) { SetEnemyData(-1, myData); } //If data is set in editor, use that data
@@ -181,6 +184,17 @@ public class Enemy : MonoBehaviour
         {
             timeline.EnemyDied(this);
             timeline.activeEnemies.Remove(this);
+        }
+
+        if (isDead)
+        {
+            switch (myData.id)
+            {
+                case 9: FauxMoonSummon(10); break;
+                case 10: FauxMoonSummon(11); break;
+                case 11: FauxMoonSummon(12); break;
+                case 12: FauxMoonSummon(13); break;
+            }
         }
     }
 
@@ -342,7 +356,9 @@ public class Enemy : MonoBehaviour
 
         //   ---Enemy spesific---
         // Recluse gaurd
-        if (myData.id == 5 && recluseGaurd) { damage /= 4; if (damage < 1) { damage = 1; } }
+        if (myData.id == 5 && recluseGaurd) { damage /= 4; }
+
+        if (damage < 1) { damage = 1; }
 
         switch (damage)
         {
@@ -371,19 +387,14 @@ public class Enemy : MonoBehaviour
     }
     public void Die()
     {
+        if (isDead) { return; }
+        isDead = true;
+
         foreach(ParticleSystem ps in deathParticles) { ps.Play(); }
         particles.transform.parent = null;
         Destroy(particles, 8f);
         audioMan.PlaySound(6, AudioManager.SFXType.Effect, 1f, 1f);
         Destroy(gameObject, 0.01f);
-
-        switch (myData.id)
-        {
-            case 9: FauxMoonSummon(10); break;
-            case 10: FauxMoonSummon(11); break;
-            case 11: FauxMoonSummon(12); break;
-            case 12: FauxMoonSummon(13); break;
-        }
     }
 
     public void UpdateHoverTxt(PlayerSkill skill)
@@ -392,7 +403,7 @@ public class Enemy : MonoBehaviour
 
         int actingDmg = skill.intensity;
 
-        actingDmg = Mathf.CeilToInt((float)actingDmg * player.CalcBonusDmg(skill, this));
+        actingDmg = Mathf.CeilToInt((float)actingDmg * player.CalcBonusDmg(skill, this) * skill.perfectMultiplier);
         float elementalMult = 1;
         elementalMult = ElementalMods.Modifier(skill.elementalType, this.elementalType);
 

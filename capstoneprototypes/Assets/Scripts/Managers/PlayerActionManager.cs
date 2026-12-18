@@ -351,37 +351,26 @@ public class PlayerActionManager : MonoBehaviour
         {
             bool attackProcessed = false;
             float tempTimer = parryWindow;
-            if (parryActive) 
+            while (tempTimer > 0 && !attackProcessed)
             {
-                MonsterAttacked(onComingEvent, (parryWindow) - tempTimer);
-                attackProcessed = true;
+                if (parryActive && reactableEventQue[0] == onComingEvent)
+                { parryActive = true; trueParry = true; attackProcessed = true; MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
+                if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
+                yield return new WaitForEndOfFrame();
             }
-            else
-            {
-                //Otherwise, Wait for up to half of the parry window, and check again.
-                while (tempTimer > 0 && !attackProcessed)
-                {
-                    if (parryActive)
-                    { parryActive = true; trueParry = true; attackProcessed = true; MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
-                    if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
-                    yield return new WaitForEndOfFrame();
-                }
-                tempTimer = 0;
-                //If the attack still wasn't parried, send it now.
-                if (!attackProcessed) { MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); }
-            }
-            if (attackProcessed) { reactableEventQue.Remove(onComingEvent); }
+            tempTimer = 0;
+            //If the attack still wasn't parried, send it now.
+            if (!attackProcessed) { MonsterAttacked(onComingEvent, (parryWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
         }
 
         //If player is already perfecting, then resolve this now.
         else if (onComingEvent.eventType == TimelineManager.EventType.PlayerAtk)
         {
-            //Otherwise, Wait for up to half of the perfect window, and check again.
             bool attackProcessed = false;
             float tempTimer = perfectWindow;
             while (tempTimer > 0 && attackProcessed == false)
             {
-                if (perfectActive) 
+                if (perfectActive && reactableEventQue[0] == onComingEvent) 
                 { perfectActive = true; truePerfect = true; attackProcessed = true; PlayerActivateSkill(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
@@ -393,12 +382,11 @@ public class PlayerActionManager : MonoBehaviour
 
         else if (onComingEvent.eventType == TimelineManager.EventType.HealLeft)
         {
-            //Otherwise, Wait for up to half of the perfect window, and check again.
             bool attackProcessed = false;
             float tempTimer = perfectWindow;
             while (tempTimer > 0 && attackProcessed == false)
             {
-                if (perfectActive)
+                if (perfectActive && reactableEventQue[0] == onComingEvent)
                 { perfectActive = true; truePerfect = true; attackProcessed = true; GurbyHeal(onComingEvent, (perfectWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
@@ -410,12 +398,11 @@ public class PlayerActionManager : MonoBehaviour
 
         else if (onComingEvent.eventType == TimelineManager.EventType.HealRight)
         {
-            //Otherwise, Wait for up to half of the parry window, and check again.
             bool attackProcessed = false;
             float tempTimer = parryWindow;
             while (tempTimer > 0 && attackProcessed == false)
             {
-                if (parryActive) 
+                if (parryActive && reactableEventQue[0] == onComingEvent) 
                 { parryActive = true; trueParry = true; attackProcessed = true; GurbyHeal(onComingEvent, (parryWindow) - tempTimer); reactableEventQue.Remove(onComingEvent); }
                 if (!gdm.settingsMan.paused) { tempTimer -= Time.deltaTime * timeline.combatSpeed; }
                 yield return new WaitForEndOfFrame();
@@ -460,8 +447,14 @@ public class PlayerActionManager : MonoBehaviour
                 if (truePerfect)
                 {
                     healEvent.removed = true;
-                    TakeDamage(-healEvent.enemyAction.damage);
-                    if (hp > mhp) { hp = mhp; }
+                    if (hp >= mhp) 
+                    {
+                        GainLoseMemory(1);
+                    }
+                    else
+                    {
+                        TakeDamage(-healEvent.enemyAction.damage);
+                    }
                     PerfectLanded();
                     if (delay > perfectWindow * 0.4f && delay < perfectWindow * 0.6f)
                     {
@@ -482,8 +475,14 @@ public class PlayerActionManager : MonoBehaviour
                 if (trueParry)
                 {
                     healEvent.removed = true;
-                    TakeDamage(-healEvent.enemyAction.damage);
-                    if (hp > mhp) { hp = mhp; }
+                    if (hp >= mhp)
+                    {
+                        GainLoseMemory(1);
+                    }
+                    else
+                    {
+                        TakeDamage(-healEvent.enemyAction.damage);
+                    }
                     ParryLanded();
                     if (delay > parryWindow * 0.4f && delay < parryWindow * 0.6f)
                     {
@@ -892,6 +891,9 @@ public class PlayerActionManager : MonoBehaviour
     void TakeDamage(int dmg)
     {
         hp -= dmg;
+
+        if (hp > mhp * 2) { hp = mhp * 2; }
+
         audioMan.PlaySound(7, AudioManager.SFXType.Effect, 0.5f, 1f);
         GameObject damageIndicatorObj = Instantiate(damageIndicatorPrefab, new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z), Quaternion.identity);
         DamageIndicator damageIndicator = damageIndicatorObj.GetComponent<DamageIndicator>();
@@ -965,7 +967,7 @@ public class PlayerActionManager : MonoBehaviour
             switch (i.id)
             {
                 case 3:
-                    hp = Mathf.Clamp(hp+=1, 0, mhp);
+                    TakeDamage(-1);
                     break;
                 case 9:
                     memoryGain++;
@@ -988,7 +990,7 @@ public class PlayerActionManager : MonoBehaviour
             switch (i.id)
             {
                 case 3:
-                    hp = Mathf.Clamp(hp+=1, 0, mhp);
+                    TakeDamage(-1);
                     break;
                 case 9:
                     memoryGain++;
